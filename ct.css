@@ -3610,6 +3610,17 @@ html body .wg-topbar{background:linear-gradient(180deg, rgba(18,16,26,.92), rgba
 html.wg-light body .wg-topbar{background:linear-gradient(180deg, rgba(20,18,28,.94), rgba(12,11,18,.96))!important}
 html body .wg-topbar::before, html body .wg-topbar::after{content:none!important; animation:none!important}
 html body .wg-topbar, html body .wg-topbar a, html body .wg-topbar button{--text-strong:#fbf9ff; --soft:#d6d0e2; --muted:#a39db4}
+/* Perla: la barra in alto e la hero restano notte, quindi riprendono i colori della notte */
+html.wg-light body .wg-topbar, html.wg-light .ct-hero{
+ --page:#09080d; --panel:#12111a; --panel2:#17151f; --panel3:#1e1b28; --tile:#262233; --head:#0e0d14;
+ --line:#1d1a26; --line2:#2a2636; --line3:#423c53;
+ --text:#e6e2ee; --text-strong:#fbf9ff; --soft:#cdc7da; --muted:#a39db4; --dim:#8b869b; --faint:#6b667c;
+ --gold:#f2a7d0; --gold-text:#f7bddf; --red:#ff7aa8; --acc-rgb:242,167,208; --on-acc:#1b1020;
+ --chrome:linear-gradient(180deg,#ffffff 0%,#e4e6f0 38%,#9a9db2 52%,#f6f6fb 68%,#cfd2e0 100%);
+ --glass:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 46%,rgba(255,255,255,.01));
+ --glass-edge:inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.04);
+ --ink-rgb:251,249,255; color-scheme:dark}
+html.wg-light .ct-hero .ct-btn:not(.is-main){background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); color:#fbf9ff!important}
 .ct-band{position:absolute; left:0; right:0; top:100%; z-index:2; height:2px; pointer-events:none; --mx:-999px}
 .ct-band i{position:absolute; inset:0; background:var(--iri); opacity:.45}
 .ct-band b{position:absolute; top:-3px; left:calc(var(--mx) - 140px); width:280px; height:8px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(255,255,255,.95), rgba(255,194,223,.6) 30%, transparent 70%); filter:blur(1.5px); transition:left .08s linear}
@@ -4024,6 +4035,13 @@ html .al-kick, html.wg-light .al-kick{display:inline-block!important; padding:6p
 .olf-chi-pic img{filter:none}
 .olf-chi-pic{border-radius:14px!important}
 
+/* box "Ti potrebbero interessare" di ForumFree: resta visibile, solo vestito come il resto */
+#FFA-box{margin:18px 0 0!important; padding:22px 24px!important; border-radius:28px!important; background:var(--panel)!important; box-shadow:inset 0 0 0 1px var(--line2)!important}
+#FFA-box .FFA-head span{font:800 18px/1.1 var(--f-display)!important; letter-spacing:-.005em!important; text-transform:none!important; color:var(--text-strong)!important}
+#FFA-box .FFA-element{overflow:hidden!important; border:0!important; border-radius:20px!important; background:var(--panel2)!important; box-shadow:inset 0 0 0 1px var(--line2)!important}
+#FFA-box .FFA-title, #FFA-box .FFA-title *, #FFA-box .FFA-text a{font:700 15px/1.25 var(--f-text)!important; color:var(--text-strong)!important}
+#FFA-box .FFA-desc, #FFA-box .FFA-desc *{font:400 13px/1.45 var(--f-text)!important; color:var(--muted)!important}
+
 /* =====================================================================
    CRYSTAL TOKYO - la scheda: la Carta Stellare del Registro delle Stelle.
    Il ritratto e' una carta olografica che si inclina sotto il cursore, con
@@ -4144,7 +4162,7 @@ html.wg-light .ct-ds .ex-ds-id h2{background:linear-gradient(180deg,#2a2533,#151
 .fc-meters.is-big .fc-meter u i{width:14px; height:14px; border-radius:3px}
 .fc-meters.is-big .fc-meter b{grid-column:2; grid-row:1; font-size:22px}
 .fc-meters.is-big .fc-meter em{grid-column:1 / -1; grid-row:3; margin-top:10px; font:400 16px/1.3 var(--f-quote); font-style:italic; color:var(--muted)}
-.fc-scars{display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:16px 18px; border:0; border-radius:20px; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--line2)}
+.fc-scars{display:grid; grid-template-columns:1fr 1fr; align-content:start; gap:8px; justify-self:stretch!important; align-self:stretch!important; box-sizing:border-box!important; width:100%!important; padding:16px 18px; border:0; border-radius:20px; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--line2)}
 .fc-scars-k{grid-column:1 / -1; font:400 9.5px/1 var(--f-title); letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
 .fc-scars>span:not(.fc-scars-k){padding:8px 8px; border:1px dashed var(--line3); border-radius:12px; font:400 12.5px/1.2 var(--f-text); color:var(--faint); text-align:center!important}
 .fc-scars>span.on{border-style:solid; border-color:rgba(255,170,210,.6); background:rgba(255,170,210,.1); color:var(--text-strong)}
@@ -4801,7 +4819,15 @@ html.wg-light .ct-man-rune{color:#7a5fd6; filter:drop-shadow(0 0 10px rgba(196,7
 .ct-mw-tabs button .fc-tal-g{width:28px; height:28px}
 .ct-mw-tabs button[aria-selected="true"]{border-color:var(--tc); background:color-mix(in srgb, var(--tc) 22%, var(--panel2)); color:var(--text-strong)}
 .ct-mw-tal .fc-tal{animation:ct-rise .35s ease both; animation-delay:calc(var(--i) * 40ms)}
-.ct-mw-rune{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px}
+.ct-mw-rune{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px}
+.ct-glyph{position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; margin:0!important; padding:20px 14px 16px; border:1px solid var(--line2); border-radius:20px; background:radial-gradient(ellipse 70% 55% at 50% 22%, rgba(169,214,255,.12), transparent 70%), var(--panel2); transition:transform .3s, border-color .3s, box-shadow .3s}
+.ct-glyph .ct-astro{flex:0 0 auto; width:54px!important; height:54px!important; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; color:#ffffff; filter:drop-shadow(0 0 6px rgba(255,194,223,.7)) drop-shadow(0 0 14px rgba(169,214,255,.45))}
+.ct-glyph:hover{transform:translateY(-3px); border-color:rgba(255,194,223,.55); box-shadow:0 14px 34px -14px rgba(169,214,255,.55)}
+.ct-glyph:hover .ct-astro{stroke-dasharray:1; animation:ct-draw 1s cubic-bezier(.6,.05,.3,1) both}
+.ct-glyph figcaption{display:block; width:100%; text-align:center!important}
+.ct-glyph figcaption b{display:block; font:800 15px/1.1 var(--f-display)!important; color:var(--text-strong)}
+.ct-glyph figcaption small{display:block; margin-top:6px; font:400 13px/1.4 var(--f-text)!important; color:var(--muted); text-align:center!important}
+html.wg-light .ct-glyph .ct-astro{color:#7a5fd6; filter:drop-shadow(0 0 6px rgba(196,70,127,.3))}
 .ct-mw-ret{display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px}
 .ct-mw-ret article{padding:16px; border:1px solid color-mix(in srgb, var(--tc) 40%, var(--line2)); border-radius:20px; background:var(--panel2); box-shadow:inset 0 2px 0 var(--tc)}
 .ct-mw-ret p:last-child{margin:8px 0 0!important; font:400 14px/1.5 var(--f-text)!important}
