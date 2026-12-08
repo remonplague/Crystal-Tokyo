@@ -10275,10 +10275,10 @@ var WG_CONFIG = {
      - un blocco [code] diventa un modello con il tasto Copia.
      ===================================================================== */
   var MANUAL = [
-    ["T1", "Ambientazione", "Crystal Tokyo, 3027: l’Incrinatura"],
-    ["T2", "Regolamento", "Come si gioca insieme"],
-    ["T3", "Stelle nel Buio", "Dadi, azioni, vocazioni, talenti, Astri"],
-    ["T4", "La scheda", "Come si scrive, con il modello"],
+    ["81309955", "Ambientazione", "Crystal Tokyo, 3027: l’Incrinatura"],
+    ["81309958", "Regolamento", "Come si gioca insieme"],
+    ["81309959", "Stelle nel Buio", "Dadi, azioni, vocazioni, talenti, Astri"],
+    ["81309962", "La scheda", "Come si scrive, con il modello"],
   ];
   var VOC_ACT = { paladino: ["Combattere", "Spezzare"], oracolo: ["Risuonare", "Osservare"], tecnomante: ["Programmare", "Studiare"], idol: ["Ispirare", "Incantare"], custode: ["Legare", "Risuonare"], fantasma: ["Mascherare", "Danzare"], mentore: ["Studiare", "Ispirare"], cacciatore: ["Osservare", "Mirare"] };
   var TU_M = { sempre: "Sempre attivo", giocata: "1 volta per giocata", scena: "1 volta per scena", resistere: "Per resistere", "tra le giocate": "Tra le giocate" };

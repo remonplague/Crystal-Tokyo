@@ -3757,14 +3757,15 @@ html.wg-light .ct-btn:not(.is-main){background:rgba(255,255,255,.7); box-shadow:
    (incrinato) mostra la destinazione, a destra la base ha le cinque zone come
    cialde di cipria e l'elenco dei luoghi. Alt+C, oppure il tasto nella barra.
    ===================================================================== */
-#ct-compact{position:fixed; inset:0; z-index:2147482000; display:grid; place-items:center; color:#fbf9ff; --d:min(540px, 41vw, 76vh)}
+#ct-compact{position:fixed; inset:0; z-index:2147482000; display:grid; place-items:center; color:#fbf9ff; --d:min(530px, 41vw, 76vh)}
+#ct-compact, #ct-compact *{box-sizing:border-box}
 #ct-compact[hidden]{display:none}
 html.ct-compact-on{overflow:hidden}
 .ct-cp-bg{position:absolute; inset:0; background:radial-gradient(ellipse 55% 60% at 30% 50%, rgba(255,170,215,.16), transparent 70%), radial-gradient(ellipse 55% 60% at 72% 50%, rgba(150,190,255,.14), transparent 70%), rgba(6,5,9,.86); -webkit-backdrop-filter:blur(10px) saturate(1.2); backdrop-filter:blur(10px) saturate(1.2); opacity:0; transition:opacity .35s}
 #ct-compact.is-open .ct-cp-bg{opacity:1}
 .ct-cp{position:relative; display:flex; align-items:center; perspective:1600px}
 /* i due dischi: bordo di madreperla iridescente */
-.ct-cp-lid, .ct-cp-base{position:relative; width:var(--d); aspect-ratio:1; border-radius:50%; padding:calc(var(--d) * .045); background:radial-gradient(circle at 30% 25%, #fff 0, #f3eaf4 14%, #d9d2ea 36%, #a8a2c6 62%, #6f6993 86%, #3b3753 100%); box-shadow:0 0 0 1px rgba(255,255,255,.35), inset 0 -10px 24px rgba(40,30,70,.55), inset 0 6px 14px rgba(255,255,255,.7), 0 40px 90px rgba(0,0,0,.65)}
+.ct-cp-lid, .ct-cp-base{position:relative; flex:0 0 auto; width:var(--d); height:var(--d); aspect-ratio:1; border-radius:50%; padding:calc(var(--d) * .045); background:radial-gradient(circle at 30% 25%, #fff 0, #f3eaf4 14%, #d9d2ea 36%, #a8a2c6 62%, #6f6993 86%, #3b3753 100%); box-shadow:0 0 0 1px rgba(255,255,255,.35), inset 0 -10px 24px rgba(40,30,70,.55), inset 0 6px 14px rgba(255,255,255,.7), 0 40px 90px rgba(0,0,0,.65)}
 .ct-cp-lid::before, .ct-cp-base::before{content:''; position:absolute; inset:calc(var(--d) * .018); border-radius:50%; background:var(--iri-c); -webkit-mask:radial-gradient(circle, transparent 0 calc(50% - 3px), #000 calc(50% - 2px) 50%, transparent calc(50% + 1px)); mask:radial-gradient(circle, transparent 0 calc(50% - 3px), #000 calc(50% - 2px) 50%, transparent calc(50% + 1px)); opacity:.9; animation:ct-iri 6s linear infinite; pointer-events:none}
 /* il coperchio: si apre sul cardine */
 .ct-cp-lid{transform-origin:calc(100% + 14px) 50%; transform:rotateY(-104deg); opacity:.2; transition:transform .75s cubic-bezier(.2,.8,.15,1), opacity .4s}
@@ -3803,7 +3804,7 @@ html.ct-compact-on{overflow:hidden}
 .ct-cp-tabs{display:flex; justify-content:center; gap:clamp(6px, .8vw, 12px); margin:clamp(10px, 1.4vw, 18px) 0 clamp(8px, 1vw, 14px)}
 .ct-cp-tabs button{display:flex; flex-direction:column; align-items:center; gap:6px; margin:0; padding:0; border:0; background:none; color:#a39db4; cursor:pointer}
 .ct-cp-tabs button span{display:grid; place-items:center; width:clamp(32px, 3.2vw, 44px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 40% 30%, #3a3448, #1a1722 70%); box-shadow:inset 0 2px 4px rgba(255,255,255,.1), inset 0 -3px 6px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); font:700 11px/1 var(--f-title); color:#d6d0e2; transition:transform .25s, box-shadow .25s}
-.ct-cp-tabs button small{max-width:9ch; font:400 8px/1.15 var(--f-title); letter-spacing:.06em; text-transform:uppercase; text-align:center}
+.ct-cp-tabs button small{width:66px; font:400 7.5px/1.2 var(--f-title); letter-spacing:.04em; text-transform:uppercase; text-align:center; overflow-wrap:normal; word-break:normal; hyphens:none}
 .ct-cp-tabs button:nth-child(1) span{--pan:#ffc2df}.ct-cp-tabs button:nth-child(2) span{--pan:#d4c3ff}.ct-cp-tabs button:nth-child(3) span{--pan:#a9d6ff}.ct-cp-tabs button:nth-child(4) span{--pan:#b6f3e6}.ct-cp-tabs button:nth-child(5) span{--pan:#ffe2bd}
 .ct-cp-tabs button:hover span{transform:translateY(-2px); box-shadow:inset 0 2px 4px rgba(255,255,255,.2), 0 0 0 1px var(--pan), 0 0 14px color-mix(in srgb, var(--pan) 60%, transparent)}
 .ct-cp-tabs button[aria-selected="true"]{color:#fbf9ff}
@@ -3872,6 +3873,9 @@ html.wg-light .board .big_list>li.wg-card{background:linear-gradient(180deg, rgb
 .board .big_list>li.wg-card:hover::after{opacity:1; animation:ct-iri 3s linear infinite}
 .wg-card .wg-card-top{position:relative; display:grid!important; grid-template-columns:52px minmax(0,1fr); grid-auto-rows:auto; column-gap:14px; align-items:start; padding:20px 22px 8px 20px!important; background:none!important; text-align:left!important}
 .wg-card .wg-card-top>*:not(.ct-seal){grid-column:2}
+/* ForumFree centra e restringe i div: la parte alta occupa tutta la carta */
+.wg-card .wg-card-top{width:100%!important; max-width:none!important; margin:0!important; box-sizing:border-box; justify-content:start!important; justify-items:start!important; text-align:left!important}
+.wg-card .wg-card-top *{text-align:left!important}
 /* l'Astro della sezione, in una gemma di vetro */
 .ct-seal{grid-column:1; grid-row:1 / span 4; position:relative; display:block; width:50px; height:50px; margin-top:0; padding:11px; border-radius:50%; color:#fff; background:radial-gradient(circle at 35% 28%, rgba(255,255,255,.4), rgba(255,255,255,.04) 50%), rgba(18,16,26,.55); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.3), 0 6px 16px rgba(0,0,0,.4)}
 .ct-seal .ct-astro{stroke-width:2.4; stroke-dasharray:1; stroke-dashoffset:0; filter:drop-shadow(0 0 3px rgba(255,194,223,.8))}
@@ -3913,7 +3917,7 @@ html.wg-light .board .big_list>li.wg-card{background:linear-gradient(180deg, rgb
 @media (max-width:860px){.av-cat-fuori-orbita .big_list{grid-template-columns:1fr!important}}
 
 /* ---------- pagina di una sezione: la foto, il nome cromato e l'Astro in filigrana ---------- */
-html .wg-sec-head, html.wg-light .wg-sec-head{position:relative; min-height:260px!important; padding:40px 46px 34px!important; overflow:hidden; border-radius:28px!important; border:0!important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 24px 50px -24px rgba(0,0,0,.8)!important}
+html .wg-sec-head, html.wg-light .wg-sec-head{position:relative; min-height:260px!important; padding:40px 46px 34px!important; overflow:hidden; border-radius:28px!important; border:0!important; background:linear-gradient(90deg, rgba(9,8,13,.9), rgba(9,8,13,.5) 55%, rgba(9,8,13,.15)), linear-gradient(0deg, rgba(9,8,13,.75), transparent 55%), linear-gradient(115deg, rgba(255,194,223,.16), transparent 40%, rgba(169,214,255,.14)), var(--img, none) center 40% / cover no-repeat!important; background-color:#14121c!important; background-blend-mode:normal!important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 24px 50px -24px rgba(0,0,0,.8)!important}
 html .wg-sec-head::after{content:''; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--iri); opacity:.85}
 html .wg-sec-head .wg-sec-text{position:relative; z-index:1}
 html .wg-sec-head .wg-sec-text h2, html.wg-light .wg-sec-head .wg-sec-text h2{font:800 54px/.98 var(--f-display)!important; letter-spacing:-.015em!important; text-transform:none!important; background:var(--chrome)!important; -webkit-background-clip:text!important; background-clip:text!important; color:transparent!important; -webkit-text-fill-color:transparent!important; text-shadow:none!important; filter:drop-shadow(0 2px 16px rgba(0,0,0,.55))}
@@ -3963,6 +3967,7 @@ body#forum .forum .big_list>li.wg-trow:not(:has(a))::after{content:'Ancora nessu
 #topic li.post, .topic li.post{border-radius:24px!important; overflow:hidden}
 #topic .post .title2, #topic li.post .title2{font:400 9.5px/1 var(--f-title)!important; letter-spacing:.1em!important; text-transform:uppercase}
 .post .color, .post .color p{font-family:var(--f-text)}
+html body li.post table.color, html body li.post table.color td{font-family:var(--f-text)!important; font-size:16px; line-height:1.78; text-align:left; color:var(--text)}
 .post .color{font-size:16px; line-height:1.75}
 .wg-char .post .color, .post.wg-char .color{font:400 16.5px/1.8 var(--f-text)}
 .al3-game .av-narr{font:400 16.5px/1.85 var(--f-text)!important; color:var(--text)!important}
@@ -4402,7 +4407,7 @@ body#board .container>.header{display:none!important}
 .ct-hero-beam i{position:absolute; left:50%; bottom:-14px; width:120px; height:40px; margin-left:-60px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(255,255,255,.9), rgba(255,194,223,.35) 40%, transparent 70%); filter:blur(4px); animation:ct-beam 5.5s ease-in-out infinite}
 @keyframes ct-beam{0%,100%{opacity:.85}38%{opacity:.85}40%{opacity:.25}41%{opacity:.8}43%{opacity:.3}46%{opacity:.85}}
 /* la Luna, con la cicatrice */
-.ct-hero-moon{position:absolute; right:9%; top:68px; z-index:1; width:230px; height:230px; transform:translate(calc(var(--px) * 10px), calc(var(--py) * 6px)); transition:transform .25s linear}
+.ct-hero-moon{position:absolute; right:7%; top:56px; z-index:1; width:200px; height:200px; transform:translate(calc(var(--px) * 10px), calc(var(--py) * 6px)); transition:transform .25s linear}
 .ct-mo-disc{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 38% 34%, #fff 0, #f4f1fb 30%, #d9d4e8 62%, #a9a3c2 100%); box-shadow:inset -18px -14px 40px rgba(90,80,130,.45), 0 0 60px rgba(255,255,255,.35), 0 0 140px rgba(255,194,223,.25)}
 .ct-mo-disc::before{content:''; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 30% 60%, rgba(140,130,170,.28) 0 7%, transparent 8%), radial-gradient(circle at 62% 30%, rgba(140,130,170,.22) 0 5%, transparent 6%), radial-gradient(circle at 70% 64%, rgba(140,130,170,.2) 0 9%, transparent 10%), radial-gradient(circle at 44% 78%, rgba(140,130,170,.18) 0 4%, transparent 5%)}
 .ct-mo-halo{position:absolute; inset:-60px; border-radius:50%; background:radial-gradient(circle, rgba(255,240,250,.25), rgba(255,194,223,.1) 40%, transparent 70%)}
@@ -4415,7 +4420,9 @@ body#board .container>.header{display:none!important}
 /* il prisma: una luce iridescente che segue lo sguardo */
 .ct-hero-prism{position:absolute; inset:0; z-index:2; pointer-events:none; background:radial-gradient(circle 260px at var(--lx) var(--ly), rgba(255,194,223,.16), rgba(201,184,255,.1) 35%, rgba(169,214,255,.06) 55%, transparent 70%); mix-blend-mode:screen}
 .ct-shards{position:absolute; inset:0; z-index:2; width:100%; height:100%; pointer-events:none}
-.ct-hero-grid{position:relative; z-index:3; display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:44px; align-items:start; max-width:1240px; margin:0 auto; padding:150px 40px 210px}
+.ct-hero-grid{position:relative; z-index:3; display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:40px; align-items:start; max-width:1240px; margin:0 auto; padding:120px 40px 200px}
+.ct-hero-grid>.ct-alm{margin-top:170px}
+@media (max-width:1000px){.ct-hero-grid>.ct-alm{margin-top:0}}
 .ct-hero-t, .ct-hero-t *{text-align:left!important}
 .ct-k{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px!important}
 .ct-k span{padding:7px 13px 6px; border-radius:999px; background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font:400 9.5px/1 var(--f-title); letter-spacing:.16em; text-transform:uppercase; color:#e9e4f2}
@@ -4423,8 +4430,8 @@ body#board .container>.header{display:none!important}
 .ct-k b{font-weight:700; color:#fff}
 .ct-wm{display:flex; flex-direction:column; align-items:flex-start; gap:0; margin:0!important; padding:0!important; border:0!important; background:none!important; text-shadow:none!important}
 .ct-wm::before, .ct-wm::after{content:none!important}
-.ct-wm span{font:800 clamp(56px, 8.2vw, 124px)/.86 var(--f-display); letter-spacing:-.045em; text-transform:uppercase; background:var(--chrome); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
-.ct-wm em{margin:-.08em 0 0 .32em; font:400 clamp(52px, 6.6vw, 104px)/.9 var(--f-quote); font-style:italic; letter-spacing:-.02em; background:var(--iri); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 30px rgba(255,194,223,.45))}
+.ct-wm span{font:800 clamp(48px, 5.8vw, 86px)/.86 var(--f-display); letter-spacing:-.045em; text-transform:uppercase; background:var(--chrome); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
+.ct-wm em{margin:-.04em 0 0 .9em; font:400 clamp(46px, 5.4vw, 84px)/.9 var(--f-quote); font-style:italic; letter-spacing:-.02em; background:var(--iri); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 30px rgba(255,194,223,.45))}
 .ct-sub{margin:18px 0 0!important; font:400 26px/1.25 var(--f-quote); font-style:italic; color:#e9e4f2}
 .ct-lede{max-width:600px; margin:16px 0 0!important; font:400 16px/1.75 var(--f-text); color:rgba(251,249,255,.84); text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .ct-cta{display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 0}
