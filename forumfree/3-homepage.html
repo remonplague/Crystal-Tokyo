@@ -1,0 +1,74 @@
+<!-- CRYSTAL TOKYO - HOMEPAGE: Tokyo di notte con la Luna incrinata, le Schegge che cadono e il raggio del Palazzo; il terminale della Reggenza (ora di Tokyo, alba e tramonto, la Luna, il cielo, la luce del Cristallo e i Riflessi); l'Incrinatura; il Notiziario, le ultime attivita' e il Comunicatore; le stelle accese, la Reggenza e le ultime stelle; le origini; la Rosa di Cristallo. Stile in ct.css, script in ct.js (GitHub: remonplague/Crystal-Tokyo).
+     data-ct-year: l'anno di gioco (giorno e mese sono quelli di oggi a Tokyo).
+     data-ct-light: la luce del Cristallo, da 1 a 5 (1 Fioca, 2 Incerta, 3 Stabile, 4 Viva, 5 Piena).
+     data-ct-mirror: i Riflessi, da 1 a 5 (1 Quiete, 2 Sussurri, 3 Avvistamenti, 4 Caccia, 5 Marea).
+     data-ct-phase: la fase dell'Incrinatura, da 1 a 5 (1 La Notte dell'Incrinatura, 2 Il Palazzo Sigillato, 3 La Pioggia di Schegge, 4 I Riflessi, 5 La Seconda Alba).
+     Lo stato della Cupola si cambia scrivendo nel <b class="ct-dome">. -->
+<section class="ct-hero" id="ct-land" data-ct-hero="1" data-ct-year="3027" aria-label="Benvenuto a Crystal Tokyo">
+<div class="ct-hero-bg" aria-hidden="true"></div>
+<div class="ct-hero-beam" aria-hidden="true"><i></i></div>
+<div class="ct-hero-moon" aria-hidden="true"><i class="ct-mo-halo"></i><i class="ct-mo-disc"></i><svg class="ct-mo-crack" viewBox="0 0 200 200"><path d="M118 6 104 44 120 60 98 96 112 112 92 150 104 166 90 196"/><path d="M112 112 136 124 146 146M98 96 76 102 64 92"/></svg></div>
+<div class="ct-hero-prism" aria-hidden="true"></div>
+<canvas class="ct-shards" aria-hidden="true"></canvas>
+<div class="ct-hero-grid">
+<div class="ct-hero-t">
+<p class="ct-k"><span>Crystal Tokyo</span><span>anno <b data-c="y">3027</b></span><span>GDR play by forum</span></p>
+<h1 class="ct-wm"><span>Crystal</span><em>Tokyo</em></h1>
+<p class="ct-sub">un anno dopo l&rsquo;Incrinatura</p>
+<p class="ct-lede">Il 21 dicembre 3026, durante la Festa del Millennio, il Cristallo d&rsquo;Argento si &egrave; incrinato con un suono che tutta la citt&agrave; ha sentito. Il Palazzo si &egrave; chiuso in un guscio, la Regina e le prime Guardiane sono sparite, e sulla Luna &egrave; comparsa una cicatrice di luce. Poi &egrave; cominciata la pioggia di Schegge, e gente qualunque ha iniziato a risvegliarsi come Senshi di stelle che nessuno ricordava. Adesso la Cupola trema, il tempo ha ripreso a scorrere e negli specchi qualcosa guarda indietro.</p>
+<div class="ct-cta"><a class="ct-btn is-main" href="/?f=65102409">Scrivi la scheda</a><a class="ct-btn" href="/?f=65102406">Il Codice d&rsquo;Argento</a><a class="ct-btn is-ghost" href="/?f=65102410">Prenota un volto</a></div>
+<button type="button" class="ct-moonbtn" data-ct-moonbtn="1" aria-pressed="false"><i class="ct-i" data-ico="moon"></i><span>Guarda la Luna</span><small>la cicatrice si vede meglio di notte</small></button>
+</div>
+<aside class="ct-alm" data-ct-clock="1" data-ct-sun="1" data-ct-moon="1" aria-label="Il terminale della Reggenza">
+<header class="ct-alm-h"><span class="ct-alm-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ct-alm-k">Reggenza&middot;net</span><b>anno <span data-c="y">3027</span> &middot; <span data-c="season">&nbsp;</span></b></header>
+<div class="ct-alm-lcd"><b data-c="hm">--:--</b><em data-c="s">--</em><span><i data-c="wd">&nbsp;</i> <i data-c="date">&nbsp;</i><small>ora di Tokyo &middot; <u data-c="part">&nbsp;</u></small></span></div>
+<ul class="ct-alm-l">
+<li><i class="ct-i" data-ico="sunrise"></i><span>Alba</span><b data-sun="rise">--:--</b></li>
+<li><i class="ct-i" data-ico="sunset"></i><span>Tramonto</span><b data-sun="set">--:--</b></li>
+<li><i class="ct-moon-i" data-moon="i"></i><span>Luna</span><b><span data-moon="n">&hellip;</span><small data-moon="p"></small></b></li>
+<li data-ct-wx="1"><i class="ct-wx-i"></i><span>Cielo</span><b><span class="ct-wx-t">--&deg;</span> <small class="ct-wx-d">la Cupola guarda il cielo&hellip;</small></b></li>
+<li><i class="ct-i" data-ico="shield"></i><span>Cupola</span><b class="ct-dome">Tiene, per ora</b></li>
+</ul>
+<div class="ct-level" data-ct-light="3"></div>
+<div class="ct-level" data-ct-mirror="3"></div>
+</aside>
+</div>
+<nav class="ct-quick" aria-label="Per cominciare">
+<a href="/?f=65102406"><span class="ct-q-r" data-rune="titania"></span><span><b>Guida per nuove stelle</b><small>Il Codice d&rsquo;Argento: tutto quello che serve prima della prima giocata.</small></span><i>&rarr;</i></a>
+<a href="/?f=65102392" data-ct-cal="1"><span class="ct-q-r" data-rune="haumea"></span><span><b>Calendario della citt&agrave;</b><small>Giocate, turni ed eventi in corso.</small></span><i>&rarr;</i></a>
+<a href="/?f=65102411"><span class="ct-q-r" data-rune="antares"></span><span><b>Cerca la tua costellazione</b><small>Alleati, rivali, amori e promesse di mille anni fa.</small></span><i>&rarr;</i></a>
+</nav>
+</section>
+
+<section class="ct-reb" aria-label="L'Incrinatura">
+<header class="ct-sh"><span class="ct-sh-k">Lo stato del Cristallo &middot; lo aggiorna lo staff</span><h2>L&rsquo;Incrinatura</h2></header>
+<div class="ct-phases" data-ct-phase="3"></div>
+</section>
+
+<section class="ct-hall" aria-label="Il Benvenuto">
+<div class="ct-notices">
+<header class="ct-sh"><span class="ct-sh-k">Dalla Reggenza</span><h2>Il Notiziario</h2></header>
+<a class="ct-not" href="/?f=65102392"><time><b>08</b>dic</time><span><b>La Cupola si apre</b><small>Crystal Tokyo apre le porte. Il Cristallo &egrave; incrinato da un anno: tocca a voi scoprire perch&eacute;, e chi lo ha incrinato.</small></span></a>
+<a class="ct-not" href="/?f=65102409"><time><b>08</b>dic</time><span><b>Il Registro accetta schede</b><small>Prenota il volto in Prestavolti, poi scrivi la scheda: fino a sei personaggi per account.</small></span></a>
+<a class="ct-not" href="/?f=65102411"><time><b>08</b>dic</time><span><b>Cercasi costellazioni</b><small>Squadre di Senshi, famiglie ingombranti, rivali e amori: in Richieste e legami.</small></span></a>
+</div>
+<div class="ct-latest al-latest">
+<header class="ct-sh"><span class="ct-sh-k">La frequenza, il forum e le giocate</span><h2>Ultime attivit&agrave;</h2></header>
+<div class="wg-hub"></div>
+</div>
+<div class="ct-side">
+<div class="ct-roll"><header class="ct-sh is-s"><span class="ct-sh-k">Chi &egrave; online adesso</span><h2>Stelle accese <em data-ct-online-n="1">0</em></h2></header><ul class="ct-roll-l" data-ct-online="1"><li class="is-none">Si accendono le stelle&hellip;</li></ul></div>
+<div class="ct-staff"><header class="ct-sh is-s"><span class="ct-sh-k">Lo staff</span><h2>La Reggenza</h2></header><div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div></div>
+<div class="ct-new"><header class="ct-sh is-s"><span class="ct-sh-k">Appena registrate</span><h2>Ultime stelle</h2></header><ul class="ct-new-l" data-ct-new="1"><li class="is-none">Il Registro &egrave; ancora bianco.</li></ul></div>
+</div>
+</section>
+
+<section class="ct-peoples" aria-label="Le origini di Crystal Tokyo">
+<header class="ct-sh"><span class="ct-sh-k"><b data-ct-total="1">0</b> personaggi nel Registro delle Stelle</span><h2>Le origini</h2></header>
+<div class="ct-census" data-ct-census="1"></div>
+</section>
+
+<section class="ct-city" aria-label="La Rosa di Cristallo">
+<header class="ct-sh"><span class="ct-sh-k">Crystal Tokyo, dall&rsquo;alto</span><h2>La Rosa di Cristallo</h2></header>
+<div class="ct-atlas" data-ct-map="1"><p class="ct-atlas-wait">La Reggenza apre la mappa&hellip;</p></div>
+</section>
