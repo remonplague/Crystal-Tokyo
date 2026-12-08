@@ -1,0 +1,1361 @@
+/*
+game of thrones version
+basata sul css "The Subterraneans / Necronomicon".
+palette: nero carbone, pietra, ferro, oro antico, rosso sangue e ghiaccio.
+sostituisci:
+- url_background_got con lo sfondo del forum
+- url_header_got con l'eventuale header/logo
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400; 500; 600; 700&family=im+fell+english:ital@0; 1&family=jost:wght@300; 400; 500; 700&display=swap');
+
+
+.winaskin a {color: #E7DDCA}
+
+.mastericon img {border: 4px solid #B8AD9B; margin: 4px}
+.preleviunaskin a {background: #9FB2BA; padding: 2px !important; font: 7px calibri; text-transform: uppercase; color: #E7DDCA}
+.gradientepercode {background: #A67C3F; /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #9FB2BA, #A67C3F); /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #9FB2BA, #A67C3F)}
+
+/* REGOLAMENTI */
+.tabellarisorse {width: 430px; height: auto; background: #8F1F28; padding: 15px; font: 9px calibri; text-transform: uppercase; color: #E7DDCA; text-align: justify; letter-spacing: 1px; border: 8px solid #621015; border-radius: 20px}
+.titolorisorse {font: 25px unifrakturmaguntia; letter-spacing: 2px; color: #0B0A0A; text-transform: lowercase; font-weight: bold}
+.tabellarisorse a {color: #E7DDCA !important; background: #621015; padding: 2px 4px; line-height: 1.5em}
+
+/* welcome, help, rpg */
+#c1102400 .mback, #c1102400 .mtitle {display: none}
+#f1102400, #f1102409, #f1135638 {background: transparent; border: 1px solid #111010; margin-left: 6px}
+#c1102400 {background: url(https://i.imgur.com/0sNLyFh.png); border: 0}
+#c1102400 .big_list {background: transparent}
+#c1102400 .big_list li {width: 335px; display: inline-block}
+#c1102400 .aa {display: none}
+#c1102400 .bb {width: 95% !important; padding: 5px}
+#c1102400 .desc {height: 180px; margin-left: 50px; margin-top: -110px; overflow: auto; padding-right: 5px; color: #E7DDCA}
+#c1102400 .web a {display: block; text-align: center; width: 320px; font-size: 25px; color: #E7DDCA}
+#c1102400 .web a {transform: rotate(-90deg); margin-top: 100px; margin-left: -137px}
+#c1102400 .zz {width: 95% !important}
+#f1135638 .desc {margin-top: -50px; height: 120px}
+
+
+/* link welcome */
+.linkettiwelcome a {transition: all 2s ease-out; display: block; width: 235px; border: 1px solid #354047; padding: 5px 10px; font: 9px calibri; text-transform: uppercase; margin: 2px; text-align: center; color: #E7DDCA}
+.linkettiwelcome a:hover {display: block; width: 235px; letter-spacing: 2px; border: 1px solid #7E171E; padding: 5px 10px; font: 9px calibri; text-transform: uppercase; margin: 2px; text-align: center; -moz-transition: all 2s; -o-transition: all 2s; transition: all 2s}
+
+/* tabella */
+#c1160745 .mback, #c1160745 .mtitle {display: none}
+#c1160745 {width: 400px; display: inline-block; float: left; background: #262D31}
+#c1160745 .big_list {background: #39464D}
+#f1160745 {background: #4B5A60}
+#c1160745 .aa, #c1160745 .zz, #c1160745 .web {display: none}
+#c1160745 .bb {width: 98% !important; padding: 5px}
+#c1160745 .desc {height: 206px; overflow: auto; padding-right: 5px; color: #E7DDCA; text-align: center}
+
+/* banner */
+.bannergdr a {transition: all 2s ease-out; display: block; width: 340px; border: 1px solid #354047; padding: 5px 10px; font: 9px calibri; text-transform: uppercase; margin: 2px; text-align: center; color: #E7DDCA}
+.bannergdr a:hover {display: block; width: 340px; letter-spacing: 2px; border: 1px solid #7E171E; padding: 5px 10px; font: 9px calibri; text-transform: uppercase; margin: 2px; text-align: center; -moz-transition: all 2s; -o-transition: all 2s; transition: all 2s}
+
+/* jasoo, gin, juls, jack */
+#c1102414 .mback, #c1102414 .mtitle {display: none}
+#c1102414 {width: 660px; display: inline-block}
+#c1102414 .big_list li {width: 309px; display: inline-block; border: 1px solid #050505}
+#c1102414 .aa {display: none}
+#c1102414 .zz {display: none}
+#c1102414 .bb {width: 95% !important; padding: 5px}
+#f1144372, #f1148717 {margin-left: 6px}
+#c1102414 .desc {height: 42px; overflow: auto; padding-right: 2px; text-align: center}
+#c1102414 .web a {display: block; text-align: center; width: 300px; font-size: 40px}
+
+/* link in queste sezioni */
+.linketti a {transition: all 2s ease-out; display: inline-block; width: 60px; background: #354047; padding: 5px 10px; font: 9px calibri; text-transform: uppercase; margin: 2px; text-align: center; color: #E7DDCA}
+.linketti a:hover {display: inline-block; width: 60px; background: #7E171E; padding: 5px 10px; font: 9px calibri; text-transform: uppercase; margin: 2px; text-align: center; -moz-transition: all 2s; -o-transition: all 2s; transition: all 2s}
+
+/* NECRONOMICON - skin by jasoo */
+body {font: 76%/1.6em Verdana, Tahoma, Arial, Sans-serif; color: #2B2928; background-color: #E7DDCA; background-repeat: repeat-x repeat-y; background-position: bottom}
+a {text-decoration: none; color: #7E171E}
+a:hover {border-bottom: 0; color: #E7DDCA; -moz-transition: all 2s; -o-transition: all 2s; transition: all 2s}
+.nav a {background: #111010; /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #7E171E, #354047); /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #7E171E, #354047); font: 8px calibri; text-transform: uppercase; font-weight: bold; letter-spacing: .05em; margin-left: 10px; color: #E7DDCA; padding: 5px 10px; border-radius: 5px}
+.nav img {padding: 5px}
+.nav li {font: 8px calibri; text-transform: uppercase; font-weight: bold; letter-spacing: .05em; margin-left: 10px; color: #E7DDCA}
+.footer {margin: 15px auto; color: #E7DDCA; padding: 10px}
+.footer a {color: #E7DDCA}
+.current_forum a {color: #E7DDCA}
+.nav a:hover {color: #E7DDCA !important; letter-spacing: 2px; -moz-transition: all 2s; -o-transition: all 2s; transition: all 2s; margin-left: 10px}
+.quote_top b {font: 9px calibri; text-transform: uppercase; letter-spacing: 1px}
+.profile .main_list {font: 8px calibri; text-transform: uppercase}
+.board .aa {transition: all 2s ease-out}
+.board .aa:hover {-webkit-transition: all 2s ease-out; -moz-transition: all 2s ease-out; -o-transition: all 2s ease-out; transition: all 2s ease-out; transform:rotate(360deg)}
+.quote_top b {font: 9px calibri; text-transform: uppercase; letter-spacing: 1px}
+.profile .main_list {font: 8px calibri; text-transform: uppercase}
+.profile .when {color: #94939B}
+.online {font: 9px calibri; text-transform: uppercase; letter-spacing: 1px; color: #E7DDCA}
+.online .yy {font: 9px calibri; text-transform: uppercase; letter-spacing: 1px; color: #E7DDCA !important}
+.fast.send .left {color: #AFA594; font: 8px calibri; text-transform: uppercase; letter-spacing: 2px}
+.subs, .mods {display: none}
+.points {opacity: 1}
+.points em {color: #E7DDCA !important}
+
+/* SEARCH */
+#search .topic .color {margin-top: 0; position: relative; left: 0; margin-left: 5px !important; width: 820px !important; padding: 10px 5px; text-align: justify}
+#search .when {color: #E7DDCA !important; font: 8px calibri; text-transform: uppercase}
+#search .zz {color: #E7DDCA !important}
+#search .title2.top {background: #111010}
+#search .where {color: #E7DDCA !important; font: 8px calibri !important; text-transform: uppercase !important}
+#search .where a {color: #E7DDCA !important}
+#search .xx a {color: #E7DDCA !important}
+#search .nav a {color: #E7DDCA !important}
+/* GRUPPI */
+.group .left {font: 9px calibri; text-transform: uppercase; letter-spacing: 2px; color: #AFA594}
+.group .right {font: 9px calibri; text-transform: uppercase; letter-spacing: 2px; color: #AFA594}
+.group .nick {font: 9px calibri; text-transform: uppercase; letter-spacing: 2px}
+.group a {color: #7E171E !important}
+.group .thumbs a {border-radius: 100%; width: 50px; border: 5px solid #25211E; height: 50px; border: 5px solid #25211E}
+.group .yy {font: 9px calibri; text-transform: uppercase; letter-spacing: 2px; color: #AFA594}
+.group .cc {font: 9px calibri; text-transform: uppercase; letter-spacing: 2px; color: #AFA594}
+.group .title.top .yy {color: #AFA594 !important}
+.group .xx {font: 9px calibri; text-transform: uppercase; letter-spacing: 2px}
+
+
+/* BARRA DI SCORRIMENTO COLORATA */
+*::-webkit-scrollbar {-webkit-appearance: none; width: 8px; height: 3px}
+*::-webkit-scrollbar-track-piece {background-color: #7E171E}
+*::-webkit-scrollbar-thumb {background-color: #354047; width: 5px}
+
+
+/* LARGHEZZA BOARD */
+.container {margin: 0 auto; padding: 40px; background: #171514; border: 5px solid #0B0A0A}
+.container, .tabs.top, .tabs.bottom {max-width: 1080px}
+
+/* regolazione sezioni homepage */
+.board .zz .when {text-overflow: ellipsis; white-space: nowrap; overflow: hidden; max-width: 200px !important}
+.board .zz .where {text-overflow: ellipsis; white-space: nowrap; overflow: hidden; max-width: 165px !important}
+.board .zz .who {text-overflow: ellipsis; white-space: nowrap; overflow: hidden; max-width: 90px !important}
+.board .aa {width: 3%}
+.board .bb {width: 66%; margin-right: 3px; padding-left: 25px}
+.board .yy {display: none}
+.board .zz {border-left: 4px dotted #5D6C71; width: 23%; font: 8px calibri; text-transform: uppercase; color: #E7DDCA; margin-left: 5px; padding: 5px}
+.board .zz:hover {border-left: 4px dotted #8F1F28; -moz-transition: all 2s ease-out; -webkit-transition: all 2s ease-out; -o-transition: all 2s ease-out}
+.board .zz a {color: #E7DDCA}
+.where a {letter-spacing: 1px; font-weight: bold; color: #E7DDCA; font: 8px calibri; text-transform: uppercase}
+.who a {letter-spacing: 1px; font-weight: bold; color: #E7DDCA; font: 8px calibri; text-transform: uppercase}
+.where, .who {display: inline-block}
+.when {letter-spacing: 2px; color: #E7DDCA; margin-left: 5px}
+.where {letter-spacing: 1px; margin-top: 3px}
+.who {letter-spacing: 1px; margin-top: 3px; margin-left: 3px}
+.where {letter-spacing: 1px; margin-left: 5px}
+
+
+/* regolazione sezioni interno sezioni */
+.forum {padding: 10px}
+.title2.top .right .when {font: 8px calibri; text-transform: uppercase; letter-spacing: 1px; color: #E7DDCA}
+.title2.top .right .when a {color: #E7DDCA}
+.forum .big_list li {border-radius: 5px}
+.forum .annuncio .web a, .forum .importante .web a {color: #E7DDCA}
+.forum .bb .web a {display: table-cell; max-width: 340px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -o-text-overflow: ellipsis}
+.forum .bb {width: 55%}
+.forum .bb .web a:hover {color: #E7DDCA; -moz-transition: all 2s ease-out; -webkit-transition: all 2s ease-out; -o-transition: all 2s ease-out}
+.forum .yy {display: none}
+.forum .xx {background: #211E1C; border: 2px solid #111010; border-radius: 5px; padding: 3px 6px; font: 9px calibri; text-transform: uppercase; color: #E7DDCA; font-weight: bold; letter-spacing: 2px}
+.forum .xx a {font: 8px calibri; text-transform: uppercase; color: #E7DDCA !important}
+.title.top {font: 8px calibri; text-transform: uppercase; letter-spacing: 1px; color: #E7DDCA}
+.title.bottom {font: 8px calibri; text-transform: uppercase; letter-spacing: 1px; color: #E7DDCA}
+.title.top .xx {border: none; background: transparent !important; color: #E7DDCA !important}
+.title.top .yy {background: transparent !important; color: #E7DDCA !important}
+.title.top .zz {background: transparent !important; color: #E7DDCA !important}
+.forum .zz {font: 8px calibri; text-transform: uppercase; color: #E7DDCA; padding: 5px; letter-spacing: 1px; margin-left: 5px}
+.forum .web a {float: none}
+.forum .web a:hover {float: none}
+.forum .when a {color: #E7DDCA}
+
+
+/* HOMEPAGE */
+.board .skin_tbl {margin-bottom: 10px}
+.skin_tbl {background: #1B1817; padding: 5px; border-bottom: 1px dashed #5A6860; border-top: 1px dashed #5A6860}
+.mback {background: #485861; padding: 10px; border: 5px solid #354047; margin-bottom: 5px}
+.mback_left, .mback_right {width: 5%}
+/* nei topic sfrutto interamente la larghezza di mback eliminando mback_left e mback_right */
+.topic .mback_left, .topic .mback_right {display: none}
+.minus, .plus {display: none}
+.plus {display: none}
+.minus {display: none}
+.mtitle {text-align: center; padding: 5px; font: 8px quicksand; text-transform: uppercase; font-weight: normal; color: #E7DDCA; background: transparent !important; letter-spacing: 2px}
+.board .title.top {display: none}
+.darkbar {background: #transparent !important; font-weight: bold; font-size: 10px}
+/* RIGHE di COLORE ALTERNATO */
+.list > *, table.mainbg tr, .profile .skin_tbl {background: #171514 !important; color: #AFA594}
+.list > *:nth-child(even), table.mainbg tr:nth-child(even) {background: #171514 !important; color: #AFA594}
+.big_list {background: #171514; padding: 5px}
+.big_list > * {background: #111010; border: 1px solid #050505; padding: 5px}
+.big_list > *:nth-child(even) {background: #111010; border: 1px solid #050505; margin-top: 2px; margin-bottom: 2px; padding: 5px}
+
+.big_list > *:hover {background: #111010; border: 1px solid #050505; padding: 5px; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s}
+.big_list > *:nth-child(even):hover {background: #111010; border: 1px solid #050505; margin-top: 2px; margin-bottom: 2px; padding: 5px; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s}
+
+.board .off .aa, .board .off img {opacity: 1}
+.board .off:hover .aa, .board .off:hover img {opacity: 1}
+/* fix per Opera */
+.board .off .aa {min-height: 20px}
+.board .on {background: #29241F; border: 1px solid #485861; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s; padding: 5px}
+.board .on:hover {background: #29241F; border: 1px solid #485861; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s; padding: 5px}
+.board .on:nth-child(even):hover {background: #29241F; border: 1px solid #485861; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s; padding: 5px}
+/* .on .off .annuncio .importante .calda .chiusa .spostata */
+/* se non si specifica .forum ha effetto anche sul blog */
+.forum .annuncio {background: #485861; border: 4px solid #354047; border-radius: 10px; margin-bottom: 5px}
+.forum .annuncio:nth-child(even) {background: #485861; border: 4px solid #354047; border-radius: 10px; margin-bottom: 2px}
+.forum .importante {background: #8F1F28; border: 4px solid #7E171E; margin-bottom: 5px}
+.forum .importante:nth-child(even) {background: #8F1F28; border: 4px solid #7E171E; margin-bottom: 5px}
+/* SELEZIONE RIGA: MultiQuote e Moderazione */
+/*.topic .focus {opacity: .6} <- default */
+.focus {color: #E7DDCA !important; background: #8F1F28 !important}
+.focus:nth-child(even) {color: #E7DDCA !important; background: #8F1F28 !important}
+.cp .focus *, .forum .focus *, .blog .focus .title2, .blog .focus .tags * {color: #E7DDCA !important; background: #8F1F28 !important; border: 1px solid #7E171E}
+
+.web a {margin-bottom: 5px; font: 18px unifrakturmaguntia; color: #7E171E; text-transform: lowercase}
+.web a:hover {margin-bottom: 5px; font: 18px unifrakturmaguntia; color: #5D6C71; text-transform: lowercase; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s}
+.desc {font: 9px neucha; letter-spacing: 1px; text-transform: lowercase; color: #AFA594; text-align: justify}
+.on .web, .board .on .zz a, .forum .on .zz a {font-weight: bold}
+.spostata .web a {color: #4C6570; font-style: italic}
+
+
+/* MENU LATERALE BY JASOO da tutorial by //fuckyeah.blogfree.net/ */
+.menuwrap .left > .menu > a {margin-left: 0}
+.menuwrap .left {position: absolute}
+.menuwrap .left li {display: inline-block}
+.menuwrap .avatar {display: none}
+.menuwrap .left > li > a {font: 25px 'unifrakturmaguntia'; text-transform: lowercase; color: #E7DDCA; background: #485861; font-weight: bold; letter-spacing: 2px; padding: 15px 20px}
+.menuwrap .left > .menu:nth-child(2) > a {margin-left: 0; text-align: center; font: 9px calibri; text-transform: uppercase; color: #E7DDCA; font-weight: bold; letter-spacing: 2px; background: transparent}
+.menuwrap .left > .menu:nth-child(3) > a {margin-left: 0; text-align: center; font: 9px calibri; text-transform: uppercase; color: #E7DDCA; font-weight: bold; letter-spacing: 2px; background: transparent}
+.menuwrap .left > .menu:nth-child(4) > a {margin-left: 0; text-align: center; font: 9px calibri; text-transform: uppercase; color: #E7DDCA; font-weight: bold; letter-spacing: 2px; background: transparent}
+.menuwrap .left > .menu:nth-child(5) > a {margin-left: 0; text-align: center; font: 9px calibri; text-transform: uppercase; color: #E7DDCA; font-weight: bold; letter-spacing: 2px; background: transparent}
+.menuwrap em {position: absolute; padding: 10px; color: #E7DDCA !important; font: 11px calibri !important; margin-left: -20px}
+.submenu li {padding: 5px; line-height: 1.4em; text-shadow: none; border-top: 1px solid #0B0A0A !important}
+.menuwrap .right {padding: 16px 20px}
+.left .menu ul {background: #0B0A0A; border: 2px solid #050505; border-radius: 3px}
+.right .menu ul {background: #0B0A0A; border: 2px solid #050505; border-radius: 3px}
+.left .menu ul ul {position: absolute; margin-top: 0; left: 15em}
+/* MENU principale */
+.menuwrap {font: 10px calibri; color: #E7DDCA !important; background: #111010; /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #485861, #111315); /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #485861, #111315); padding: 0; width: 1170px}
+.menuwrap li {line-height: 2.6em; color: #E7DDCA}
+.menuwrap a {margin: 0; padding: 0 11px; font-size: 11px; color: #8F8779}
+.menuwrap a:hover {color: #E7DDCA; border: 0}
+.menuwrap .icon a {padding: 0 6px}
+#m_up a {padding: 0 11px 0 0}
+#c_up {position: absolute; right: 10px; bottom: 10px; opacity: .5}
+#f_up {position: fixed; bottom: 20px; right: 1%; opacity: .9}
+.p_up:hover, #c_up:hover, #f_up:hover {opacity: 1; text-decoration: none; border: 0}
+
+/* esci e news */
+.menuwrap b {color: #E7DDCA}
+
+/* numero msg e link REGISTRATI */
+.menuwrap em {padding: 2px 5px; color: #E7DDCA; text-shadow: none; background: #111010; border: 3px solid #050505; border-radius: 6px}
+
+.menuwrap .nick {margin-left: .6em}
+.menuwrap form {padding: 0 11px 0 5px}
+/* MENU contestuale(dropdown) */
+.menu > a:hover, .menu:hover > a {color: #E7DDCA}
+.menu ul {width: 150px; background: #111010; border: 1px solid #0B0A0A; text-transform: uppercase; padding: 10px; padding-top: 15px; padding-bottom: 15px}
+.left .menu ul {background: #111010; border: 2px solid #050505; border-radius: 3px}
+.menu li {padding: 3px 8px; line-height: 1.4em; text-shadow: none; border-top: 1px solid transparent; text-align: center}
+.menu li:first-child {padding-top: 0; border-top: 5px solid #111010 !important}
+.menu li strong {padding: 0; color: #E7DDCA; font: 8px calibri; letter-spacing: 1px}
+.menu li a {font: 9px calibri; text-transform: uppercase; padding: 3px 8px !important; color: #E7DDCA !important; background: #111010; border: 2px solid #050505 !important; letter-spacing: 1px; font-weight: bold}
+.menu li a:hover, .menu li:hover > a {font: 9px calibri; text-transform: uppercase; background: #050505; border: 2px solid #050505 !important; letter-spacing: 1px; font-weight: bold; color: #E7DDCA; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s}
+/* SUB MENU contestuale(dropright) */
+/* Sposta msg pvt */
+.submenu.alternative ul {border-top: 1px solid #9D2B31; margin-top: -2px}
+.submenu.alternative li:first-child {padding: 3px 4px; border-top: 0}
+/* LOGIN VELOCE */
+.menuwrap label, .menuwrap form a {padding: 0; font-size: 10px}
+.menuwrap label:hover {color: #0B0A0A}
+.menuwrap input {padding: 3px; font: 11px verdana, arial, sans-serif; color: #0B0A0A; background: #9D2B31; border: 1px solid #9D2B31}
+.menuwrap input:hover {cursor: pointer; background: #9D2B31}
+.menuwrap input:focus {cursor: default; background: #9D2B31}
+.menuwrap input[type=submit] {padding: 2px; color: #0B0A0A; border-radius: 0; background: #9D2B31}
+.menuwrap input[type=submit]:hover {color: #B8AD9B; background: #0B0A0A}
+.menuwrap .left li.login {display: block !important}
+.menuwrap .left > li.login > a {font-size: 0; border: 0; color: transparent; margin: 3px 7px; background: url('https://i.imgur.com/wD8ycF8.png') no-repeat center, #9D2B31; width: 80px; height: 80px; padding: 10px; border-radius: 100%; margin-left: 50px; border: 8px solid #E7DDCA}
+.menuwrap .left > li.login_with > a {font-size: 0; border: 0; color: transparent; margin: 3px 7px; background: url('https://i.imgur.com/KskDRfp.png') no-repeat center, #9D2B31; width: 80px; height: 80px; padding: 10px; border-radius: 100%; margin-left: 50px; border: 8px solid #E7DDCA}
+/* CERCA */
+.menuwrap .search input {padding-right: 20px; color: #E7DDCA; background: #0B0A0A}
+.menuwrap .search input:hover {color: #E7DDCA; background-color: #0B0A0A}
+
+
+/* Menu Utente: Tendina a comparsa - //ffmagazine.forumfree.it/?t=62259934 */
+.menuwrap li > ul {margin-top: 20px; -webkit-transition:all .2s ease; -moz-transition:all.2s ease; -o-transition:all .2s ease; display: block !important}
+.menuwrap li:hover > ul {margin-top: 0; opacity: 1; visibility: visible}
+.menu ul {display: block; visibility: hidden; opacity: 0}
+
+/* TABS(definizioni valide per tutti i tabs, interni ed esterni al container)*/
+.tabs {font: 8px calibri; text-transform: uppercase; letter-spacing: 1px}
+.tabs li {vertical-align: bottom; margin-left: 5px}
+.tabs li:first-child {margin: 0}
+
+/* variante per tabs laterali non ruotati */
+.tabs.no_rotate li {margin: 0; margin-top: 5px}
+.tabs.no_rotate.alternative li {margin-top: 10px}
+
+.tabs a {display: block; margin: 5px; padding: 10px; text-decoration: none; font-weight: bold; color: #AFA594; background: #0B0A0A; border: 1px solid #050505; border-radius: 20px}
+.tabs a:hover {color: #E7DDCA; background: #7E171E; border: 1px solid #5C1014; border-radius: 20px}
+.tabs .current a {color: #E7DDCA; background: #354047; border: 1px solid #293239; border-radius: 20px}
+
+/* variante per tabs laterali non ruotati */
+.tabs.left.no_rotate a {color: #E7DDCA; background: #354047; border: 1px solid #293239; border-radius: 20px}
+.tabs.right.no_rotate a {color: #E7DDCA; background: #7E171E; border: 1px solid #5C1014; border-radius: 20px}
+
+/* i tabs in basso voglio che abbiano background e border del container */
+.tabs.bottom a {color: #AFA594; background: #0B0A0A; border: 1px solid #050505; border-radius: 20px}
+.tabs.bottom a:hover {color: #E7DDCA; background: #354047; border: 1px solid #293239; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s; border-radius: 20px}
+
+/* TABS disposti attorno il container */
+
+/* 30px come il margin del container */
+.tabs.top {text-align: right; position: relative; top: 30px}
+/* 31= 30px come il margin del container e 1px per nascondere il bordo del container di 1px */
+.tabs.bottom {text-align: right; position: relative; bottom: 31px}
+
+/* ATTENZIONE: per sistemare la distanza dei tabs laterali dal container si suggerisce di modificare height */
+/* il padding serve a indicare da quale punto dell'asse verticale del container iniziano i tabs */
+.tabs.rotate {height: 25px; padding: 0 105px}
+.tabs.left.rotate {left: -25px}
+
+/* variante per tabs laterali non ruotati */
+/* 130px ha lo stesso scopo di 105px per tabs.rotate, il secondo numero, 1px, deve invece essere uguale al bordo del container */
+.tabs.no_rotate {padding: 130px 1px}
+
+
+/* come colorare i tabs attorno il container in modo diverso uno dall'altro */
+.tabs.right a {color: #E7DDCA; background: #7E171E; border: 1px solid #5C1014; border-radius: 20px; margin-left: -25px}
+.tabs.right a:hover {color: #E7DDCA; background: #354047; border: 1px solid #293239; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s; border-radius: 20px; margin-left: -25px}
+
+.tabs.left a {color: #E7DDCA; background: #354047; border: 1px solid #293239; border-radius: 20px; margin-right: -25px}
+.tabs.left a:hover {color: #E7DDCA; background: #7E171E; border: 1px solid #5C1014; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s; border-radius: 20px; margin-right: -25px}
+
+
+/* Control Panel: Messenger, UserCP e ModCP */
+.cp .tabs {text-align: left}
+.cp .tabs .current a {font: 9px calibri; text-transform: uppercase; font-weight: bold; color: #E7DDCA; background: #354047; border: 1px solid #293239}
+/* edit avatar */
+.tabs2 div:hover {background: #7E171E}
+.tabs2 .current div {background: #7E171E !important}
+
+/* non voglio che l'angolo in alto a sinistra di skin_tbl sia arrotondato perch ci sono dei tab */
+#msg .cp .skin_tbl, #user .cp .skin_tbl {border-radius: 0 5px 5px 5px}
+#msg .cp .sunbar.top, #user .cp .sunbar.top {border-radius: 0 5px 0 0}
+
+#msg .cp .sunbar, #user .cp .sunbar, #send .send .sunbar {padding-left: 2%; padding-right: 2%; text-align: right}
+
+/* INBOX: lista messaggi privati */
+#msg .cp .web {font: 14px verdana}
+#msg .cp .post {background: #D8CFBF}
+
+
+/* RISPOSTA */
+#loading .top, .summary .list .top {color: #E7DDCA; border-bottom: 1px solid #050505}
+#loading .bottom, .summary .list .bottom {border-top: 1px solid #050505}
+
+.fast.send .sunbar {font-weight: bold; font-size: 11px; color: #E7DDCA; text-shadow: none; background: #0B0A0A !important}
+
+.sunbar {text-align: center; font: 8px calibri; text-transform: uppercase; color: #E7DDCA; background: #7E171E !important; letter-spacing: 2px}
+.sunbar.top {border-radius: 5px 5px 0 0}
+.sunbar.bottom {border-radius: 0 0 5px 5px}
+.sunbar a {color: #E7DDCA}
+.sunbar a:hover {border-bottom-color: #0B0A0A}
+
+.summary .skin_tbl {border: 0}
+.summary .list > * {border-top: 1px dotted #0B0A0A}
+.summary .list > *:first-child {border: 0}
+.summary .list {font-size: 11px}
+.summary .quote, .summary .code {font-size: 10px}
+
+
+/* SONDAGGI */
+/* line height utile per centrare il testo verticalmente */
+.bar {background: #B89456; height: 15px; line-height: 15px; font-size: 10px; color: #E7DDCA !important}
+.bar div {background: #9FB2BA}
+.max .bar {background: #8F1F28}
+.max .bar div {background: #6E745D}
+.poll .list {font: 9px calibri; text-transform: uppercase; color: #0B0A0A; letter-spacing: 1px}
+
+/* DISCUSSIONI */
+.topic .mtitle {font: 9px calibri; text-transform: uppercase; text-align:center; color: #E7DDCA; padding: 3px}
+.post {background: #0B0A0A; margin-top: 5px}
+.post:first-child {border: 0}
+.post:nth-child(even) {background: #0B0A0A}
+.title2.top .right .when {color: #E7DDCA}
+.title.top .left, .title.top .right, .title2.top .right {font: 9px calibri; text-transform: uppercase}
+#topic .title2.top .left, #forum .title2.top .left, #blog .post .title2.top .left, #msg .post .title2.top .left {background: #0B0A0A}
+#topic .title2.bottom .left, #forum .title2.bottom .left, #blog .post .title2.bottom .left, #msg .post .title2.bottom .left {background: #0B0A0A}
+.post .center .right {padding: 10px 10px 10px 0}
+.post .center .left {background: #transparent}
+.post .right {padding-left: 10px !important}
+.post .bottom {font-size: 11px}
+.topic .color {margin-left: 15px; position: relative; width: 1020px !important; padding: 10px 5px; text-align: justify; margin-top: 10px}
+.color {font-size: 13px; line-height: 1.6em; color: #766E65; font-family: georgia; text-align:justify}
+.color a {color: #9CA5A2; font-weight: bold}
+.color a:hover {color: #E7DDCA}
+.color hr {border: 1px solid #050505; height: 4px; background: #111010; /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #485861, #111315); /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #485861, #111315)}
+.edit {font: 10px calibri; color: #827A70}
+
+.post .details {display: inline-block; background: #8F1F28; width: 397px; height: 60px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-top: 0; padding: 10px; margin-top: -80px}
+.post .top .right {background-color: #354047 !important; padding: 10px; text-transform: uppercase; width: 608px; margin-left: 417px; padding-right: 35px; padding-left: 55px; margin-top: -8px; padding-top: 29px; height: 41px}
+.post .top .right img {padding-left: 10px}
+.post td.left, .post td.right {display: block}
+.post .avatar {position: absolute}
+.post .avatar img {width: 60px; height: 60px; background-size: cover}
+.post .nick {position: absolute; padding: 10px; background: #7E171E; width: 305px; margin-top: 5px; margin-bottom: 2px; text-align: left; text-transform: lowercase; margin-left: 70px; border-radius: 5px}
+.post .nick a {font: 15px unifrakturmaguntia; color: #E7DDCA; letter-spacing: 2px}
+
+.topic .u_rank {display: none}
+.topic .u_rank img {display: none}
+.topic .u_title {display: none}
+.topic .u_title img {display: none}
+.topic .u_group dt, .u_posts dt, .u_location dt, .topic .u_reputation dt {background: #53626A; margin-right: 10px; color: #E7DDCA; padding: 2px 5px; border-radius: 2px}
+.topic .u_group dt {margin-left: -5px}
+.topic .u_group {display: inline-block; background: #070707; color: #E7DDCA; padding: 4px 8px; font: 8px calibri; text-transform: uppercase; letter-spacing: 1px; margin-top: 0; margin-left: 65px; border-radius: 5px}
+.topic .u_posts {display: inline-block; background: #070707; color: #E7DDCA; padding: 5px; font: 8px calibri; text-transform: uppercase; letter-spacing: 1px; margin-top: 0; margin-left: 10px; border-radius: 5px}
+.topic .u_location {display: inline-block; background: #070707; color: #E7DDCA; padding: 5px; font: 8px calibri; text-transform: uppercase; letter-spacing: 1px; margin-top: 0; margin-left: 10px; border-radius: 5px}
+.topic .u_reputation {display: inline-block; background: #070707; color: #E7DDCA; padding: 5px; font: 8px calibri; text-transform: uppercase; letter-spacing: 1px; margin-left: 10px; border-radius: 5px}
+.u_status dt, .topic .u_status {display: none}
+.topic .signature {background: #5C1014; padding: 10px}
+.topic .signature a {color: #2A0709; font-weight: bold}
+
+#msg .u_rank, #msg .u_title, #msg .u_group, #msg .u_posts, #msg .u_location, #msg .u_reputation {display: none}
+/* CITAZIONI, SPOILER e CODICI annidati */
+/* 1 livello */
+.code {padding: 5px 10px; font: 11px arial; font-weight: normal; color: #6C6258; text-align: justify; background: #070707; border: 1px solid #050505}
+.quote {padding: 10px; font: 11px arial; line-height: 120%; font-weight: normal; color: #6C6258; text-align: justify; background: #070707; border: 1px solid #050505}
+.quote a {color: #6C6258 !important}
+.quote a:hover {font-style: italic}
+.quote del {color: #6C6258}
+
+.code_top {background: #070707; border: 1px solid #050505; text-align: center; font-family: calibri; font-size: 10px; font-weight:normal; text-transform:uppercase; letter-spacing: 2px; color: #6C6258; line-height: 13px; padding-bottom: 0; margin-bottom: -3px !important}
+
+/* TAGBOARD e CHAT */
+.tag, .chat {margin-bottom: 8px}
+.tag .nickname {font: 9px calibri; text-transform: uppercase; font-weight: bold; color: #E7DDCA; background: #7E171E; padding: 2px 4px}
+.tag .nickname:hover {font: 9px calibri; text-transform: uppercase; font-weight: bold; color: #E7DDCA}
+.tag .when {font: 9px calibri; text-transform: uppercase; color: #AFA594}
+.tmsg a {background: #556770; border-radius: 4px 22px/22px 4px; color: #E7DDCA !important; padding: 2px; font: 8px calibri; text-transform: uppercase; letter-spacing: 1px}
+.tmsg a:hover {background: #7E171E; border-radius: 22px 4px/4px 22px; color: #E7DDCA; font: 8px calibri; text-transform: uppercase; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s}
+.tmsg b {background: #485861; color: #E7DDCA; padding: 4px 10px; border-radius: 10px; font: 8px calibri; text-transform: uppercase; letter-spacing: 1px}
+.tag .list, .side_tag .list {font-size: 10px; padding: 4px}
+.tag.mainbg list {background: #0B0A0A}
+.tag.mainbg list > *:nth-child(even) {background: #0B0A0A}
+.tag .textinput, .side_tag .textinput {font-size: 10px; padding: 1px}
+.tag li {color: #AFA594; background: #111010; border: 1px solid #080808; margin: 3px}
+.tag li:hover {color: #AFA594; background: #080808; border: 1px solid #111010; margin: 3px; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s}
+.tag .list > *:nth-child(even), .tag table.mainbg tr:nth-child(even) {color: #AFA594; background: #111010; border: 1px solid #080808; margin: 3px}
+.tag .list > *:nth-child(even):hover, .tag table.mainbg tr:nth-child(even):hover {color: #AFA594; background: #080808; border: 1px solid #111010; margin: 3px; -moz-transition: all 2s; -webkit-transition: all 2s; -o-transition: all 2s}
+.tag a {color: #6C6258}
+.side_tag a {color: #9FB2BA}
+.tag a:hover {color: #C9BEA9}
+.side_tag a:hover {color: #E7DDCA}
+.tag .ww td {background: #211E1C; padding: 5px; margin-top: 0}
+.tag .ww td br {display: none}
+.tag .ww td > *:nth-child(2) {display: none} /* 300 */
+.tag .ww td > *:nth-child(6) {display: none} /* Colore */
+.tag .codebuttons:last-child {margin-left: 0; text-transform: uppercase; font: 9px calibri; padding: 5px; width: 100px !important; border-radius: 0; border: 0} /*INVIO*/
+.tag .codebuttons {padding: 5px !important; margin: 0; width: 30px !important; height: 30px !important; font: 8px calibri; border-radius: 100%}
+.tag .textinput {height: 15px !important; background: #0B0A0A !important; color: #AFA594; font-weight: bold; border: 1px solid #050505; padding: 3px}
+/* LISTA UTENTI ONLINE */
+.online .yy a {font-weight: bold}
+
+
+/* STATISTICHE */
+#board .stats {margin-top: 20px}
+#board .stats a {color: #94939B}
+#board .stats .skin_tbl {border: 0; padding: 0; font: 10px calibri; text-transform: uppercase; color: #6C6258}
+#board .stats .skin_tbl.top {border: 0; border-radius: 5px 5px 0 0}
+#board .stats .skin_tbl.bottom {border-radius: 0 0 5px 5px}
+#board .stats .mback {display: none}
+#board .stats .top .mback {border-radius: 5px 5px 0 0}
+
+
+/* simbolo tra un nick e il successivo */
+.users li:before {content:' - '; color: #8F8779; font-weight: bold} .users li:first-child:before {content:''}
+.users a:hover, .groups a:hover {border-bottom: 1px dotted #827A70}
+
+
+/* COLORI UTENTI */
+.box_visitatore .details {border: 0; background: transparent}
+.daconvalidare {font-style: italic}
+.male {background: #5D6B63; border-radius: 4px 22px / 22px 4px; padding: 2px 3px; color: #E7DDCA !important; font: 9px calibri; letter-spacing: 1px; text-transform: uppercase} .female {background: #5D6B63; border-radius: 4px 22px / 22px 4px; padding: 2px 3px; color: #E7DDCA !important; font: 9px calibri; letter-spacing: 1px; text-transform: uppercase}
+.amministratore {background: #7E171E; border-radius: 4px 22px / 22px 4px; padding: 2px 3px; color: #E7DDCA !important; font: 9px calibri; letter-spacing: 1px; text-transform: uppercase}
+.moderatore {background: #7E171E; border-radius: 4px 22px / 22px 4px; padding: 2px 3px; color: #E7DDCA !important; font: 9px calibri; letter-spacing: 1px; text-transform: uppercase}
+.gruppo1 {background: #7E171E; border-radius: 4px 22px / 22px 4px; padding: 2px 3px; color: #E7DDCA !important; font: 9px calibri; letter-spacing: 1px; text-transform: uppercase}
+.gruppo2 {background: #354047; border-radius: 4px 22px / 22px 4px; padding: 2px 3px; color: #E7DDCA !important; font: 9px calibri; letter-spacing: 1px; text-transform: uppercase}
+.gruppo3 {background: #18201D; border-radius: 4px 22px / 22px 4px; padding: 2px 3px; color: #E7DDCA !important; font: 9px calibri; letter-spacing: 1px; text-transform: uppercase}
+.gruppo4 {background: #9D2B31; border-radius: 4px 22px / 22px 4px; padding: 2px 3px; color: #E7DDCA !important; font: 9px calibri; letter-spacing: 1px; text-transform: uppercase}
+.gruppo5 {background: #5D6B63; border-radius: 4px 22px / 22px 4px; padding: 2px 3px; color: #E7DDCA !important; font: 9px calibri; letter-spacing: 1px; text-transform: uppercase}
+.gruppo6 {background: #5D6B63; border-radius: 4px 22px / 22px 4px; padding: 2px 3px; color: #E7DDCA !important; font: 9px calibri; letter-spacing: 1px; text-transform: uppercase}
+.groups dd:before, .groups dd:after {color: transparent; opacity: 0}
+
+
+/* REGISTRAZIONE RAPIDA */
+.reg {margin-bottom: 30px; padding: 2px; background: #766E65; border: 1px solid #B8AD9B; border-radius: 5px}
+.reg .skin_tbl {border: 0}
+
+
+/* AVVISI */
+/* pop up */
+.popup > div {background: #7E171E !important; border: 5px solid #5C1014; color: #E7DDCA !important; font: 11px georgia; letter-spacing: 1px; padding: 10px}
+#redirect .info {background: #354047 !important; border: 5px solid #232F2B; color: #E7DDCA !important; font: 11px georgia; letter-spacing: 1px; padding: 10px}
+
+.navsub .info {font-size: .8em}
+.alert, .info {border-radius: 0}
+.alert {background: #7E171E !important; border: 5px solid #5C1014; color: #E7DDCA !important; font: 11px georgia; letter-spacing: 1px; padding: 10px}
+.info {background: #354047 !important; border: 5px solid #232F2B; color: #E7DDCA !important; font: 11px georgia; letter-spacing: 1px; padding: 10px}
+.alert a, .info a {color: #E7DDCA}
+.alert a:hover {color: #E7DDCA}
+
+
+/* PROFILO */
+.profile .tabs {text-align: right; padding-top: 10px}
+.profile h2 {margin-top: 1.5%; padding: 10px; background-color: #0B0A0A; border: 1px solid #050505}
+.profile .avatar img {display: inline-block; width: 100px !important; height: 100px !important; background-size: cover; border: 9px solid #354047; border-radius: 100%}
+.profile .nick {background: #354047; padding: 10px 15px; font: 8px calibri; text-transform: uppercase; letter-spacing: 2px; color: #E7DDCA; border: 3px solid #354047; margin-left: -8px}
+.profile dl {font-size: 11px}
+.profile .u_status {display: none !important}
+.profile .list {font: 8px calibri; background: #E7DDCA !important; text-transform: uppercase}
+.profile .mini_buttons {background: #354047; border: 1px solid #354047; padding: 10px 15px; font: 8px calibri; text-transform: uppercase; letter-spacing: 2px; color: #E7DDCA; margin-top: -20px}
+
+.profile .list dl {font: 8px calibri; text-transform: uppercase; color: #E7DDCA}
+.profile .list dt {font: 8px calibri; text-transform: uppercase; color: #E7DDCA}
+.profile .list dd {color: #E7DDCA}
+.profile .list dl a {border-radius: 100%; width: 25px; height: 25px; color: #E7DDCA}
+.profile .left {width: 28% !important; vertical-align: top; background: #0B0A0A}
+.profile .right {width: 68% !important; background: #0B0A0A; color: #AFA594}
+
+/* non voglio che l'angolo in alto a destra di skin_tbl sia arrotondato perch ci sono dei tab */
+.profile .skin_tbl {background: #D8CFBF}
+.profile .left {position: relative}
+
+
+
+/* NUMERI PAGINA indicati accanto al TITOLO di un TOPIC */
+.pages2 {font-size: 10px; font-family: calibri; text-transform: lowercase; font-variant: small-caps} .pages2:before, .pages2:after {content:''}
+.pages2 li {margin: 0 2px; padding: 0}
+.pages2 li:first-child a {background: transparent; border: 0}
+/* indicando a:link e a:visited i numeri rimangono colorati di nero anche se la riga viene selezionata e ha classe .focus */
+.pages2 a:link, .pages2 a:visited {padding: 0 4px; text-shadow: none !important; background: #485861; color: #E7DDCA !important; border-radius: 4px 22px / 22px 4px}
+.pages2 a:hover {color: #E7DDCA; background: #8F1F28; border-radius: 4px 22px / 22px 4px}
+
+/* NUMERI PAGINA esterni alle tabelle */
+.top .pages {text-align: center; padding-bottom: 15px}
+.bottom .pages {text-align: center; padding-top: 20px}
+.left .pages {padding: 0}
+
+.pages {font-size: .8em}
+
+.pages li {margin: 0 .2em; padding: 0; vertical-align: middle}
+.pages .current:before, .pages .current:after, .pages .lastpost:before, .pages .lastpost:after {content:''}
+
+.pages li a, .pages .current {padding: 2px 5px; font: 10px calibri; font-variant: small-caps; text-transform: lowercase; background: #485861; border-radius: 4px 22px / 22px 4px; color: #E7DDCA !important}
+.pages li a:hover {color: #E7DDCA !important; background: #050505}
+.pages .current {color: #E7DDCA !important; background: #8F1F28 !important; border-radius: 4px 22px / 22px 4px}
+
+/* INPUT e BOTTONI */
+.codebuttons, .textinput {font: 8px calibri; background: #0B0A0A; color: #AFA594; padding: 5px; border: 1px solid #050505; letter-spacing: 1px}
+.forminput {font: 10px calibri; background: #0B0A0A; color: #AFA594; padding: 5px; border: 1px solid #050505; letter-spacing: 1px}
+
+[rows].textinput {padding: 4px; line-height: 2em; font: 13px georgia; background: #0B0A0A; color: #AFA594}
+
+/* bagliore azzurro */
+.forminput[type=text], .forminput[type=password], .textinput {transition: all .4s ease; -moz-transition: all .4s ease; -o-transition: all .4s ease; -webkit-transition: all .4s ease}
+.textinput:focus, .forminput[type=text]:focus, .forminput[type=password]:focus {outline: none; border-color: #050505; box-shadow: 0 0 3px #7E171E}
+
+/* bbcode */
+.codebuttons {background: #0B0A0A; color: #E7DDCA; padding: 5px; border: 1px solid #050505; letter-spacing: 1px; text-transform: uppercase} .codebuttons:hover {background: #7E171E; padding: 5px; border: 1px solid #7E171E; text-transform: uppercase; color: #E7DDCA; -moz-transition: all 1s ease; -webkit-transition: all 1s ease; -o-transition: all 1s ease}
+.forminput:hover {background: #0B0A0A; color: #E7DDCA}
+
+/* bottone invio risposta */
+.darkbar .forminput, .fast.send .forminput {background: #0B0A0A; font: 9px 'Calibri'; text-transform: uppercase; color: #E7DDCA; border: 1px solid #050505; padding: 10px 15px; letter-spacing: 2px}
+.darkbar .forminput:hover, .fast.send .forminput:hover {background: #354047; font: 9px 'Calibri'; text-transform: uppercase; color: #E7DDCA; letter-spacing: 2px; padding: 10px 15px; -moz-transition: all 1s ease; -webkit-transition: all 1s ease; -o-transition: all 1s ease}
+.darkbar input.forminput, .fast.send input.forminput {background: #0B0A0A; font: 9px 'Calibri'; text-transform: uppercase; color: #E7DDCA}
+
+
+
+
+/* Nuova Disc. e Rispondi */
+.buttons {padding: 5px; margin-top: 5px; margin-bottom: 5px} .sidebar .buttons {padding: 0 0 0 0}
+.buttons a {transition: all 2s ease-out; border: 0; margin-left: 12px; background: #7E171E; font: 9px calibri; text-transform: uppercase; color: #E7DDCA !important; padding: 5px 10px; letter-spacing: 2px}
+.buttons a:hover {border: 0; margin-left: 12px; background: #46575F; font: 9px calibri; text-transform: uppercase; color: #E7DDCA !important; padding: 5px 10px; letter-spacing: 2px}
+.buttons a:first-child {margin: 0}
+
+/* bordo e sfondo dei bottoni viene assegnato a '.buttons span' invece che a '.buttons a' perch nel caso in cui nel pannello amministrativo delle immagini venissero messi dei bottoni, gli effetti sarebbero applicati anche a loro, ma questo non lo vogliamo */
+.buttons span {padding: 3px 9px; font-size: 18px; color: #050505; text-shadow: -1px -1px 1px #8F8779; background: #A6A6A6; border: 1px solid #6C6258; border-bottom-color: #444; border-radius: 5px; box-shadow: 0 2px 6px rgba(0, 0, 0, .5), inset 0 1px rgba(255, 255, 255, .3), inset 0 10px rgba(255, 255, 255, .2), inset 0 10px 20px rgba(255, 255, 255, .25), inset 0 -15px 30px rgba(0, 0, 0, .3)}
+.buttons span:hover {background: #050505; -webkit-transition-property: all; -webkit-transition-duration: 2s; -o-transition-property: all; -o-transition-duration: 2s; -moz-transition-property: all; -moz-transition-duration: 2s}
+
+/* MP, E-mail, Web... */
+.mini_buttons a {border: 0; line-height: 2.5em; font-weight: bold; font-size: 10px}
+.post .mini_buttons a {line-height: 1em; font-size: 11px}
+
+/* .mini_buttons > * seleziona anche il bottone di Facebook */
+.mini_buttons > * {margin-left: 10px}
+.post .mini_buttons > * {margin-left: 12px}
+.post .bottom .mini_buttons > * {margin-left: 14px}
+.mini_buttons > *:first-child {margin: 0 !important}
+
+/* scritta multiquote */
+.title2 label {font-weight: bold}
+
+/* Rircerca post */
+#search.posts .post {margin: 10px; border: none}
+
+/* LOGO senza cornice */
+.logo {margin: 0 0 30px 0} .logo a:hover {border: 0}
+/* LOGO con cornice */
+.header {margin-bottom: 30px; border: 1px solid rgba(0, 0, 0, .5); border-radius: 10px; box-shadow: 0 2px 6px rgba(0, 0, 0, .5)}
+.header, .header a {border-radius: 10px}
+/* altezza contenitore del logo ed effetto glass */
+.header a {display: table; width: 100%; height: 130px; margin: 0; padding: 0; letter-spacing: 2px; word-spacing: 4px; font: italic 39px calibri, arial; color: #EEF; text-shadow: 0 -1px 1px #050505; box-shadow: inset 0 1px rgba(255, 255, 255, .3), inset 0 10px rgba(255, 255, 255, .2), inset 0 10px 20px rgba(255, 255, 255, .25), inset 0 -15px 30px rgba(0, 0, 0, .4)}
+.header a:hover {color: #E7DDCA; background: rgba(255, 255, 255, .04); border: 0}
+/* posizione del testo */
+.header span {display: table-cell; padding: 0 80px; vertical-align: middle; text-align: left}
+/* posizione del logo */
+.header h1 {background-position: 85% 50%}
+body {background-image: url(url_background_got)}
+
+@media screen and (max-width: 960px) {.container, .tabs.top, .tabs.bottom {max-width: 100%; width: auto}
+ .forum .aa {width: 6%} .forum .bb {width: 44%} .forum .xx {display: none} .forum .yy {width: 20%} .forum .zz {width: 22%}}
+@media screen and (max-width: 768px) {{display: none} #centerdiv {margin-right: 0; margin-left: 0}
+ .board .aa, .forum .aa {width: 8%} .board .bb, .forum .bb {width: 54%} .board .zz, .forum .zz {width: 32%}
+ .post .center .left {min-width: 0 !important; padding-right: 4px} .post .center .left * {max-width: 60px !important} .post .avatar {max-width: 60px; height: auto; border-radius: 0} .post .u_status, .post .bottomborder, .thumbs, .title .aa {display: none !important} .members .bb, .group .bb, .online .bb {padding-left: 10px !important}}
+@media screen and (max-width: 600px) {{display: none}
+ .post .top, .post .center, .post .bottom, .post .top > *, .post .bottom > * {display: block; max-width: none !important}
+ .board .who, .forum .who, .board .where, .board .when, .forum .when {display: inline-block !important}
+ .board .where, .board .when, .forum .when {padding-right: 2%} .forum .when * {font-weight: normal}
+ .board .aa, .forum .aa {width: 18%} .board .bb, .forum .bb {width: 78%} .board .zz, .forum .zz {width: 78%; padding-left: 21%; margin-top: -4px}
+ .group .left {width: 40%} .group .right {width: 56%} .group .aa {width: 20%} .group .bb {width: 32%} .group .cc, .group .title .zz {display: none} .group .yy {width: 15%} .group .xx {width: 25%} .group .zz {width: 98%; margin-top: -24px}
+ .navsub .left {max-width: 100%} .pages .jump {display: none} .pages li a {white-space: normal !important}
+ {display: inline-block !important; padding: 0 0 15px 0 !important}}
+ .menuwrap {height: auto !important; white-space: nowrap} .menuwrap > *, .menuwrap > * > * {height: auto !important} .menu {white-space: normal} .quote_top, .quote, .code_top, .code {width: auto !important; width: 95%; margin: 2pt 14pt 2pt 14pt !important; margin: 3px} .quote_top a {text-decoration: none; border: 0} {display: none} .mback_left div {display: block; visibility: hidden; height: 0}
+
+
+
+/*=========================================================
+ game of thrones override — the subterraneans code
+ incolla questo blocco in fondo al css se vuoi solo sovrascrivere.========================================================= */:root {--got-black: #050505;
+ --got-ink: #0B0A0A;
+ --got-iron: #111315;
+ --got-stone: #1B1817;
+ --got-stone2: #25211E;
+ --got-panel: #171514;
+ --got-panel2: #211E1C;
+ --got-gold: #A67C3F;
+ --got-gold2: #B89456;
+ --got-red: #7E171E;
+ --got-red2: #9D2B31;
+ --got-ice: #9FB2BA;
+ --got-ice2: #C9D5D8;
+ --got-text: #D8CFBF;
+ --got-soft: #9A9183;
+ --got-line: rgba(184, 148, 86, .28)}
+
+/* base */
+html, body {min-height: 100%}
+
+body {font: 11px 'Jost', Arial, sans-serif !important;
+ color: var(--got-soft) !important;
+ text-align: center !important;
+ background:
+ radial-gradient(circle at 15% 0%, rgba(126, 23, 30, .22), transparent 30%),
+ radial-gradient(circle at 85% 0%, rgba(159, 178, 186, .14), transparent 28%),
+ linear-gradient(rgba(5, 5, 5, .86), rgba(5, 5, 5, .94)),
+ url(url_background_got) center/cover fixed no-repeat !important;
+ overflow-x: hidden}
+
+body:before {content: "";
+ position: fixed;
+ inset: 0;
+ pointer-events: none;
+ background:
+ linear-gradient(90deg, rgba(5, 5, 5, .78), transparent 25%, transparent 75%, rgba(5, 5, 5, .78)),
+ repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0, rgba(255, 255, 255, .018) 1px, transparent 1px, transparent 4px);
+ z-index: -1}
+
+a {color: var(--got-gold2) !important;
+ text-decoration: none !important}
+
+a:hover {color: var(--got-ice2) !important;
+ border-bottom: 0 !important}
+
+/* centratura e larghezza forumfree */
+.container,
+#centerdiv,
+.contbord,
+table.skin_tbl,
+.board .skin_tbl,
+.tabs.top,
+.tabs.bottom {margin-left: auto !important;
+ margin-right: auto !important;
+ float: none !important}
+
+.container {width: 1080px !important;
+ max-width: 1080px !important;
+ min-width: 1080px !important;
+ padding: 40px !important;
+ position: relative !important;
+ left: auto !important;
+ right: auto !important;
+ background:
+ linear-gradient(145deg, rgba(37, 33, 30, .95), rgba(11, 10, 10, .98)) !important;
+ border: 1px solid var(--got-line) !important;
+ box-shadow: 0 0 65px rgba(0, 0, 0, .72), inset 0 0 70px rgba(0, 0, 0, .45) !important}
+
+.tabs.top,
+.tabs.bottom {width: 1080px !important;
+ max-width: 1080px !important}
+
+/* scrollbar */
+*::-webkit-scrollbar {width: 7px !important;
+ height: 4px !important}
+
+*::-webkit-scrollbar-track-piece {background: var(--got-black) !important}
+
+*::-webkit-scrollbar-thumb {background: linear-gradient(var(--got-red), var(--got-gold)) !important;
+ border-radius: 10px !important}
+
+/* menu */
+.menuwrap {width: 1170px !important;
+ margin: 0 auto 28px auto !important;
+ background:
+ linear-gradient(90deg, var(--got-ink), var(--got-stone2), var(--got-ink)) !important;
+ border-top: 1px solid rgba(184, 148, 86, .22);
+ border-bottom: 1px solid rgba(184, 148, 86, .22);
+ color: var(--got-text) !important;
+ font: 9px 'Jost', Arial, sans-serif !important;
+ letter-spacing: 1px !important;
+ text-transform: uppercase !important;
+ box-shadow: 0 8px 28px rgba(0, 0, 0, .45)}
+
+.menuwrap .left > li > a {font: 22px 'Cinzel', serif !important;
+ text-transform: uppercase !important;
+ color: var(--got-text) !important;
+ background:
+ linear-gradient(135deg, var(--got-red), #2C0A0D) !important;
+ border-right: 1px solid rgba(184, 148, 86, .25);
+ letter-spacing: 2px !important}
+
+.menuwrap .left > .menu:nth-child(n+2) > a,
+.menuwrap a {color: var(--got-text) !important}
+
+.menuwrap a:hover,
+.menu > a:hover,
+.menu:hover > a {color: var(--got-gold2) !important}
+
+.menuwrap em {background: var(--got-gold) !important;
+ color: var(--got-black) !important;
+ border: 2px solid rgba(0, 0, 0, .65) !important;
+ border-radius: 0 !important}
+
+.menu ul,
+.left .menu ul,
+.right .menu ul {background: var(--got-ink) !important;
+ border: 1px solid var(--got-line) !important;
+ border-radius: 0 !important;
+ box-shadow: 0 15px 32px rgba(0, 0, 0, .65)}
+
+.menu li {border-top: 1px solid rgba(184, 148, 86, .10) !important}
+
+.menu li a {background: var(--got-iron) !important;
+ border: 1px solid rgba(184, 148, 86, .12) !important;
+ color: var(--got-text) !important}
+
+.menu li a:hover,
+.menu li:hover > a {background: linear-gradient(135deg, var(--got-gold), #5C3C17) !important;
+ color: var(--got-black) !important;
+ border-color: rgba(231, 221, 202, .2) !important}
+
+/* tabs */
+.tabs a,
+.tabs.bottom a,
+.tabs.left a,
+.tabs.right a,
+.tabs.left.no_rotate a,
+.tabs.right.no_rotate a {font-family: 'Jost', Arial, sans-serif !important;
+ color: var(--got-text) !important;
+ background: var(--got-ink) !important;
+ border: 1px solid var(--got-line) !important;
+ border-radius: 0 !important;
+ letter-spacing: 1px !important;
+ box-shadow: inset 0 0 18px rgba(0, 0, 0, .38)}
+
+.tabs a:hover,
+.tabs .current a,
+.tabs.right a:hover,
+.tabs.left a:hover,
+.tabs.bottom a:hover,
+.cp .tabs .current a {background: linear-gradient(135deg, var(--got-red), #2A080B) !important;
+ color: var(--got-text) !important;
+ border-color: rgba(184, 148, 86, .44) !important}
+
+/* categorie homepage */
+.board,
+.board .skin_tbl,
+.board .mainbg,
+.mainbg,
+.big_list,
+.list > *,
+table.mainbg tr {background: transparent !important}
+
+.big_list > *,
+.board .big_list li,
+.forum .big_list li,
+.tag li,
+.tag .list > *:nth-child(even),
+.tag table.mainbg tr:nth-child(even) {background:
+ linear-gradient(135deg, rgba(37, 33, 30, .98), rgba(17, 16, 16, .98)) !important;
+ border: 1px solid rgba(184, 148, 86, .18) !important;
+ box-shadow: inset 0 0 35px rgba(0, 0, 0, .35)}
+
+.big_list > *:hover,
+.board .big_list li:hover,
+.forum .big_list li:hover {background:
+ linear-gradient(135deg, rgba(47, 39, 31, .98), rgba(20, 19, 19, .98)) !important;
+ border-color: rgba(184, 148, 86, .36) !important}
+
+.board .zz,
+.forum .zz {border-left: 4px solid var(--got-red) !important;
+ background: rgba(11, 10, 10, .72) !important;
+ color: var(--got-soft) !important}
+
+.board .zz:hover,
+.forum .zz:hover {border-left-color: var(--got-gold2) !important}
+
+.web a,
+#c1102400 .web a,
+#c1102414 .web a,
+#forum .web a {font-family: 'Cinzel', serif !important;
+ color: var(--got-text) !important;
+ text-transform: uppercase !important;
+ font-weight: 500 !important;
+ letter-spacing: 2px !important;
+ text-shadow: 0 1px 0 #000, 0 0 18px rgba(184, 148, 86, .16)}
+
+.desc,
+#c1102400 .desc,
+#c1160745 .desc,
+#c1102414 .desc {color: var(--got-soft) !important;
+ font-family: 'IM Fell English', Georgia, serif !important;
+ line-height: 145% !important}
+
+#c1102400 {background:
+ linear-gradient(rgba(5, 5, 5, .52), rgba(5, 5, 5, .75)),
+ url(url_header_got) center/cover no-repeat !important;
+ border: 1px solid var(--got-line) !important}
+
+#f1102400,
+#f1102409,
+#f1135638,
+#c1102414 .big_list li {border: 1px solid rgba(184, 148, 86, .20) !important;
+ background: rgba(11, 10, 10, .50) !important}
+
+/* blocchi tabella/banner/link */
+.tabellarisorse,
+#c1160745,
+#c1160745 .big_list,
+#f1160745,
+.linketti a,
+.linkettiwelcome a,
+.bannergdr a {background:
+ linear-gradient(135deg, var(--got-stone2), var(--got-ink)) !important;
+ border-color: var(--got-line) !important;
+ color: var(--got-text) !important;
+ border-radius: 0 !important}
+
+.titolorisorse {font-family: 'Cinzel', serif !important;
+ color: var(--got-gold2) !important;
+ text-transform: uppercase !important}
+
+.linketti a:hover,
+.linkettiwelcome a:hover,
+.bannergdr a:hover {background: var(--got-red) !important;
+ border-color: var(--got-gold2) !important;
+ letter-spacing: 2px}
+
+/* discussioni */
+.sunbar,
+.fast.send .sunbar,
+.topic .mtitle {background: var(--got-ink) !important;
+ color: var(--got-gold2) !important;
+ font-family: 'Cinzel', serif !important;
+ letter-spacing: 2px !important;
+ border-radius: 0 !important}
+
+.topic .mtitle {font-size: 14px !important;
+ padding: 8px !important;
+ border-bottom: 1px solid var(--got-line)}
+
+.post,
+.post:nth-child(even),
+.post:first-child {background:
+ linear-gradient(135deg, #151312, #0B0A0A) !important;
+ border: 1px solid rgba(184, 148, 86, .18) !important}
+
+.color,
+.topic .color {color: #BDB3A3 !important;
+ background: transparent !important;
+ font-family: georgia, 'Times New Roman', serif !important}
+
+.color a {color: var(--got-gold2) !important}
+
+.color a:hover {color: var(--got-ice2) !important}
+
+.post .details {background: linear-gradient(135deg, var(--got-red), #2A080B) !important;
+ color: var(--got-text) !important;
+ border: 1px solid rgba(184, 148, 86, .22);
+ border-radius: 0 !important}
+
+.post .top .right,
+#topic .title2.top .left,
+#forum .title2.top .left,
+#blog .post .title2.top .left,
+#msg .post .title2.top .left,
+#topic .title2.bottom .left,
+#forum .title2.bottom .left,
+#blog .post .title2.bottom .left,
+#msg .post .title2.bottom .left {background: var(--got-stone2) !important;
+ color: var(--got-text) !important}
+
+.post .nick {background: var(--got-ink) !important;
+ border: 1px solid var(--got-line);
+ border-radius: 0 !important}
+
+.post .nick a {font-family: 'Cinzel', serif !important;
+ color: var(--got-gold2) !important;
+ text-transform: uppercase !important}
+
+.post .avatar img,
+.profile .avatar img {border-radius: 0 !important;
+ border-color: var(--got-gold) !important;
+ filter: grayscale(.75) contrast(1.05) brightness(.85)}
+
+.post .avatar img:hover,
+.profile .avatar img:hover {filter: grayscale(0) contrast(1.05) brightness(1)}
+
+/* profilo */
+.profile .skin_tbl,
+.profile .left,
+.profile .right,
+.profile h2,
+.profile .list {background: var(--got-ink) !important;
+ color: var(--got-text) !important;
+ border-color: var(--got-line) !important}
+
+.profile .nick,
+.profile .mini_buttons {background: var(--got-stone2) !important;
+ border-color: var(--got-line) !important;
+ color: var(--got-text) !important;
+ border-radius: 0 !important}
+
+/* quote / code / tag */
+.quote,
+.code,
+.quote_top,
+.code_top {background: rgba(5, 5, 5, .55) !important;
+ border: 1px solid rgba(184, 148, 86, .22) !important;
+ color: #8F8779 !important}
+
+.tag .nickname,
+.tmsg a,
+.tmsg b,
+.amministratore,
+.moderatore,
+.gruppo1,
+.gruppo4,
+.buttons a {background: var(--got-red) !important;
+ color: var(--got-text) !important;
+ border-radius: 0 !important}
+
+.gruppo2,
+.gruppo3,
+.gruppo5,
+.gruppo6,
+.male,
+.female {background: var(--got-stone2) !important;
+ color: var(--got-text) !important;
+ border-radius: 0 !important}
+
+.buttons a:hover,
+.darkbar .forminput:hover,
+.fast.send .forminput:hover,
+.codebuttons:hover {background: var(--got-gold) !important;
+ color: var(--got-black) !important}
+
+.codebuttons,
+.textinput,
+.forminput,
+[rows].textinput,
+.menuwrap input {background: var(--got-ink) !important;
+ color: var(--got-text) !important;
+ border: 1px solid var(--got-line) !important}
+
+.textinput:focus,
+.forminput[type=text]:focus,
+.forminput[type=password]:focus {border-color: var(--got-gold2) !important;
+ box-shadow: 0 0 8px rgba(184, 148, 86, .45) !important}
+
+/* footer / nav */
+.nav a {background: linear-gradient(90deg, var(--got-red), var(--got-iron)) !important;
+ color: var(--got-text) !important}
+
+.footer,
+.footer a {color: var(--got-soft) !important;
+ background: var(--got-ink) !important}
+
+/* responsive */
+@media screen and (max-width: 960px) {.container,
+ .tabs.top,
+ .tabs.bottom,
+ .menuwrap {width: auto !important;
+ min-width: 0 !important;
+ max-width: 100% !important}}
+
+ /* HOMEPAGE GAME OF THRONES */
+
+.got-home {width: 1080px;
+ max-width: 1080px;
+ margin: 30px auto 45px auto !important;
+ display: block;
+ position: relative;
+ text-align: left;
+ color: #D8D1C4;
+ font-family: "Roboto", Arial, sans-serif}
+
+.got-home * {box-sizing: border-box}
+
+.got-home a {text-decoration: none;
+ color: inherit}
+
+/* HEADER */
+
+.got-hero {width: 1080px;
+ height: 360px;
+ position: relative;
+ overflow: hidden;
+ margin: 0 auto !important;
+ background:
+ linear-gradient(90deg, rgba(5, 5, 6, .98) 0%, rgba(12, 11, 11, .68) 38%, rgba(5, 5, 6, .88) 100%),
+ url("https://i.postimg.cc/h4MZz5xZ/Chat-GPT-Image-Jun-15-2026-02-27-11-PM.png");
+ background-size: cover;
+ background-position: center;
+ border: 1px solid rgba(184, 148, 86, .32);
+ box-shadow:
+ 0 0 50px rgba(0, 0, 0, .75),
+ inset 0 0 90px rgba(0, 0, 0, .85)}
+
+.got-hero:before {content: "";
+ position: absolute;
+ inset: 0;
+ z-index: 1;
+ background:
+ radial-gradient(circle at 18% 25%, rgba(143, 31, 40, .34), transparent 34%),
+ radial-gradient(circle at 82% 18%, rgba(159, 178, 186, .17), transparent 31%),
+ linear-gradient(to bottom, rgba(0, 0, 0, .15), rgba(0, 0, 0, .72));
+ mix-blend-mode: normal}
+
+.got-hero:after {content: "";
+ position: absolute;
+ z-index: 2;
+ inset: 18px;
+ border: 1px solid rgba(184, 148, 86, .24);
+ box-shadow: inset 0 0 45px rgba(0, 0, 0, .7);
+ pointer-events: none}
+
+.got-hero-content {position: absolute;
+ z-index: 3;
+ left: 52px;
+ bottom: 45px;
+ width: 720px}
+
+.got-kicker {display: inline-block;
+ margin-bottom: 8px;
+ padding: 6px 9px;
+ background: rgba(8, 8, 9, .72);
+ border-left: 3px solid #8F1F28;
+ font: 800 9px "Jost", Arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 3px;
+ color: #B89456}
+
+.got-title {font-family: "Cinzel", "Times New Roman", serif;
+ font-size: 58px;
+ line-height: 56px;
+ font-weight: 500;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #EFE7D6;
+ text-shadow:
+ 0 0 18px rgba(0, 0, 0, .95),
+ 0 0 22px rgba(184, 148, 86, .18)}
+
+.got-subtitle {width: fit-content;
+ max-width: 690px;
+ margin-top: 11px;
+ padding: 7px 12px;
+ background: rgba(11, 10, 10, .82);
+ border-top: 1px solid rgba(184, 148, 86, .34);
+ border-bottom: 1px solid rgba(184, 148, 86, .18);
+ font: 800 10px "Jost", Arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 2px;
+ color: #C9BEA9}
+
+/* NAV */
+
+.got-nav {width: 1080px;
+ display: flex;
+ gap: 5px;
+ margin: 8px auto !important;
+ padding: 7px;
+ background: #0B0A0A;
+ border: 1px solid rgba(184, 148, 86, .18);
+ box-shadow: inset 0 0 25px rgba(0, 0, 0, .6)}
+
+.got-nav a {flex: 1;
+ display: block;
+ padding: 8px 4px;
+ background: linear-gradient(180deg, #1B1918, #121111);
+ border: 1px solid rgba(255, 255, 255, .04);
+ font: 800 9px "Jost", Arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ text-align: center;
+ color: #D8D1C4;
+ transition: .45s ease}
+
+.got-nav a:hover {background: linear-gradient(135deg, #B89456, #604520);
+ color: #0B0A0A;
+ border-color: rgba(239, 231, 214, .18);
+ letter-spacing: 2px}
+
+/* LAYOUT */
+
+.got-layout {width: 1080px;
+ display: grid;
+ grid-template-columns: 700px 372px;
+ gap: 8px;
+ margin: 0 auto !important}
+
+.got-main,
+.got-side {min-width: 0}
+
+/* BOX */
+
+.got-box,
+.got-panel {background:
+ linear-gradient(135deg, rgba(36, 33, 31, .98), rgba(13, 12, 12, .98));
+ border: 1px solid rgba(184, 148, 86, .20);
+ box-shadow:
+ inset 0 0 35px rgba(0, 0, 0, .45),
+ 0 8px 25px rgba(0, 0, 0, .20);
+ margin-bottom: 8px}
+
+.got-box {padding: 18px}
+
+.got-panel {padding: 14px}
+
+.got-box-title,
+.got-panel-title {font-family: "Cinzel", "Times New Roman", serif;
+ text-transform: uppercase;
+ color: #B89456;
+ letter-spacing: 3px;
+ font-weight: 600;
+ border-bottom: 1px solid rgba(184, 148, 86, .24)}
+
+.got-box-title {font-size: 24px;
+ line-height: 25px;
+ padding-bottom: 10px;
+ margin-bottom: 12px}
+
+.got-panel-title {font-size: 17px;
+ line-height: 20px;
+ padding-bottom: 8px;
+ margin-bottom: 10px}
+
+.got-box-text {height: 105px;
+ overflow: auto;
+ padding-right: 10px;
+ font-size: 12px;
+ line-height: 170%;
+ text-align: justify;
+ color: #C9BEA9}
+
+.got-box-text:first-letter {float: left;
+ padding: 6px 8px 2px 0;
+ font-family: "Cinzel", "Times New Roman", serif;
+ font-size: 42px;
+ line-height: 35px;
+ color: #8F1F28}
+
+/* SEZIONI */
+
+.got-sections {display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 8px;
+ margin-bottom: 8px}
+
+.got-section {height: 92px;
+ position: relative;
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ justify-content: flex-end;
+ padding: 14px;
+ background:
+ linear-gradient(135deg, rgba(14, 13, 13, .96), rgba(36, 33, 31, .94)),
+ #161514;
+ border: 1px solid rgba(184, 148, 86, .18);
+ box-shadow: inset 0 0 30px rgba(0, 0, 0, .5);
+ transition: .45s ease}
+
+.got-section:before {content: "";
+ position: absolute;
+ inset: 0;
+ background:
+ radial-gradient(circle at 90% 15%, rgba(143, 31, 40, .26), transparent 30%),
+ linear-gradient(90deg, rgba(184, 148, 86, .11), transparent 58%);
+ opacity: .7;
+ transition: .45s ease}
+
+.got-section:after {content: "";
+ position: absolute;
+ left: 14px;
+ right: 14px;
+ bottom: 10px;
+ height: 1px;
+ background: linear-gradient(90deg, rgba(184, 148, 86, .55), transparent);
+ opacity: .55}
+
+.got-section span,
+.got-section em {position: relative;
+ z-index: 2}
+
+.got-section span {font-family: "Cinzel", "Times New Roman", serif;
+ text-transform: uppercase;
+ letter-spacing: 2px;
+ font-size: 23px;
+ line-height: 24px;
+ color: #EFE7D6}
+
+.got-section em {display: block;
+ margin-top: 4px;
+ font: 800 9px "Jost", Arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ font-style: normal;
+ color: #9FB2BA}
+
+.got-section:hover {transform: translatey(-2px);
+ border-color: rgba(184, 148, 86, .46);
+ background:
+ linear-gradient(135deg, rgba(43, 35, 31, .98), rgba(13, 12, 12, .98))}
+
+.got-section:hover:before {opacity: 1}
+
+/* NEWS */
+
+.got-news {display: grid;
+ grid-template-columns: 1fr 1fr 1fr;
+ gap: 7px}
+
+.got-news a {display: block;
+ min-height: 92px;
+ padding: 12px;
+ background: #0B0A0A;
+ border: 1px solid rgba(255, 255, 255, .05);
+ transition: .45s ease}
+
+.got-news strong {display: block;
+ margin-bottom: 7px;
+ font: 800 10px "Jost", Arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #B89456}
+
+.got-news span {display: block;
+ font-size: 11px;
+ line-height: 145%;
+ color: #9F9584}
+
+.got-news a:hover {background: #1B1918;
+ border-color: rgba(184, 148, 86, .34)}
+
+/* SIDEBAR */
+
+.got-stat {display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 7px 0;
+ border-bottom: 1px solid rgba(255, 255, 255, .06)}
+
+.got-stat:last-child {border-bottom: 0}
+
+.got-stat span {font: 800 10px "Jost", Arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #8D8374}
+
+.got-stat strong {font: 700 14px "Cinzel", "Times New Roman", serif;
+ text-transform: uppercase;
+ color: #D8D1C4}
+
+.got-houses {display: flex;
+ flex-wrap: wrap;
+ gap: 5px}
+
+.got-houses a {flex: 1 1 31%;
+ padding: 7px 5px;
+ background: #0B0A0A;
+ border: 1px solid rgba(255, 255, 255, .05);
+ font: 800 9px "Jost", Arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ text-align: center;
+ color: #C9BEA9;
+ transition: .45s ease}
+
+.got-houses a:hover {background: #8F1F28;
+ color: #EFE7D6;
+ border-color: rgba(184, 148, 86, .34)}
+
+.got-wanted a {display: block;
+ padding: 8px;
+ margin-bottom: 5px;
+ background: #0B0A0A;
+ border-left: 3px solid #8F1F28;
+ font: 800 10px "Roboto", Arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #C9BEA9;
+ transition: .45s ease}
+
+.got-wanted a:hover {background: #1B1918;
+ border-left-color: #B89456;
+ color: #EFE7D6}
+
+/* SCROLLBAR */
+
+.got-box-text::-webkit-scrollbar {width: 5px}
+
+.got-box-text::-webkit-scrollbar-track {background: #0B0A0A}
+
+.got-box-text::-webkit-scrollbar-thumb {background: #8F1F28}
+
+/* FIX FORUMFREE */
+
+#board .got-home,
+.got-home,
+.got-hero,
+.got-nav,
+.got-layout {margin-left: auto !important;
+ margin-right: auto !important;
+ float: none !important}
