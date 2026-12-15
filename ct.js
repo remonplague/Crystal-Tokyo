@@ -11029,6 +11029,7 @@ var WG_CONFIG = {
     } catch (e) {}
     return { m: +p.month || 1, d: +p.day || 1, h: (+p.hour || 0) % 24, mi: +p.minute || 0, hm: ("0" + ((+p.hour || 0) % 24)).slice(-2) + ":" + ("0" + (+p.minute || 0)).slice(-2) };
   }
+  var T0 = Date.now();
   var FID = (String(B.className).match(/(^|\s)f(\d+)(\s|$)/) || [])[2] || (location.search.match(/[?&]f=(\d+)/) || [])[1] || "";
   var HOME = B.id === "board";
   var GAME = ["65102412", "65123613", "65123614", "65123615", "65123616", "65123617", "65123618", "65123619", "65123620", "65123621", "65123622"];
@@ -12015,6 +12016,93 @@ var WG_CONFIG = {
   /* ---------- (il filtro SVG dell'acqua e' stato tolto: ridisegnava il pavimento a ogni fotogramma) ---------- */
   function defs() {}
 
+  /* ---------- le pagine interne: la stessa finestra della homepage, piu' bassa ----------
+     Sezioni, discussioni e pagine di servizio aprono con la foto del loro luogo, il titolo
+     in cromo e un cartellino con i numeri. La vecchia testata e le briciole spariscono qui dentro. */
+  function inner() {
+    if (H.classList.contains("v2-home") || H.classList.contains("v2-district") || $(".v2-phero")) return;
+    var cont = $(".container");
+    if (!cont || !B.id) return;
+    var type = B.id === "topic" ? "topic" : B.id === "forum" ? "forum" : "page";
+    if (type === "forum" && QUART[FID]) return;
+    /* aspetta che il motore abbia finito (testata della sezione, barra dei post), al massimo 3 secondi */
+    var ready = type === "forum" ? $(".wg-sec-head") : type === "topic" ? $(".al3-pbar, .al-topic-kick") : true;
+    if (!ready && Date.now() - T0 < 3000) return;
+    var tx = function (e) {
+      return e ? String(e.textContent || "").replace(/\s+/g, " ").trim() : "";
+    };
+    var S = SEC["f" + FID] || {},
+      img = S.img ? S.img.replace(/w=\d+/, "w=2000") : U(SKY.notte, 2000);
+    var crumbs = $$(".container > ul.nav li a").map(function (a) {
+      var t = tx(a).replace(/^[»~›\s]+/, "");
+      return '<a href="' + esc(a.getAttribute("href") || "/") + '">' + esc(a.getAttribute("href") === "/" ? "La città" : t) + "</a>";
+    });
+    var kick = "",
+      title = "",
+      desc = "",
+      rows = [],
+      acts = "";
+    if (type === "topic") {
+      var th = $("table.av-thead");
+      title = tx($("h1", th)) || document.title.split(" - ")[0];
+      desc = tx($(".mdesc", th));
+      kick = tx($(".al-topic-kick", th)) || (document.title.split(" - ")[1] || "");
+      var first = $("ol.List > li.post"),
+        who = first ? $(".al3-ac-id a[href*='MID=']", first) || $(".nick a", first) || $$("td.left a[href*='MID=']", first).filter(tx)[0] : null,
+        when = first ? tx($(".al3-pbar .when", first)).replace(/^Inviato il\s*/i, "") : "",
+        foot = tx($(".navsub.bottom")) + " " + tx($(".al3-ns")),
+        rep = (foot.match(/(\d+)\s*rispost/i) || [])[1],
+        vis = (foot.match(/(\d+)\s*visit/i) || [])[1];
+      if (who) rows.push(["Aperta da", '<a href="' + esc(who.getAttribute("href")) + '">' + esc(tx(who)) + "</a>"]);
+      if (when) rows.push(["Il", esc(when)]);
+      if (rep != null) rows.push(["Risposte", esc(rep)]);
+      if (vis != null) rows.push(["Visite", esc(vis)]);
+      var tid = (String(B.className).match(/(^|\s)t(\d+)(\s|$)/) || [])[2];
+      if ($("#newReply")) acts += '<a class="ct-btn is-main" href="#newReply">Rispondi</a>';
+      else if (tid && FID) acts += '<a class="ct-btn is-main" href="/?act=Post&amp;CODE=02&amp;f=' + FID + "&amp;t=" + tid + '">Rispondi</a>';
+    } else if (type === "forum") {
+      var sh = $(".wg-sec-head");
+      title = tx($("h2", sh)) || document.title;
+      desc = tx($("p", sh)) || S.quote || "";
+      kick = crumbs.length > 2 ? tx($$(".container > ul.nav li a")[crumbs.length - 2]).replace(/^[»~›\s]+/, "") : "Crystal Tokyo";
+      var topics = $$("ol.big_list > li").filter(function (li) {
+          return $(".bb h3 a", li);
+        }),
+        subs = $$(".board ol.big_list > li, ul.board li.wg-card").length;
+      rows.push(["Discussioni", String(topics.length)]);
+      if (subs) rows.push(["Sottosezioni", String(subs)]);
+      if (topics[0]) rows.push(["L'ultima", '<a href="' + esc($(".bb h3 a", topics[0]).getAttribute("href")) + '">' + esc(tx($(".bb h3 a", topics[0]))) + "</a>"]);
+      if ($("a[href*='act=Post'][href*='CODE=00']") || FID) acts += '<a class="ct-btn is-main" href="/?act=Post&amp;CODE=00&amp;f=' + FID + '">Apri una discussione</a>';
+      var rd = $(".wg-sec-acts a");
+      if (rd) acts += '<a class="ct-btn" href="' + esc(rd.getAttribute("href")) + '">Segna come lette</a>';
+    } else {
+      title = document.title.split(" - ")[0] || "Crystal Tokyo";
+      kick = "Crystal Tokyo";
+      H.classList.add("v2-page-x");
+    }
+    var glyph = $(".wg-sec-head .ct-sec-astro svg");
+    var hero = d.createElement("section");
+    hero.className = "v2-phero";
+    hero.setAttribute("data-type", type);
+    hero.innerHTML =
+      '<div class="v2-pph" style="background-image:url(' + esc(img) + ')"></div><div class="v2-phz" aria-hidden="true"></div>' +
+      '<div class="v2-ptitle">' +
+      (crumbs.length ? '<nav class="v2-crumb" aria-label="Sei qui">' + crumbs.join(" <i>›</i> ") + "</nav>" : "") +
+      (kick ? '<span class="v2-pk">' + esc(kick) + "</span>" : "") +
+      "<h1>" + esc(title) + "</h1>" +
+      (desc ? "<p>" + esc(desc) + "</p>" : "") +
+      (acts ? '<div class="v2-cta">' + acts + "</div>" : "") +
+      "</div>" +
+      (rows.length
+        ? '<aside class="v2-pstat">' + (glyph ? '<span class="v2-pglyph">' + glyph.outerHTML + "</span>" : "") +
+          rows.map(function (r) {
+            return '<div class="row">' + esc(r[0]) + " <b>" + r[1] + "</b></div>";
+          }).join("") + "</aside>"
+        : "");
+    cont.insertBefore(hero, cont.firstChild);
+    H.classList.add("v2-inner", "v2-t-" + type);
+  }
+
   /* ---------- la tessera: la tua stella in alto a destra; si gira e mostra la Senshi ---------- */
   function idCard() {
     if (!window.OLF_PG || B.classList.contains("guest") || $(".v2-idc-li")) return;
@@ -12108,6 +12196,7 @@ var WG_CONFIG = {
       sparkles();
       home();
       district();
+      inner();
       ondine();
     } catch (e) {
       if (window.console) console.warn("Crystal Tokyo v2", e);
