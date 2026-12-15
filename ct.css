@@ -5460,23 +5460,23 @@ html.ct-gelo .v2-shards b{background:#eef6ff; clip-path:circle(30%)}
    LA TESSERA (dal prototipo): la tua stella. Un clic e si gira: davanti la ragazza,
    dietro la Senshi con il suo Astro.
    ===================================================================== */
-html.ct-v2 .wg-topbar li.v2-idc-li{position:relative; display:flex!important; align-items:center; margin:0 4px; list-style:none}
-.v2-idc{position:relative; display:block; width:238px; height:58px; padding:0!important; border:0!important; border-radius:18px; background:none!important; box-shadow:none!important; perspective:800px; cursor:pointer}
+html.ct-v2 .wg-topbar li.v2-idc-li{position:relative; display:flex!important; align-items:center; margin:0 0 0 6px; list-style:none; order:99}
+.v2-idc{position:relative; display:block; width:236px; height:62px; padding:0!important; border:0!important; border-radius:18px; background:none!important; box-shadow:none!important; perspective:800px; cursor:pointer}
 .v2-idc-in{position:relative; display:block; width:100%; height:100%; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.2,.7,.1,1)}
 .v2-idc.flip .v2-idc-in{transform:rotateY(180deg)}
 .v2-idc-f, .v2-idc-b{position:absolute; inset:0; display:flex; align-items:center; gap:12px; padding:5px 14px 5px 5px; border-radius:18px; overflow:hidden; text-align:left; -webkit-backface-visibility:hidden; backface-visibility:hidden;
- background:linear-gradient(120deg, rgba(46,40,64,.94), rgba(16,14,24,.94)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), 0 10px 30px -14px rgba(0,0,0,.8)}
-.v2-idc-b{transform:rotateY(180deg); background:linear-gradient(120deg, rgba(255,194,223,.34), rgba(212,195,255,.3) 40%, rgba(169,214,255,.3) 70%, rgba(182,243,230,.28)), #1b1628; box-shadow:inset 0 0 0 1px rgba(255,226,240,.55), 0 10px 30px -14px rgba(0,0,0,.8)}
+ background:linear-gradient(120deg, rgba(255,255,255,.13), rgba(255,255,255,.035)), rgba(12,10,20,.55); box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), 0 10px 30px -16px rgba(0,0,0,.7)}
+.v2-idc-b{transform:rotateY(180deg); background:linear-gradient(120deg, rgba(255,194,223,.3), rgba(169,214,255,.22) 55%, rgba(182,243,230,.2)), rgba(12,10,20,.62); box-shadow:inset 0 0 0 1px rgba(255,226,240,.55), 0 10px 30px -14px rgba(0,0,0,.8)}
 .v2-idc-f>span:last-child, .v2-idc-b>span:last-child{min-width:0}
-.v2-idc-pic, .v2-idc-ast{flex:none; display:grid; place-items:center; width:48px; height:48px; overflow:hidden; border-radius:13px; font:700 16px/1 var(--f-display); color:#fff; background:rgba(5,4,10,.55); box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.v2-idc-pic, .v2-idc-ast{flex:none; display:grid; place-items:center; width:50px; height:50px; overflow:hidden; border-radius:13px; font:700 16px/1 var(--f-display); color:#fff; background:rgba(5,4,10,.55); box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .v2-idc-pic img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 20%}
 .v2-idc-ast .ct-astro{width:30px; height:30px; stroke-width:2.2; filter:drop-shadow(0 0 4px rgba(255,255,255,.9))}
 .v2-idc b{display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font:700 13px/1.15 var(--f-display); color:#fbf9ff}
-.v2-idc small{display:block; margin-top:4px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font:400 10.5px/1.1 var(--f-title); letter-spacing:.06em; color:#cdc7da}
+.v2-idc small{display:block; margin-top:4px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font:400 11px/1 var(--f-title); letter-spacing:.06em; color:#cdc7da}
 .v2-idc-b small{color:#ffe1ef}
 .v2-pips{display:flex; gap:3px; margin-top:6px}
-.v2-pips i{width:6px; height:6px; transform:rotate(45deg); box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-.v2-pips i.on{background:#ffb8d9; box-shadow:0 0 6px #ffb8d9}
+.v2-pips i{width:7px; height:7px; transform:rotate(45deg); box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.v2-pips i.on{background:#ffc2df; box-shadow:0 0 6px #ffc2df}
 .v2-idc:hover .v2-idc-in{transform:rotateY(-8deg)}
 .v2-idc.flip:hover .v2-idc-in{transform:rotateY(188deg)}
 .v2-idc-li .v2-charms{right:24px; top:100%}
@@ -5676,3 +5676,38 @@ html.wg-light .v2-phero.is-sheet .v2-pph{filter:saturate(.85) brightness(1) blur
 /* titoli lunghi: scendono di taglia invece di salire fino alla barra */
 .v2-phero.is-long h1{font-size:clamp(28px,3.2vw,54px)!important; max-width:26ch}
 .v2-phero.is-xlong h1{font-size:clamp(24px,2.5vw,40px)!important; max-width:34ch}
+/* niente piu' pavimento a specchio: il cielo arriva fino in fondo e sfuma nel notiziario */
+.v2-floor, .v2-horizon, .v2-dfl, .v2-dhz{display:none!important}
+.v2-stage{height:100%!important}
+.v2-hero::after{content:''; position:absolute; left:0; right:0; bottom:0; z-index:3; height:34%; pointer-events:none; background:linear-gradient(180deg, rgba(7,6,12,0), rgba(7,6,12,.85) 75%, #07060c)}
+html.wg-light .v2-hero::after{background:linear-gradient(180deg, rgba(251,250,255,0), rgba(251,250,255,.8) 75%, #fbfaff)}
+@keyframes v2-fall{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(var(--x), calc(min(max(100vh,700px),1100px) + 20px), 0)}}
+.v2-dph2{inset:0!important}
+.v2-dhero::after{content:''; position:absolute; left:0; right:0; bottom:0; z-index:2; height:30%; pointer-events:none; background:linear-gradient(180deg, rgba(9,8,13,0), #09080d)}
+html.wg-light .v2-dhero::after{background:linear-gradient(180deg, rgba(243,240,247,0), #f3f0f7)}
+.v2-dstat{bottom:clamp(40px,7vh,70px)!important}
+.v2-dtitle{bottom:clamp(44px,8vh,80px)!important; z-index:5}
+@media (max-width:760px){.v2-title{top:auto!important; bottom:70px!important}}
+/* il Planetario: i pianeti sono seggi */
+.v2-orrery .as.pl circle.seat{fill:none; stroke:var(--line3); stroke-width:1.2; stroke-dasharray:3 5; transition:.3s}
+.v2-orrery .as.pl:hover circle.seat, .v2-orrery .as.pl:focus-visible circle.seat{stroke:var(--text-strong); stroke-dasharray:none}
+.v2-orrery .as.pl.taken circle.seat{stroke:url(#v2iri2); stroke-width:2.4; stroke-dasharray:none; filter:drop-shadow(0 0 10px rgba(255,200,230,.6))}
+.v2-orrery text.pn{font:800 12.5px var(--f-display); letter-spacing:.08em; fill:var(--text-strong)}
+.v2-orrery text.v{font:400 10px var(--f-title); letter-spacing:.16em; fill:#ffb8d9}
+html.wg-light .v2-orrery text.v{fill:#a83369}
+.v2-orrery .as.is-errante circle.n{stroke:#7ff2ff; stroke-opacity:.55}
+.v2-orrery path.er{fill:none; stroke:#7ff2ff; stroke-opacity:.35; stroke-dasharray:2 6}
+.v2-orrery .as.is-maggiore:not(.pl) circle.n{stroke:#ffe2bd; stroke-opacity:.8}
+/* la scheda: il chip della classe di stella */
+.ct-tier{display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; font:700 9.5px/1.4 var(--f-display); letter-spacing:.08em; text-transform:uppercase; color:#1b1020; background:linear-gradient(115deg,#ffe2bd,#ffc2df 50%,#d4c3ff)}
+.ct-tier.is-errante{background:linear-gradient(115deg,#b6f3e6,#a9d6ff 60%,#d4c3ff)}
+.ct-ds.is-maggiore .ct-card{box-shadow:0 0 0 2px rgba(255,226,189,.85), 0 0 40px -6px rgba(255,210,160,.6)!important}
+.ct-ds.is-errante .ct-card{box-shadow:0 0 0 2px rgba(127,242,255,.7), 0 0 40px -6px rgba(127,242,255,.5)!important}
+/* la tabella degli Astri, divisa per classe */
+.ct-mw-tier{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin:26px 0 10px!important}
+.ct-mw-tier b{font:800 15px/1.2 var(--f-display); color:var(--text-strong)}
+.ct-mw-tier span{font:400 13.5px/1.5 var(--f-text); color:var(--muted)}
+.ct-mw-tier.is-maggiore b{background:linear-gradient(115deg,#ffe2bd,#ffc2df); -webkit-background-clip:text; background-clip:text; color:transparent}
+.ct-mw-tier.is-errante b{color:#7ff2ff}
+html.wg-light .ct-mw-tier.is-maggiore b{background:linear-gradient(115deg,#b8703a,#c4467f); -webkit-background-clip:text; background-clip:text}
+html.wg-light .ct-mw-tier.is-errante b{color:#2f8f9e}

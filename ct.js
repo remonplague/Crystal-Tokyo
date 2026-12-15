@@ -424,8 +424,26 @@ var WG_CONFIG = {
     polaris: ["Polaris", "La stella del Nord · orientamento, costanza", "M20 3l3 14 14 3-14 3-3 14-3-14-14-3 14-3z"],
     algol: ["Algol", "La stella che ammicca · sguardi, malocchio", "M4 20s6-9 16-9 16 9 16 9-6 9-16 9S4 20 4 20zM20 16l1.3 2.7 2.7 1.3-2.7 1.3-1.3 2.7-1.3-2.7-2.7-1.3 2.7-1.3z"],
     cometa: ["Cometa", "Viaggiatrice · presagi, ritorni, partenze", "M28 11a5 5 0 1 0 0 10 5 5 0 1 0 0-10zM24 20 6 34M23 16 4 23M27 22l-8 14"],
+    /* le Stelle Maggiori: le dieci Schegge dei pianeti, della Terra e della Luna. Un posto ciascuna. */
+    mercurio: ["Mercurio", "Stella Maggiore · acqua, ghiaccio, mente, strategia", "M20 15a6 6 0 1 0 0 12 6 6 0 1 0 0-12zM13 5a7 7 0 0 0 14 0M20 27v9M15 32h10"],
+    venere: ["Venere", "Stella Maggiore · amore, bellezza, luce, legami", "M20 5a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM20 23v13M14 30h12"],
+    terra: ["Terra", "Stella Maggiore · radici, sogni, guarigione", "M20 6a14 14 0 1 0 0 28 14 14 0 1 0 0-28zM6 20h28M20 6v28"],
+    luna: ["Luna", "Stella Maggiore · la luce del Cristallo, la più rara", "M25 6a14 14 0 1 0 0 28 11 11 0 1 1 0-28zM28 15l1 2.2 2.3.8-2.3.8-1 2.2-1-2.2-2.3-.8 2.3-.8z"],
+    marte: ["Marte", "Stella Maggiore · fuoco, coraggio, presagi", "M17 15a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM23 17l11-11M26 6h8v8"],
+    giove: ["Giove", "Stella Maggiore · tuono, forza, protezione", "M8 12c6-6 13-2 10 5-2 5-6 9-9 12h24M27 5v30"],
+    saturno: ["Saturno", "Stella Maggiore · silenzio, fine e rinascita", "M14 5v25M9 10h10M14 19c3-6 13-6 13 2 0 6-6 8-6 14"],
+    urano: ["Urano", "Stella Maggiore · vento, cielo, libertà", "M20 23a6 6 0 1 0 0 12 6 6 0 1 0 0-12zM20 23V5M14 11l6-6 6 6"],
+    nettuno: ["Nettuno", "Stella Maggiore · mare, maree, intuizione", "M20 9v27M14 31h12M9 8c0 10 4 15 11 15s11-5 11-15M20 4v5"],
+    plutone: ["Plutone", "Stella Maggiore · tempo, porte, solitudine", "M20 9a5 5 0 1 0 0 10 5 5 0 1 0 0-10zM11 10a9 9 0 0 0 18 0M20 19v17M14 29h12"],
+    /* le Stelle Erranti: le tre luci di una stella lontana che si e' spenta la notte dell'Incrinatura */
+    zenit: ["Zenit", "Stella Errante · ciò che sta sopra: luce, verità, richiamo", "M20 35V13M13 20l7-7 7 7M20 3l1.6 3.4 3.4 1.6-3.4 1.6L20 13l-1.6-3.4L15 8l3.4-1.6z"],
+    nadir: ["Nadir", "Stella Errante · ciò che sta sotto: ombre, profondità, ritorno", "M20 5v22M13 20l7 7 7-7M20 37l1.6-3.4 3.4-1.6-3.4-1.6L20 27l-1.6 3.4L15 32l3.4 1.6z"],
+    azimut: ["Azimut", "Stella Errante · la direzione: viaggi, scelte, orientamento", "M20 6a14 14 0 1 0 0 28 14 14 0 1 0 0-28zM20 20l8-8M23 12h5v5M20 6v4M34 20h-4M20 34v-4M6 20h4"],
   };
   window.CT_ASTRI = window.SHR_RUNE = RUNE;
+  /* la classe di ogni Astro: minore (tutti gli altri, senza limiti), maggiore o errante (un posto ciascuno) */
+  var TIER = { mercurio: "maggiore", venere: "maggiore", terra: "maggiore", luna: "maggiore", marte: "maggiore", giove: "maggiore", saturno: "maggiore", urano: "maggiore", nettuno: "maggiore", plutone: "maggiore", zenit: "errante", nadir: "errante", azimut: "errante" };
+  window.CT_TIERS = TIER;
   function runeKey(s) {
     return String(s || "")
       .toLowerCase()
@@ -447,6 +465,10 @@ var WG_CONFIG = {
       });
     var p = r ? r[2] : "M20 4l3.5 12.5L36 20l-12.5 3.5L20 36l-3.5-12.5L4 20l12.5-3.5z";
     return '<svg class="ct-astro' + (cls ? " " + cls : "") + '" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="' + p + '"/></svg>';
+  };
+  window.CT_TIER = function (name) {
+    var k = runeKey(name);
+    return TIER[k] || (k && RUNE[k] ? "minore" : "");
   };
   window.CT_ASTRO_INFO = window.CT_ASTRO_INFO = function (name) {
     var k = runeKey(name);
@@ -2088,8 +2110,9 @@ var WG_CONFIG = {
           return null;
         },
         astro = String(c.specialita || "").split(/\s*[,;]\s*/)[0] || "",
-        ai = astro ? AI(astro) : null;
-      var h = '<div class="al3-sheet av-sheet ex-ds ct-ds" style="--vc:' + v.c + '">';
+        ai = astro ? AI(astro) : null,
+        tier = astro && window.CT_TIER ? window.CT_TIER(astro) : "";
+      var h = '<div class="al3-sheet av-sheet ex-ds ct-ds' + (tier === "maggiore" || tier === "errante" ? " is-" + tier : "") + '" style="--vc:' + v.c + '">';
       /* la copertina: la carta olografica a sinistra, i dati a destra */
       h +=
         '<header class="ex-ds-cover ct-cover"><figure class="ex-ds-pic ct-card' + (pic ? "" : " is-none") + '" data-ct-tilt="1">' +
@@ -2099,7 +2122,7 @@ var WG_CONFIG = {
         '<figcaption class="ct-card-n"><small>' + esc((race && race.n) || v.name || "Crystal Tokyo") + "</small><b>" + esc(c.alias || name.split(" ")[0]) + "</b><em>" + esc(astro ? (ai ? ai[0] : astro) : v.name || "") + "</em></figcaption>" +
         "</figure>";
       h +=
-        '<div class="ex-ds-id"><p class="ex-ds-k"><b>Registro delle Stelle</b><span>Carta n&deg; ' + num + "</span><span>Crystal Tokyo &middot; 3027</span>" + (side ? '<span class="ex-al is-' + side.k + '">' + esc(side.n) + "</span>" : "") + "</p>" +
+        '<div class="ex-ds-id"><p class="ex-ds-k"><b>Registro delle Stelle</b><span>Carta n&deg; ' + num + "</span><span>Crystal Tokyo &middot; 3027</span>" + (side ? '<span class="ex-al is-' + side.k + '">' + esc(side.n) + "</span>" : "") + (tier === "maggiore" ? '<span class="ct-tier is-maggiore">Stella Maggiore</span>' : tier === "errante" ? '<span class="ct-tier is-errante">Stella Errante</span>' : "") + "</p>" +
         "<h2>" + esc(name) + "</h2>" +
         '<p class="ex-ds-alias">' + esc([c.alias ? "“" + c.alias + "”" : "", v.name || c.villaggio, c.casata].filter(Boolean).join(" · ")) + "</p>" +
         (quote ? "<blockquote>" + esc(quote) + "</blockquote>" : "");
@@ -10405,16 +10428,28 @@ var WG_CONFIG = {
       );
     }
     if (k === "rune" || k === "astri") {
-      var RU = window.CT_ASTRI || {};
-      return (
-        '<div class="ct-mw ct-mw-rune">' +
-        Object.keys(RU)
-          .map(function (x, i) {
-            return '<figure class="ct-glyph" style="--i:' + i + '">' + R(x) + "<figcaption><b>" + esc(RU[x][0]) + "</b><small>" + esc(RU[x][1]) + "</small></figcaption></figure>";
-          })
-          .join("") +
-        "</div>"
-      );
+      var RU = window.CT_ASTRI || {},
+        TI = window.CT_TIERS || {},
+        GR = [
+          ["minore", "Stelle Minori", "Senza limiti: più Senshi possono avere lo stesso Astro, e l’elenco è aperto."],
+          ["maggiore", "Stelle Maggiori", "Un posto ciascuna. Si chiedono alla Reggenza in Richieste e legami."],
+          ["errante", "Stelle Erranti", "Tre posti, le luci di una stella spenta. Si chiedono alla Reggenza."],
+        ];
+      return GR.map(function (g) {
+        var ks = Object.keys(RU).filter(function (x) {
+          return (TI[x] || "minore") === g[0];
+        });
+        return (
+          '<p class="ct-mw-tier is-' + g[0] + '"><b>' + esc(g[1]) + "</b><span>" + esc(g[2]) + "</span></p>" +
+          '<div class="ct-mw ct-mw-rune is-' + g[0] + '">' +
+          ks
+            .map(function (x, i) {
+              return '<figure class="ct-glyph" style="--i:' + i + '">' + R(x) + "<figcaption><b>" + esc(RU[x][0]) + "</b><small>" + esc(RU[x][1]) + "</small></figcaption></figure>";
+            })
+            .join("") +
+          "</div>"
+        );
+      }).join("");
     }
     if (k === "retaggi")
       return (
@@ -11772,59 +11807,97 @@ var WG_CONFIG = {
         .replace(/^(sailor|senshi|stella|astro|luna|pianeta nano) (di |della |del |dell')?/, "")
         .replace(/[^a-z]/g, "");
     };
+    /* il sistema solare di Crystal Tokyo: i pianeti, la Terra e la Luna sono le dieci Stelle Maggiori
+       (un posto ciascuna); intorno, le Stelle Minori (senza limiti); in fondo, le tre Stelle Erranti */
+    var TI = window.CT_TIERS || {};
     function draw(HOLD) {
-      var CX = -640,
-        CY = 272,
-        G = [
-          { n: "GIOVE", x: 230, r: 30, c: ["#e9cba6", "#a77b56"], m: ["io", "europa", "ganimede", "callisto"], dy: [-206, -104, 104, 206] },
-          { n: "SATURNO", x: 430, r: 25, c: ["#f1dfb6", "#b39462"], ring: 1, m: ["titano", "encelado"], dy: [-120, 120] },
-          { n: "URANO", x: 590, r: 18, c: ["#c9f1f3", "#6fb6c2"], m: ["titania"], dy: [-100] },
-          { n: "NETTUNO", x: 720, r: 18, c: ["#a9c3ff", "#4a65c8"], m: ["tritone"], dy: [100] },
-          { n: "AI CONFINI", x: 855, r: 9, c: ["#e8d6c8", "#9a7c68"], m: ["caronte", "eris", "sedna", "haumea"], dy: [-206, -104, 104, 206] },
+      var CX = -700,
+        CY = 300,
+        P = [
+          { k: "mercurio", x: 80, r: 9, c: ["#e3e1ea", "#8f8a9e"] },
+          { k: "venere", x: 150, r: 12, c: ["#fff1d6", "#d9a86a"] },
+          { k: "terra", x: 238, r: 15, c: ["#bfe3ff", "#2f56a8"], m: ["luna"], dy: [-78] },
+          { k: "marte", x: 325, r: 11, c: ["#ffc6a8", "#b8503a"] },
+          { k: "giove", x: 470, r: 30, c: ["#e9cba6", "#a77b56"], m: ["io", "europa", "ganimede", "callisto"], dy: [-212, -110, 110, 212] },
+          { k: "saturno", x: 660, r: 24, c: ["#f1dfb6", "#b39462"], ring: 1, m: ["titano", "encelado"], dy: [-124, 124] },
+          { k: "urano", x: 810, r: 17, c: ["#c9f1f3", "#6fb6c2"], m: ["titania"], dy: [-106] },
+          { k: "nettuno", x: 935, r: 17, c: ["#a9c3ff", "#4a65c8"], m: ["tritone"], dy: [106] },
+          { k: "plutone", x: 1045, r: 8, c: ["#e8d6c8", "#9a7c68"], m: ["caronte"], dy: [-96] },
+          { k: "", n: "AI CONFINI", x: 1130, r: 0, m: ["eris", "sedna", "haumea"], dy: [-200, 118, 214] },
         ],
-        FX = { sirio: [1010, 96], vega: [1100, 200], antares: [1180, 100], polaris: [1030, 350], algol: [1160, 340], cometa: [1120, 462] };
-      var s = '<svg viewBox="0 0 1240 548" role="img" aria-label="Il Planetario delle Stelle Minori"><defs>';
-      G.forEach(function (g, i) {
-        s += '<radialGradient id="v2pg' + i + '" cx=".35" cy=".3"><stop offset="0" stop-color="' + g.c[0] + '"/><stop offset="1" stop-color="' + g.c[1] + '"/></radialGradient>';
+        FX = { sirio: [1250, 92], vega: [1352, 186], antares: [1452, 96], polaris: [1262, 318], algol: [1448, 310], cometa: [1352, 420] },
+        ER = { zenit: [1252, 548], azimut: [1352, 590], nadir: [1452, 548] };
+      var s = '<svg viewBox="0 0 1520 650" role="img" aria-label="Il Planetario: le Stelle Maggiori, le Stelle Minori e le Stelle Erranti"><defs>';
+      P.forEach(function (g, i) {
+        if (g.c) s += '<radialGradient id="v2pg' + i + '" cx=".35" cy=".3"><stop offset="0" stop-color="' + g.c[0] + '"/><stop offset="1" stop-color="' + g.c[1] + '"/></radialGradient>';
       });
-      s += '<radialGradient id="v2earth" cx=".35" cy=".3"><stop offset="0" stop-color="#bfe3ff"/><stop offset=".6" stop-color="#3f63b8"/><stop offset="1" stop-color="#101a3a"/></radialGradient></defs>';
-      G.forEach(function (g) {
+      s += '<radialGradient id="v2sun" cx=".5" cy=".5"><stop offset="0" stop-color="#fff6e0"/><stop offset=".55" stop-color="#ffd9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffc2df" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="v2iri2"><stop offset="0" stop-color="#ffc2df"/><stop offset="1" stop-color="#a9d6ff"/></linearGradient></defs>';
+      s += '<circle cx="' + CX + '" cy="' + CY + '" r="740" fill="url(#v2sun)" opacity=".5"/>';
+      P.forEach(function (g) {
         s += '<circle class="orbit" cx="' + CX + '" cy="' + CY + '" r="' + (g.x - CX) + '"/>';
       });
-      s += '<circle cx="70" cy="' + CY + '" r="34" fill="url(#v2earth)"/><circle cx="70" cy="' + CY + '" r="38" fill="none" stroke="rgba(169,214,255,.4)"/><circle cx="118" cy="' + (CY - 46) + '" r="10" fill="#e9e6f5"/><text class="g" x="70" y="' + (CY + 64) + '">CRYSTAL TOKYO</text>';
+      function who(k) {
+        return HOLD[k] || [];
+      }
+      /* una Stella Minore: il cerchio con il simbolo, il nome, e chi la porta (anche piu' d'una) */
       var node = function (k, x, y) {
-        var h = HOLD[k],
-          A = AST[k] || [k, ""];
+        var h = who(k),
+          A = AST[k] || [k, ""],
+          tier = TI[k] || "minore",
+          vac = !h.length,
+          href = h.length ? "/?t=" + esc(h[0].t) : tier === "minore" ? "/?f=65102409" : "/?f=65102411",
+          line = h.length ? h[0].nome + (h.length > 1 ? " +" + (h.length - 1) : "") : tier === "minore" ? "ACCENDILA" : "VACANTE";
         return (
-          '<a href="' + (h ? "/?t=" + esc(h.t) : "/?f=65102410") + '" class="as' + (h ? " taken" : "") + '" data-a="' + k + '" aria-label="' + esc(A[0]) + (h ? ", presa da " + esc(h.nome) : ", libera") + '"><circle class="n" cx="' + x + '" cy="' + y + '" r="24"/>' +
+          '<a href="' + href + '" class="as is-' + tier + (h.length ? " taken" : "") + '" data-a="' + k + '" aria-label="' + esc(A[0]) + (h.length ? ", portata da " + esc(h.map(function (c) { return c.nome; }).join(", ")) : vac && tier !== "minore" ? ", posto vacante" : ", nessuna Senshi per ora") + '"><circle class="n" cx="' + x + '" cy="' + y + '" r="24"/>' +
           '<g transform="translate(' + (x - 13) + " " + (y - 13) + ') scale(.65)"><path d="' + esc(A[2] || "") + '"/></g><text x="' + x + '" y="' + (y + 42) + '">' + esc(A[0]) + "</text>" +
-          (h ? '<text class="h" x="' + x + '" y="' + (y + 58) + '">' + esc(h.nome) + "</text>" : '<text class="f" x="' + x + '" y="' + (y + 57) + '">LIBERA</text>') + "</a>"
+          (h.length ? '<text class="h" x="' + x + '" y="' + (y + 58) + '">' + esc(line) + "</text>" : '<text class="f" x="' + x + '" y="' + (y + 57) + '">' + line + "</text>") + "</a>"
         );
       };
-      G.forEach(function (g, i) {
+      P.forEach(function (g, i) {
         var R = g.x - CX;
-        if (g.ring) s += '<ellipse cx="' + g.x + '" cy="' + CY + '" rx="' + g.r * 1.9 + '" ry="' + g.r * 0.55 + '" fill="none" stroke="#e6d3a6" stroke-opacity=".7" stroke-width="3" transform="rotate(-18 ' + g.x + " " + CY + ')"/>';
-        s += '<circle cx="' + g.x + '" cy="' + CY + '" r="' + g.r + '" fill="url(#v2pg' + i + ')"/><text class="g" x="' + g.x + '" y="' + (CY + g.r + 20) + '">' + g.n + "</text>";
-        g.m.forEach(function (k, j) {
+        if (g.k) {
+          var h = who(g.k),
+            A = AST[g.k] || [g.k, ""];
+          s += '<a href="' + (h.length ? "/?t=" + esc(h[0].t) : "/?f=65102411") + '" class="as is-maggiore pl' + (h.length ? " taken" : "") + '" data-a="' + g.k + '" aria-label="' + esc(A[0]) + ", Stella Maggiore, " + (h.length ? "portata da " + esc(h[0].nome) : "posto vacante") + '">';
+          if (g.ring) s += '<ellipse cx="' + g.x + '" cy="' + CY + '" rx="' + g.r * 1.9 + '" ry="' + g.r * 0.55 + '" fill="none" stroke="#e6d3a6" stroke-opacity=".7" stroke-width="3" transform="rotate(-18 ' + g.x + " " + CY + ')"/>';
+          s += '<circle class="seat" cx="' + g.x + '" cy="' + CY + '" r="' + (g.r + 9) + '"/><circle cx="' + g.x + '" cy="' + CY + '" r="' + g.r + '" fill="url(#v2pg' + i + ')"/>' +
+            '<text class="pn" x="' + g.x + '" y="' + (CY + Math.max(g.r, 12) + 30) + '">' + esc(A[0].toUpperCase()) + "</text>" +
+            (h.length ? '<text class="h" x="' + g.x + '" y="' + (CY + Math.max(g.r, 12) + 47) + '">' + esc(h[0].nome) + "</text>" : '<text class="v" x="' + g.x + '" y="' + (CY + Math.max(g.r, 12) + 46) + '">VACANTE</text>') + "</a>";
+        } else s += '<text class="g" x="' + g.x + '" y="' + (CY + 6) + '">' + g.n + "</text>";
+        (g.m || []).forEach(function (k, j) {
           var a = Math.asin(g.dy[j] / R);
           s += node(k, +(CX + R * Math.cos(a)).toFixed(1), +(CY + R * Math.sin(a)).toFixed(1));
         });
       });
-      s += '<text class="g" x="1105" y="30">STELLE LONTANE</text><path d="M990 530 Q1050 495 1100 470" stroke="url(#v2iri2)" stroke-width="2" fill="none" opacity=".6"/>';
+      s += '<text class="g" x="1352" y="34">STELLE LONTANE</text>';
       Object.keys(FX).forEach(function (k) {
         s += node(k, FX[k][0], FX[k][1]);
       });
-      s += '<defs><linearGradient id="v2iri2"><stop offset="0" stop-color="#ffc2df"/><stop offset="1" stop-color="#a9d6ff"/></linearGradient></defs></svg>';
-      var taken = Object.keys(HOLD).length;
+      s += '<path class="er" d="M1252 548L1352 590L1452 548Z"/><text class="g" x="1352" y="500">STELLE ERRANTI</text>';
+      Object.keys(ER).forEach(function (k) {
+        s += node(k, ER[k][0], ER[k][1]);
+      });
+      s += '<text class="g" x="40" y="' + (CY - 250) + '" style="text-anchor:start">IL SOLE</text></svg>';
       box.innerHTML = '<div class="v2-oscroll">' + s + '</div><div class="v2-otip" aria-live="polite"></div>';
+      var seats = Object.keys(TI),
+        free = seats.filter(function (k) {
+          return !who(k).length;
+        }).length;
       $$("[data-v2-free]").forEach(function (x) {
-        x.textContent = 18 - taken;
+        x.textContent = free;
       });
       var tip = function (k) {
         var A = AST[k] || [k, ""],
-          h = HOLD[k],
-          parts = String(A[1] || "").split(" · ");
-        $(".v2-otip", box).innerHTML = "<b>" + esc(A[0]) + "</b><i>" + esc(parts[0] || "") + "</i><p>" + esc(parts[1] || "") + "</p><small>" + (h ? "PRESA DA " + esc(String(h.nome).toUpperCase()) : "LIBERA: PUÒ SCEGLIERE TE") + "</small>";
+          h = who(k),
+          tier = TI[k] || "minore",
+          parts = String(A[1] || "").split(" · "),
+          st = h.length
+            ? (tier === "minore" ? "LA PORTANO: " : "LA PORTA: ") + h.map(function (c) { return String(c.nome).toUpperCase(); }).join(", ") + (tier === "minore" ? " · PUÒ SCEGLIERE ANCHE TE" : "")
+            : tier === "minore"
+              ? "NESSUNA SENSHI, PER ORA: PUÒ SCEGLIERE TE"
+              : "POSTO VACANTE: SI CHIEDE ALLA REGGENZA";
+        $(".v2-otip", box).innerHTML = "<b>" + esc(A[0]) + "</b><i>" + esc(parts[0] || "") + "</i><p>" + esc(parts.slice(1).join(" · ")) + "</p><small>" + esc(st) + "</small>";
       };
       tip(Object.keys(HOLD)[0] || "callisto");
       box.addEventListener("mouseover", function (e) {
@@ -11840,8 +11913,9 @@ var WG_CONFIG = {
     P.then(function (l) {
       var HOLD = {};
       (l || []).forEach(function (c) {
-        var k = key(c.specialita || c.alias);
-        if (k && AST[k] && !HOLD[k]) HOLD[k] = c;
+        var k = key(String(c.specialita || c.alias || "").split(/\s*[,;]\s*/)[0]);
+        if (!k || !AST[k]) return;
+        (HOLD[k] = HOLD[k] || []).push(c);
       });
       draw(HOLD);
     }).catch(function () {
@@ -12163,7 +12237,10 @@ var WG_CONFIG = {
     li.innerHTML =
       '<button type="button" class="v2-idc foil" aria-label="La tua stella: gira la tessera"><span class="v2-idc-in"><span class="v2-idc-f"><span class="v2-idc-pic">&#10022;</span><span><b>&hellip;</b></span></span><span class="v2-idc-b"></span></span></button>' +
       '<span class="v2-charms" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></span>';
-    acc.parentNode.insertBefore(li, acc.nextSibling);
+    /* come nel prototipo: l'ultima cosa in alto a destra, dopo il tema */
+    var th = $(".wg-topbar li.al-theme");
+    if (th) th.parentNode.insertBefore(li, th.nextSibling);
+    else acc.parentNode.insertBefore(li, acc.nextSibling);
     var btn = $(".v2-idc", li);
     btn.addEventListener("click", function () {
       if (btn.getAttribute("data-go")) location.href = btn.getAttribute("data-go");
