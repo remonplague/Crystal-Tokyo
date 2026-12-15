@@ -11251,7 +11251,7 @@ var WG_CONFIG = {
     ss("ct-ondine", String(n + 1));
     if (n > 0 && Math.random() > 0.45) return;
     setTimeout(function () {
-      var cands = $$(HOME ? ".v2-folder, .v2-clock, .v2-dcard, .v2-air, .v2-pager" : ".v2-voice, .v2-npc, .wg-sec-head, .wg-card, ol.big_list > li, .ct-man-hero, li.post")
+      var cands = $$(HOME ? ".v2-folder, .v2-clock, .v2-dcard, .v2-air, .v2-pager" : ".v2-voice, .v2-npc, .v2-pstat, .wg-card, ol.big_list > li, .ct-man-hero, li.post")
         .filter(function (x) {
           var r = x.getBoundingClientRect();
           return r.width > 220 && r.height > 60;
@@ -12019,14 +12019,44 @@ var WG_CONFIG = {
   /* ---------- le pagine interne: la stessa finestra della homepage, piu' bassa ----------
      Sezioni, discussioni e pagine di servizio aprono con la foto del loro luogo, il titolo
      in cromo e un cartellino con i numeri. La vecchia testata e le briciole spariscono qui dentro. */
+  /* la categoria di ogni sezione, per l'occhiello della finestra */
+  var CAT = (function () {
+    var m = {},
+      g = [
+        ["Il Benvenuto", "65102392 65102393 65102405"],
+        ["L’Archivio Lunare", "65102406 65102407"],
+        ["Il Registro delle Stelle", "65102408 65102409 65102410 65102411"],
+        ["Crystal Tokyo", "65102412 65123613 65123614 65123615 65123616 65123617"],
+        ["Oltre l’Atmosfera", "65123618 65123619 65123620 65123621 65123622"],
+        ["Fuori Orbita", "65123623 65123624 65123625"],
+      ];
+    g.forEach(function (x) {
+      x[1].split(" ").forEach(function (f) {
+        m[f] = x[0];
+      });
+    });
+    return m;
+  })();
+  /* in una scheda, la finestra prende il ritratto del personaggio */
+  function heroPic() {
+    var h = $(".v2-phero[data-type='topic']");
+    if (!h || h.getAttribute("data-pic")) return;
+    var im = $("li.post.al3-is-sheet .ct-card-in img");
+    if (!im || !im.getAttribute("src")) return;
+    h.setAttribute("data-pic", "1");
+    h.classList.add("is-sheet");
+    var ph = $(".v2-pph", h);
+    if (ph) ph.style.backgroundImage = "url(" + JSON.stringify(im.getAttribute("src")) + ")";
+  }
   function inner() {
     if (H.classList.contains("v2-home") || H.classList.contains("v2-district") || $(".v2-phero")) return;
     var cont = $(".container");
     if (!cont || !B.id) return;
+    if (B.id === "profile") return;
     var type = B.id === "topic" ? "topic" : B.id === "forum" ? "forum" : "page";
     if (type === "forum" && QUART[FID]) return;
     /* aspetta che il motore abbia finito (testata della sezione, barra dei post), al massimo 3 secondi */
-    var ready = type === "forum" ? $(".wg-sec-head") : type === "topic" ? $(".al3-pbar, .al-topic-kick") : true;
+    var ready = type === "forum" ? $(".wg-sec-head") : type === "topic" ? $(".al3-pbar") && $(".al-topic-kick") && $(".navsub.bottom") : true;
     if (!ready && Date.now() - T0 < 3000) return;
     var tx = function (e) {
       return e ? String(e.textContent || "").replace(/\s+/g, " ").trim() : "";
@@ -12034,8 +12064,9 @@ var WG_CONFIG = {
     var S = SEC["f" + FID] || {},
       img = S.img ? S.img.replace(/w=\d+/, "w=2000") : U(SKY.notte, 2000);
     var crumbs = $$(".container > ul.nav li a").map(function (a) {
-      var t = tx(a).replace(/^[»~›\s]+/, "");
-      return '<a href="' + esc(a.getAttribute("href") || "/") + '">' + esc(a.getAttribute("href") === "/" ? "La città" : t) + "</a>";
+      var t = tx(a).replace(/^[»~›\s]+/, ""),
+        root = a.pathname === "/" && !a.search;
+      return '<a href="' + esc(a.getAttribute("href") || "/") + '">' + esc(root ? "La città" : t) + "</a>";
     });
     var kick = "",
       title = "",
@@ -12043,10 +12074,9 @@ var WG_CONFIG = {
       rows = [],
       acts = "";
     if (type === "topic") {
-      var th = $("table.av-thead");
-      title = tx($("h1", th)) || document.title.split(" - ")[0];
-      desc = tx($(".mdesc", th));
-      kick = tx($(".al-topic-kick", th)) || (document.title.split(" - ")[1] || "");
+      title = tx($(".topic .mtitle h1")) || tx($(".topic h1")) || document.title.split(" - ")[0];
+      desc = tx($(".topic .mtitle .mdesc"));
+      kick = tx($(".al-topic-kick")) || (document.title.split(" - ")[1] || "");
       var first = $("ol.List > li.post"),
         who = first ? $(".al3-ac-id a[href*='MID=']", first) || $(".nick a", first) || $$("td.left a[href*='MID=']", first).filter(tx)[0] : null,
         when = first ? tx($(".al3-pbar .when", first)).replace(/^Inviato il\s*/i, "") : "",
@@ -12064,7 +12094,7 @@ var WG_CONFIG = {
       var sh = $(".wg-sec-head");
       title = tx($("h2", sh)) || document.title;
       desc = tx($("p", sh)) || S.quote || "";
-      kick = crumbs.length > 2 ? tx($$(".container > ul.nav li a")[crumbs.length - 2]).replace(/^[»~›\s]+/, "") : "Crystal Tokyo";
+      kick = CAT[FID] || "Crystal Tokyo";
       var topics = $$("ol.big_list > li").filter(function (li) {
           return $(".bb h3 a", li);
         }),
@@ -12072,12 +12102,21 @@ var WG_CONFIG = {
       rows.push(["Discussioni", String(topics.length)]);
       if (subs) rows.push(["Sottosezioni", String(subs)]);
       if (topics[0]) rows.push(["L'ultima", '<a href="' + esc($(".bb h3 a", topics[0]).getAttribute("href")) + '">' + esc(tx($(".bb h3 a", topics[0]))) + "</a>"]);
-      if ($("a[href*='act=Post'][href*='CODE=00']") || FID) acts += '<a class="ct-btn is-main" href="/?act=Post&amp;CODE=00&amp;f=' + FID + '">Apri una discussione</a>';
+      if ($(".container a[href*='act=Post'][href*='CODE=00']")) acts += '<a class="ct-btn is-main" href="/?act=Post&amp;CODE=00&amp;f=' + FID + '">Apri una discussione</a>';
       var rd = $(".wg-sec-acts a");
       if (rd) acts += '<a class="ct-btn" href="' + esc(rd.getAttribute("href")) + '">Segna come lette</a>';
     } else {
-      title = document.title.split(" - ")[0] || "Crystal Tokyo";
-      kick = "Crystal Tokyo";
+      var act = (location.search.match(/[?&]act=([A-Za-z]+)/) || [])[1] || "",
+        parts = document.title.split(" - "),
+        PG = {
+          Members: ["Il registro degli abitanti", "Chi vive sotto la Cupola"],
+          Search: ["Il motore della Reggenza", "Cerca nella città"],
+          Online: ["Utenti collegati", "Chi è sveglio adesso"],
+          Calendar: ["Il calendario", "Turni, eventi e assenze"],
+          Stats: ["I numeri", "La città in cifre"],
+        }[act];
+      title = PG ? PG[1] : parts[0] === "Crystal Tokyo" && parts[1] ? parts.slice(1).join(" - ") : parts[0] || "Crystal Tokyo";
+      kick = PG ? PG[0] : FID && SEC["f" + FID] ? CAT[FID] || "Crystal Tokyo" : "Crystal Tokyo";
       H.classList.add("v2-page-x");
     }
     var glyph = $(".wg-sec-head .ct-sec-astro svg");
@@ -12197,6 +12236,7 @@ var WG_CONFIG = {
       home();
       district();
       inner();
+      heroPic();
       ondine();
     } catch (e) {
       if (window.console) console.warn("Crystal Tokyo v2", e);
