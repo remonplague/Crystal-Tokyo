@@ -5673,3 +5673,6 @@ html.wg-light .v2-phero.is-sheet .v2-pph{filter:saturate(.85) brightness(1) blur
 /* le pagine di servizio: la finestra e' piu' bassa */
 .v2-phero[data-type="page"]{height:clamp(320px, 42vh, 420px)}
 .v2-phero[data-type="page"] h1{font-size:clamp(32px,4vw,64px)!important; max-width:20ch}
+/* titoli lunghi: scendono di taglia invece di salire fino alla barra */
+.v2-phero.is-long h1{font-size:clamp(28px,3.2vw,54px)!important; max-width:26ch}
+.v2-phero.is-xlong h1{font-size:clamp(24px,2.5vw,40px)!important; max-width:34ch}

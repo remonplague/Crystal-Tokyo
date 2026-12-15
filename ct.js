@@ -12133,6 +12133,7 @@ var WG_CONFIG = {
     var hero = d.createElement("section");
     hero.className = "v2-phero";
     hero.setAttribute("data-type", type);
+    if (title.length > 46) hero.classList.add(title.length > 80 ? "is-xlong" : "is-long");
     hero.innerHTML =
       '<div class="v2-pph" style="background-image:url(' + esc(img) + ')"></div><div class="v2-phz" aria-hidden="true"></div>' +
       '<div class="v2-ptitle">' +
