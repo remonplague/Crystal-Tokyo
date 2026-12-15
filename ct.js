@@ -10994,6 +10994,16 @@ var WG_CONFIG = {
   } catch (e) {}
   if (FRAMED) return;
   H.classList.add("v2-on", "ct-v2");
+  /* una discussione aperta (anche subito dopo averla modificata) butta la sua copia in memoria:
+     se e' una scheda, la tessera in alto e gli elenchi dei personaggi la rileggono fresca */
+  (function () {
+    var t = (location.search.match(/[?&]t=(\d+)/) || [])[1];
+    if (t)
+      try {
+        localStorage.removeItem("olf-pgs2:" + t);
+        localStorage.removeItem("ct:olf-pgs2:" + t);
+      } catch (e) {}
+  })();
   var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var C = window.WG_CONFIG || {},
     SEC = C.sections || {};
@@ -12020,7 +12030,7 @@ var WG_CONFIG = {
      Sezioni, discussioni e pagine di servizio aprono con la foto del loro luogo, il titolo
      in cromo e un cartellino con i numeri. La vecchia testata e le briciole spariscono qui dentro. */
   /* la categoria di ogni sezione, per l'occhiello della finestra */
-  var CAT = (function () {
+  var CATG = (function () {
     var m = {},
       g = [
         ["Il Benvenuto", "65102392 65102393 65102405"],
@@ -12094,7 +12104,7 @@ var WG_CONFIG = {
       var sh = $(".wg-sec-head");
       title = tx($("h2", sh)) || document.title;
       desc = tx($("p", sh)) || S.quote || "";
-      kick = CAT[FID] || "Crystal Tokyo";
+      kick = CATG[FID] || "Crystal Tokyo";
       var topics = $$("ol.big_list > li").filter(function (li) {
           return $(".bb h3 a", li);
         }),
@@ -12116,7 +12126,7 @@ var WG_CONFIG = {
           Stats: ["I numeri", "La città in cifre"],
         }[act];
       title = PG ? PG[1] : parts[0] === "Crystal Tokyo" && parts[1] ? parts.slice(1).join(" - ") : parts[0] || "Crystal Tokyo";
-      kick = PG ? PG[0] : FID && SEC["f" + FID] ? CAT[FID] || "Crystal Tokyo" : "Crystal Tokyo";
+      kick = PG ? PG[0] : FID && SEC["f" + FID] ? CATG[FID] || "Crystal Tokyo" : "Crystal Tokyo";
       H.classList.add("v2-page-x");
     }
     var glyph = $(".wg-sec-head .ct-sec-astro svg");

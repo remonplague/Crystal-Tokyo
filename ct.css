@@ -5426,8 +5426,8 @@ html.ct-v2:not(.wg-light) .v2-dstat{background:rgba(10,8,18,.84)}
 html.ct-v2:not(.wg-light) .ct-k span{background:rgba(20,18,28,.72)}
 html.ct-v2:not(.wg-light) .ct-alm{background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 40%), rgba(16,14,22,.92)}
 html.ct-v2:not(.wg-light) .ct-quick a{background:linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.02)), rgba(14,12,20,.86)}
-html.ct-v2:not(.wg-light):not(.v2-home):not(.v2-district) .container{background:rgba(12,11,17,.9)!important}
-html.ct-v2.wg-light:not(.v2-home):not(.v2-district) .container{background:rgba(250,249,252,.96)!important}
+html.ct-v2:not(.wg-light):not(.v2-home):not(.v2-district):not(.v2-inner) .container{background:rgba(12,11,17,.9)!important}
+html.ct-v2.wg-light:not(.v2-home):not(.v2-district):not(.v2-inner) .container{background:rgba(250,249,252,.96)!important}
 html.ct-v2 .ct-cp-bg{background:radial-gradient(ellipse 55% 60% at 30% 50%, rgba(255,170,215,.16), transparent 70%), radial-gradient(ellipse 55% 60% at 72% 50%, rgba(150,190,255,.14), transparent 70%), rgba(6,5,9,.94)}
 html.ct-v2 .ct-level .ct-al-seg i.on{animation:none!important}
 /* l'acqua del pavimento: righe di luce che scorrono (solo transform, la scheda video fa tutto) */
