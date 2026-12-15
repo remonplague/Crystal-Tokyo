@@ -4942,6 +4942,7 @@ html.olf-framed.olf-fr-msg body#msg{background:radial-gradient(ellipse 90% 40% a
 }
 @property --v2a{syntax:'<angle>'; inherits:false; initial-value:0deg}
 @keyframes v2-spin{to{--v2a:360deg}}
+@keyframes v2-rot{to{transform:rotate(360deg)}}
 @keyframes v2-fade{from{opacity:0}}
 @keyframes v2-pulse{50%{opacity:.35}}
 @keyframes v2-float{50%{translate:0 -6px}}
@@ -4966,10 +4967,11 @@ html.ct-v2 .ct-cp-btn{position:relative; display:grid!important; justify-items:c
 html.ct-v2 .ct-cp-btn .ct-cp-pearl{display:none!important}
 html.ct-v2 .ct-cp-btn .ct-cp-t{font:400 9.5px/1 var(--f-title)!important; letter-spacing:.3em!important; text-transform:uppercase; color:#e9e4f2!important; text-shadow:0 1px 6px rgba(0,0,0,.8)}
 html.ct-v2.wg-light:not(.ct-scrolled) .ct-cp-btn .ct-cp-t{color:#fff!important}
-.v2-gem{position:relative; display:grid; place-items:center; width:52px; height:52px; transition:transform .5s cubic-bezier(.2,.7,.1,1)}
-.v2-gem-ring{position:absolute; inset:0; border-radius:50%; background:conic-gradient(from var(--v2a), #ffc2df, #d4c3ff, #a9d6ff, #b6f3e6, #ffe2bd, #ffc2df); -webkit-mask:radial-gradient(circle, transparent 61%, #000 63%); mask:radial-gradient(circle, transparent 61%, #000 63%); animation:v2-spin 6s linear infinite; filter:drop-shadow(0 0 8px rgba(255,194,223,.6))}
+html.ct-v2 .ct-cp-btn .v2-gem{display:block!important}
+.v2-gem{position:relative; display:block; flex:none; width:52px; height:52px; transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.v2-gem-ring{position:absolute; inset:0; border-radius:50%; will-change:transform; background:conic-gradient(#ffc2df, #d4c3ff, #a9d6ff, #b6f3e6, #ffe2bd, #ffc2df); -webkit-mask:radial-gradient(circle, transparent 61%, #000 63%); mask:radial-gradient(circle, transparent 61%, #000 63%); animation:v2-rot 9s linear infinite; filter:drop-shadow(0 0 8px rgba(255,194,223,.6))}
 .v2-gem::before{content:''; position:absolute; inset:6px; border-radius:50%; background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.28), rgba(20,14,30,.88) 70%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.v2-gem svg{position:relative; width:30px; height:30px; filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
+.v2-gem svg{position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
 .ct-cp-btn:hover .v2-gem{transform:rotate(45deg) scale(1.08)}
 /* i ciondoli: la parte carina */
 .v2-charms{position:absolute; pointer-events:none; display:flex; gap:7px; transform-origin:50% 0}
@@ -4980,7 +4982,7 @@ html.ct-v2.wg-light:not(.ct-scrolled) .ct-cp-btn .ct-cp-t{color:#fff!important}
 .v2-charms i.c2::after{width:10px; height:10px; margin-left:-5px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #fff, #e9e3ff 45%, #bcb3d8); box-shadow:0 0 6px rgba(255,255,255,.7); -webkit-mask:radial-gradient(circle at 70% 38%, transparent 34%, #000 36%); mask:radial-gradient(circle at 70% 38%, transparent 34%, #000 36%)}
 .v2-charms i.c3{height:12px; animation-delay:-1.7s}
 .v2-charms i.c3::after{width:10px; height:9px; margin-left:-5px; clip-path:path('M5 9C2 7 0 5 0 3a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1c0 2-2 4-5 6z'); background:linear-gradient(135deg, #ffc2df, #ff8fbd)}
-.v2-charms.is-gem{left:50%; top:46px; margin-left:12px}
+.v2-charms.is-gem{left:50%; top:30px; margin-left:29px}
 .ct-cp-btn:hover .v2-charms i, .olf-who:hover .v2-charms i{animation-duration:1.2s}
 /* la tessera del personaggio */
 html.ct-v2 .wg-topbar li.olf-who{position:relative}
@@ -5029,13 +5031,13 @@ html.ct-mirror #v2-mbanner{display:block}
 
 /* ---------- l'ingresso, il tremore, la brina, le scintille ---------- */
 #v2-intro{position:fixed; inset:0; z-index:10010; display:grid; place-items:center; overflow:hidden; background:#030208; cursor:pointer}
-#v2-intro .ln{position:absolute; left:50%; top:0; width:2px; height:0; background:linear-gradient(#fff, rgba(255,255,255,0)); box-shadow:0 0 18px #fff, 0 0 40px #ffc2df; transform:translateX(-50%); animation:v2-in-ln .6s cubic-bezier(.2,.7,.1,1) forwards}
-#v2-intro .rb{position:absolute; width:40vmax; height:40vmax; border-radius:50%; background:conic-gradient(from var(--v2a), #ffc2df, #d4c3ff, #a9d6ff, #b6f3e6, #ffe2bd, #ffc2df); -webkit-mask:radial-gradient(circle, transparent 58%, #000 60%, #000 64%, transparent 66%); mask:radial-gradient(circle, transparent 58%, #000 60%, #000 64%, transparent 66%); transform:scale(0); animation:v2-in-rb 1.5s .45s cubic-bezier(.2,.7,.1,1) forwards, v2-spin 2s linear infinite; filter:blur(1px)}
-#v2-intro .rb.b{width:26vmax; height:26vmax; animation-delay:.6s, 0s; opacity:.7}
-#v2-intro .gl{position:relative; font:400 clamp(16px,2vw,22px)/1 var(--f-title); letter-spacing:.8em; color:#fff; opacity:0; animation:v2-in-gl .9s .7s forwards; text-shadow:0 0 20px #ffc2df}
-#v2-intro .fl{position:absolute; inset:0; background:#fff; opacity:0; animation:v2-in-fl .7s 1.55s forwards}
+#v2-intro .ln{position:absolute; left:50%; top:0; width:2px; height:0; background:linear-gradient(#fff, rgba(255,255,255,0)); box-shadow:0 0 18px #fff, 0 0 40px #ffc2df; transform:translateX(-50%); animation:v2-in-ln .4s cubic-bezier(.2,.7,.1,1) forwards}
+#v2-intro .rb{position:absolute; width:40vmax; height:40vmax; border-radius:50%; background:conic-gradient(#ffc2df, #d4c3ff, #a9d6ff, #b6f3e6, #ffe2bd, #ffc2df); -webkit-mask:radial-gradient(circle, transparent 58%, #000 60%, #000 64%, transparent 66%); mask:radial-gradient(circle, transparent 58%, #000 60%, #000 64%, transparent 66%); transform:scale(0); animation:v2-in-rb 1s .25s cubic-bezier(.2,.7,.1,1) forwards; filter:blur(1px)}
+#v2-intro .rb.b{width:26vmax; height:26vmax; animation-delay:.4s; opacity:.7}
+#v2-intro .gl{position:relative; font:400 clamp(16px,2vw,22px)/1 var(--f-title); letter-spacing:.8em; color:#fff; opacity:0; animation:v2-in-gl .7s .4s forwards; text-shadow:0 0 20px #ffc2df}
+#v2-intro .fl{position:absolute; inset:0; background:#fff; opacity:0; animation:v2-in-fl .5s 1s forwards}
 #v2-intro .sk{position:absolute; bottom:28px; font:400 11px/1 var(--f-title); letter-spacing:.2em; color:rgba(255,255,255,.4)}
-#v2-intro.out{animation:v2-in-out .5s forwards}
+#v2-intro.out{animation:v2-in-out .35s forwards}
 @keyframes v2-in-ln{to{height:100vh}}
 @keyframes v2-in-rb{0%{transform:scale(0) rotate(0)}100%{transform:scale(3.2) rotate(40deg); opacity:0}}
 @keyframes v2-in-gl{40%{opacity:1; letter-spacing:.5em}100%{opacity:0; letter-spacing:.9em}}
@@ -5100,7 +5102,7 @@ html.v2-home .container::before, html.v2-home .container::after, html.v2-distric
 .v2-moon{position:absolute; right:7vw; top:clamp(76px,11vh,120px); z-index:2; width:min(27vw,390px); aspect-ratio:1}
 .v2-moon::before{content:''; position:absolute; inset:-35%; border-radius:50%; background:radial-gradient(circle, rgba(220,225,255,.3), rgba(200,190,255,.1) 40%, transparent 68%); animation:v2-breathe 7s ease-in-out infinite}
 .v2-moon svg{position:relative; width:100%; height:100%; overflow:visible}
-.v2-crack{fill:none; stroke:#fff; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; filter:url(#v2cglow); animation:v2-crk 4.5s ease-in-out infinite}
+.v2-crack{fill:none; stroke:#fff; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; filter:url(#v2cglow)}
 .v2-crack.thin{stroke-width:.8; opacity:.8}
 @keyframes v2-breathe{50%{transform:scale(1.06); opacity:.8}}
 @keyframes v2-crk{0%,100%{opacity:.75}50%{opacity:1}}
@@ -5115,7 +5117,7 @@ html.v2-home .container::before, html.v2-home .container::after, html.v2-distric
 .v2-title, .v2-title *{text-align:left!important}
 .v2-jp{display:block; margin-bottom:18px; font:400 13px/1 var(--f-title); letter-spacing:.3em; color:#cdc7da}
 .v2-title h1{margin:0; line-height:.9; border:0; padding:0; background:none; text-align:left}
-.v2-title h1 .a{display:block; white-space:nowrap; font:900 clamp(40px,5.4vw,104px)/.9 var(--f-display); letter-spacing:-.03em; background:var(--chrome); background-size:100% 220%; -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 30px rgba(0,0,0,.6)); animation:v2-chrome 8s ease-in-out infinite}
+.v2-title h1 .a{display:block; white-space:nowrap; font:900 clamp(40px,5.4vw,104px)/.9 var(--f-display); letter-spacing:-.03em; background:var(--chrome); background-size:100% 220%; -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
 .v2-title h1 .b{display:block; margin:.02em 0 0 1.1em; font:600 clamp(40px,5.2vw,96px)/1 var(--f-quote); font-style:normal; background:linear-gradient(115deg,#ffc2df 0%,#d4c3ff 28%,#a9d6ff 52%,#b6f3e6 74%,#ffe2bd 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
 @keyframes v2-chrome{50%{background-position:0 100%}}
 .v2-title>p{margin:22px 0 0!important; max-width:44ch; font:400 clamp(15px,1.15vw,17.5px)/1.7 var(--f-text); color:#cdc7da; text-shadow:0 2px 14px #000; text-align:left}
@@ -5125,9 +5127,9 @@ html.v2-home .container::before, html.v2-home .container::after, html.v2-distric
 .v2-shards{position:absolute; inset:0; z-index:3; width:100%; height:100%; pointer-events:none}
 .v2-horizon{position:absolute; left:0; right:0; top:var(--hz); z-index:5; height:1px; background:linear-gradient(90deg,#ffc2df,#d4c3ff,#a9d6ff,#b6f3e6,#ffe2bd); opacity:.6; box-shadow:0 0 18px rgba(255,210,235,.6)}
 .v2-floor{position:absolute; left:0; right:0; top:var(--hz); bottom:0; z-index:1; overflow:hidden}
-.v2-floor-img{position:absolute; left:0; right:0; bottom:100%; height:257.14%; background:center 70% / cover no-repeat; transform:scaleY(-1); transform-origin:center bottom; filter:url(#v2ripple) saturate(.7) brightness(.4) blur(.6px)}
+.v2-floor-img{position:absolute; left:0; right:0; bottom:100%; height:257.14%; background:center 70% / cover no-repeat; transform:scaleY(-1); transform-origin:center bottom; filter:saturate(.7) brightness(.4) blur(1.2px)}
 .v2-floor::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,4,10,.15), rgba(5,4,10,.95) 85%); pointer-events:none}
-.v2-moonpath{position:absolute; z-index:2; top:0; bottom:0; width:min(12vw,170px); left:calc(100% - 7vw - min(13.5vw,195px)); transform:translateX(-50%); background:linear-gradient(180deg, rgba(235,235,255,.5), rgba(235,235,255,0) 75%), repeating-linear-gradient(180deg, rgba(255,255,255,.35) 0 2px, transparent 2px 9px); -webkit-mask:radial-gradient(ellipse 50% 100% at 50% 0, #000 20%, transparent 70%); mask:radial-gradient(ellipse 50% 100% at 50% 0, #000 20%, transparent 70%); filter:url(#v2ripple) blur(2px); mix-blend-mode:screen}
+.v2-moonpath{position:absolute; z-index:2; top:0; bottom:0; width:min(12vw,170px); left:calc(100% - 7vw - min(13.5vw,195px)); transform:translateX(-50%); background:linear-gradient(180deg, rgba(235,235,255,.5), rgba(235,235,255,0) 75%), repeating-linear-gradient(180deg, rgba(255,255,255,.35) 0 2px, transparent 2px 9px); -webkit-mask:radial-gradient(ellipse 50% 100% at 50% 0, #000 20%, transparent 70%); mask:radial-gradient(ellipse 50% 100% at 50% 0, #000 20%, transparent 70%); filter:blur(2px); mix-blend-mode:screen}
 .v2-whisper{position:absolute; left:50%; top:26%; z-index:3; transform:translateX(-50%) scaleX(-1); font:900 clamp(30px,5vw,72px)/1 var(--f-display); letter-spacing:.3em; white-space:nowrap; color:rgba(127,242,255,0); transition:color .25s, text-shadow .25s; pointer-events:none}
 .v2-whisper.on, html.ct-mirror .v2-whisper{color:rgba(127,242,255,.4); text-shadow:0 0 24px rgba(127,242,255,.6)}
 .v2-wincount{position:absolute; z-index:6; right:clamp(16px,3vw,40px); bottom:82px; margin:0; font:400 11px/1 var(--f-title); letter-spacing:.14em; color:rgba(255,226,189,.75)}
@@ -5190,10 +5192,10 @@ html.wg-light .glass{background:rgba(255,255,255,.75)}
 @media (max-width:1100px){.v2-notices, .v2-quick{grid-template-columns:1fr!important}.v2-folders{grid-template-columns:repeat(2, minmax(0,1fr))}}
 
 /* ---------- la Rosa di Cristallo ---------- */
-.v2-ci-grid{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:clamp(24px,4vw,60px); align-items:center}
+.v2-ci-grid{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:clamp(24px,4vw,60px); align-items:start}
 .v2-rose{position:relative; width:100%; max-width:640px; justify-self:center; perspective:1400px}
 .v2-rose::before{content:''; position:absolute; left:8%; right:8%; bottom:-2%; height:30%; border-radius:50%; background:radial-gradient(ellipse, rgba(200,180,255,.22), transparent 70%); filter:blur(10px)}
-.v2-rose svg{display:block; width:100%!important; height:auto!important; transform:rotateX(var(--rx,16deg)) rotateY(var(--ry,0deg)); transition:transform .6s cubic-bezier(.2,.7,.1,1); overflow:visible}
+.v2-rose svg{display:block; width:100%!important; height:auto!important; transform:rotateX(var(--rx,16deg)) rotateY(var(--ry,0deg)); transition:transform .6s cubic-bezier(.2,.7,.1,1); overflow:visible; will-change:transform}
 .v2-rose .sec{cursor:pointer}
 .v2-rose .sec .s{fill:var(--c); fill-opacity:.08; stroke:var(--c); stroke-opacity:.45; stroke-width:1.4; transition:fill-opacity .35s, stroke-opacity .35s}
 .v2-rose .sec:hover .s, .v2-rose .sec:focus-visible .s, .v2-rose .sec.on .s{fill-opacity:.32; stroke-opacity:1; filter:drop-shadow(0 0 12px var(--c))}
@@ -5335,7 +5337,7 @@ html.v2-district .wg-sec-head, html.v2-district .container>h1.header.wg-hero, ht
 .v2-dhero.in .v2-dph2{transform:scale(1.1)}
 .v2-dph2::after{content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 70% at 50% 40%, transparent 30%, rgba(5,4,10,.7)), linear-gradient(90deg, rgba(5,4,10,.85), rgba(5,4,10,.1) 50%, rgba(5,4,10,.4)), linear-gradient(180deg, rgba(5,4,10,.6), transparent 25%)}
 .v2-dfl{position:absolute; left:0; right:0; bottom:0; height:18%; overflow:hidden}
-.v2-dfi{position:absolute; left:0; right:0; bottom:100%; height:455.6%; background:center 45% / cover no-repeat; transform:scaleY(-1); transform-origin:center bottom; filter:url(#v2ripple) saturate(.7) brightness(.35) blur(.6px)}
+.v2-dfi{position:absolute; left:0; right:0; bottom:100%; height:455.6%; background:center 45% / cover no-repeat; transform:scaleY(-1); transform-origin:center bottom; filter:saturate(.7) brightness(.35) blur(1.2px)}
 .v2-dfl::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,4,10,.1), rgba(5,4,10,.95))}
 .v2-dhz{position:absolute; left:0; right:0; bottom:18%; z-index:3; height:1px; background:linear-gradient(90deg,#ffc2df,#d4c3ff,#a9d6ff,#b6f3e6,#ffe2bd); opacity:.55; box-shadow:0 0 16px rgba(255,210,235,.6)}
 .v2-sign{position:absolute; z-index:4; left:var(--x); top:var(--y); display:grid; justify-items:center; padding:0; border:0; background:none; transform:translate(-50%,-100%); cursor:pointer; --c:#ffc2df}
@@ -5399,7 +5401,48 @@ html.v2-district ol.big_list>li:hover{transform:translateX(6px)}
 html.ct-offair body::before{opacity:.35}
 
 /* ---------- il Compact: le zone diventano cialde di cipria iridescenti ---------- */
-#ct-compact .ct-cp-tabs button>span{background:conic-gradient(from var(--v2a), #ffd3e7, #e2d6ff, #cfe8ff, #d9f8f0, #fff0dc, #ffd3e7)!important; color:#3b2650!important; box-shadow:inset 0 0 0 3px rgba(255,255,255,.65), inset 0 -6px 12px rgba(120,90,160,.35), 0 6px 14px -6px #000!important; animation:v2-spin 14s linear infinite; font-family:var(--f-display)!important; font-weight:800!important}
+#ct-compact .ct-cp-tabs button>span{background:conic-gradient(from 200deg, #ffd3e7, #e2d6ff, #cfe8ff, #d9f8f0, #fff0dc, #ffd3e7)!important; color:#3b2650!important; box-shadow:inset 0 0 0 3px rgba(255,255,255,.65), inset 0 -6px 12px rgba(120,90,160,.35), 0 6px 14px -6px #000!important; font-family:var(--f-display)!important; font-weight:800!important}
 #ct-compact .ct-cp-tabs button[aria-selected="true"]>span{box-shadow:inset 0 0 0 3px #fff, 0 0 0 3px rgba(255,194,223,.6), 0 0 22px rgba(255,194,223,.7)!important; transform:scale(1.1)}
 #ct-compact .ct-cp-tabs button:hover>span{transform:scale(1.08)}
 #ct-compact .ct-cp-tabs button small{font-family:var(--f-title)!important}
+
+
+/* =====================================================================
+   PRESTAZIONI (v7): niente sfocature dal vivo dietro i pannelli.
+   Il backdrop-filter ridisegnava ogni pannello a ogni scroll e a ogni fotogramma
+   delle animazioni: era lui a rendere il sito lento. I pannelli diventano un po'
+   piu' pieni, cosi' si leggono uguale.
+   ===================================================================== */
+html.ct-v2 *, html.ct-v2 *::before, html.ct-v2 *::after{-webkit-backdrop-filter:none!important; backdrop-filter:none!important}
+html.ct-v2 .glass{background:linear-gradient(180deg, rgba(30,26,42,.86), rgba(16,14,23,.84))}
+html.ct-v2.wg-light .glass{background:rgba(255,255,255,.93)}
+html.ct-v2 .ct-sys-pill, html.ct-v2 .v2-dk{background:rgba(10,8,17,.9)!important}
+html.ct-v2 .ct-sys-panel{background-color:rgba(14,12,21,.97)!important}
+html.ct-v2 .ct-seal{background:radial-gradient(circle at 35% 28%, rgba(255,255,255,.4), rgba(255,255,255,.04) 50%), rgba(18,16,26,.85)}
+html.ct-v2 .board .big_list>li.wg-card .wg-card-bar{background:rgba(10,9,14,.84)!important}
+html.ct-v2 .wg-card .wg-chips a{background:rgba(20,18,28,.8)!important}
+html.ct-v2 .v2-hero .ct-btn:not(.is-main), html.ct-v2 .v2-dhero .ct-btn:not(.is-main), html.ct-v2 .v2-dcard .ct-btn:not(.is-main){background:rgba(14,12,22,.66)}
+html.ct-v2 .v2-sign .tag{background:linear-gradient(140deg, rgba(255,255,255,.14), rgba(255,255,255,.03)), rgba(16,13,26,.72)}
+html.ct-v2 .v2-dstat{background:rgba(10,8,18,.84)}
+html.ct-v2 .ct-k span{background:rgba(20,18,28,.72)}
+html.ct-v2 .ct-alm{background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 40%), rgba(16,14,22,.92)}
+html.ct-v2 .ct-quick a{background:linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.02)), rgba(14,12,20,.86)}
+html.ct-v2 .container{background:rgba(12,11,17,.9)!important}
+html.ct-v2 .ct-cp-bg{background:radial-gradient(ellipse 55% 60% at 30% 50%, rgba(255,170,215,.16), transparent 70%), radial-gradient(ellipse 55% 60% at 72% 50%, rgba(150,190,255,.14), transparent 70%), rgba(6,5,9,.94)}
+html.ct-v2 .ct-level .ct-al-seg i.on{animation:none!important}
+/* l'acqua del pavimento: righe di luce che scorrono (solo transform, la scheda video fa tutto) */
+.v2-floor::before{content:''; position:absolute; z-index:1; left:0; right:0; top:-40px; height:calc(100% + 80px); pointer-events:none; background:repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, transparent 1px 7px); opacity:.55; animation:v2-water 6s linear infinite; will-change:transform}
+@keyframes v2-water{to{transform:translateY(28px)}}
+@media (prefers-reduced-motion:reduce){.v2-floor::before{animation:none}}
+/* la scheda della mappa: altezza ferma mentre passi da un quartiere all'altro */
+.v2-dq{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; min-height:calc(3 * 1.65em)}
+.v2-dlive ul{min-height:178px; align-content:start}
+.v2-dlive li{min-width:0}
+.v2-dlive b, .v2-dlive small{overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.v2-dk2{min-height:1.4em}
+.v2-dcard .v2-chips{min-height:34px}
+/* In onda adesso: una lista sola, niente linguette */
+html.ct-v2 .ct-latest .wg-hub-tabs{display:none!important}
+html.ct-v2 .ct-latest .wg-hub-pane[data-pane="forum"]{display:block!important}
+/* la tagboard si usa dal Comunicatore: nella pagina di Chiacchiere non si ripete */
+html.ct-v2 .container > div.tag{display:none!important}

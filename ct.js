@@ -4095,7 +4095,7 @@ var WG_CONFIG = {
       a.setAttribute("title", "Il mio account");
     }
     function boot() {
-      [userIco, drawer, home, tint, partners, rail].forEach(function (fn) {
+      [userIco, home, tint, partners, rail].forEach(function (fn) {
         W.safe(fn);
       });
     }
@@ -4166,14 +4166,16 @@ var WG_CONFIG = {
       if (fresh && C.avatars && W.loadAvatars) W.loadAvatars(ol);
     }
     function buildHub() {
+      var FALO = /[?&]olf=falo(&|$)/.test(location.search);
       var hub = q(".wg-hub");
+      if (!hub && FALO && q("div.tag")) {
+        hub = d.createElement("div");
+        hub.className = "wg-hub";
+        d.body.appendChild(hub);
+      }
       if (!hub || hub.getAttribute("data-wg")) return;
       hub.setAttribute("data-wg", "1");
-      var tabs = [
-          ["tag", "tag", "Tagboard"],
-          ["forum", "chat", "Forum"],
-          ["gdr", "sword", "GDR"],
-        ],
+      var tabs = FALO ? [["tag", "tag", "Tagboard"]] : [["forum", "chat", "Ultimi messaggi"]],
         cur = store("wg-hub");
       if (
         !tabs.some(function (t) {
@@ -4216,8 +4218,8 @@ var WG_CONFIG = {
         var b = e.target.closest("[data-hub]");
         if (b) show(b.getAttribute("data-hub"));
       });
-      var tb = q(".container > div.tag") || q("div.tag");
-      show(!tb && cur === "tag" ? "forum" : cur);
+      var tb = FALO ? q(".container > div.tag") || q("div.tag") : null;
+      show(FALO ? "tag" : "forum");
       if (tb) {
         var pane = q('[data-pane="tag"]', hub);
         pane.innerHTML = "";
@@ -4234,14 +4236,8 @@ var WG_CONFIG = {
         }
       }
       (W.after = W.after || []).push(function () {
-        W.renderRecent(
-          q('[data-pane="forum"] .wg-recent-list', hub),
-          function (r) {
-            return !isGame(r);
-          },
-          6,
-        );
-        W.renderRecent(q('[data-pane="gdr"] .wg-recent-list', hub), isGame, 6);
+        var rl = q('[data-pane="forum"] .wg-recent-list', hub);
+        if (rl) W.renderRecent(rl, null, 8);
       });
     }
     function markGameCats() {
@@ -4256,10 +4252,8 @@ var WG_CONFIG = {
           c.classList.add("wg-cat-game");
       });
     }
-    if (d.body.id === "board") {
-      W.safe(markGameCats);
-      W.safe(buildHub);
-    }
+    if (d.body.id === "board") W.safe(markGameCats);
+    if (d.body.id === "board" || /[?&]olf=falo(&|$)/.test(location.search)) W.safe(buildHub);
   }
   if (window.WG && window.WG.ready) run(window.WG);
   else (window.WG_PLUGINS = window.WG_PLUGINS || []).push(run);
@@ -9008,7 +9002,6 @@ var WG_CONFIG = {
     } catch (e) {}
     (api.after = api.after || []).push(function () {
       forms();
-      who();
       playerRows();
       watch();
     });
@@ -10819,9 +10812,9 @@ var WG_CONFIG = {
 /* =====================================================================
    CRYSTAL TOKYO - il Comunicatore (dal motore di Oltre la Foschia)
    Una finestra arcobaleno che si apre da ogni pagina (la moneta dell'Iride nella
-   barra, o Alt+I): "La frequenza" e' la tagboard come una chat, "Messaggi
-   privati" e' il vero Messenger di ForumFree. Dentro la finestra le pagine si mostrano in versione
-   compatta (html.olf-framed).
+   barra, o Alt+I): "La frequenza", la tagboard come una chat. Solo quella: i messaggi
+   privati restano nel Messenger di ForumFree (l'icona della busta nella barra).
+   Dentro la finestra la pagina si mostra in versione compatta (html.olf-framed).
    ===================================================================== */
 (function () {
   "use strict";
@@ -10901,21 +10894,15 @@ var WG_CONFIG = {
       '<div class="olf-iris-in">' +
       '<div class="olf-iris-bar"><span class="olf-iris-dots"><button type="button" class="olf-iris-x" aria-label="Chiudi"></button><i></i><i></i></span><span class="ct-comm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 7h6v5H9zM10 15.5h.01M14 15.5h.01M12 2v2M12 20v2"/></svg></span>' +
       '<span class="olf-iris-tt"><b>Il Comunicatore</b><em>frequenza aperta &middot; Crystal Tokyo</em></span>' +
-      '<a class="olf-iris-out" href="' + MSG + '" title="Apri il Messenger a tutta pagina" aria-label="Apri il Messenger a tutta pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>' +
-      '<div class="olf-iris-tabs" role="tablist"><button type="button" role="tab" data-p="falo">La frequenza</button><button type="button" role="tab" data-p="msg">Messaggi privati</button></div>' +
+      '</div>' +
       '<div class="olf-iris-body"><div class="olf-iris-wait"><span class="olf-iris-rb"></span><p>Sintonizzazione&hellip;</p></div>' +
-      '<iframe data-p="falo" title="La frequenza: la tagboard di Crystal Tokyo" hidden></iframe><iframe data-p="msg" title="Messaggi privati" hidden></iframe></div>' +
-      '<div class="olf-iris-foot" data-for="falo"><span>La frequenza la ascoltano tutti: per i segreti, scrivete in privato.</span></div>' +
-      '<div class="olf-iris-foot" data-for="msg" hidden><button type="button" class="olf-iris-new">+ Nuovo messaggio</button><button type="button" class="olf-iris-inbox">In arrivo</button></div>' +
+      '<iframe data-p="falo" title="La frequenza: la tagboard di Crystal Tokyo" hidden></iframe></div>' +
+      '<div class="olf-iris-foot" data-for="falo"><span>La frequenza la ascoltano tutti: niente segreti.</span></div>' +
       "</div>";
     d.body.appendChild(box);
     box.addEventListener("click", function (e) {
       var t = e.target;
       if (t.closest(".olf-iris-x")) close();
-      var tab = t.closest(".olf-iris-tabs button");
-      if (tab) show(tab.getAttribute("data-p"));
-      if (t.closest(".olf-iris-new")) load("msg", NEW, true);
-      if (t.closest(".olf-iris-inbox")) load("msg", MSG, true);
     });
     box.querySelectorAll("iframe").forEach(function (f) {
       f.addEventListener("load", function () {
@@ -10947,13 +10934,13 @@ var WG_CONFIG = {
     });
     var f = box.querySelector('iframe[data-p="' + p + '"]');
     if (f.getAttribute("src")) box.classList.add("is-ready");
-    else load(p, p === "msg" ? MSG : HOME + "/?olf=falo");
+    else load(p, HOME + "/?f=65123623&olf=falo");
   }
   function open(p) {
     build();
     box.hidden = false;
     d.body.classList.add("olf-iris-open");
-    show(p || store("olf-iris-p") || "falo");
+    show("falo");
   }
   function close() {
     if (!box) return;
@@ -10966,11 +10953,11 @@ var WG_CONFIG = {
   }
   window.OLF_IRIS = { open: open, close: close, toggle: toggle };
   if (onMsg) return;
-  /* la moneta dell'Iride nella barra apre la finestra invece del menu */
+  /* il pulsante del Comunicatore apre la finestra; la busta dei messaggi privati resta quella di ForumFree */
   d.addEventListener(
     "click",
     function (e) {
-      var a = e.target.closest ? e.target.closest(".wg-topbar li.av-m-msg > a, [data-olf='iris']") : null;
+      var a = e.target.closest ? e.target.closest("[data-olf='iris']") : null;
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -11153,10 +11140,10 @@ var WG_CONFIG = {
       n.classList.add("out");
       setTimeout(function () {
         n.remove();
-      }, 520);
+      }, 380);
     };
     n.addEventListener("click", end);
-    setTimeout(end, 2300);
+    setTimeout(end, 1350);
   }
 
   /* ---------- la Cupola trema al tramonto vero di Tokyo ---------- */
@@ -11404,7 +11391,7 @@ var WG_CONFIG = {
     var h = tk().h,
       p = SKY[h >= 5 && h < 7 ? "alba" : h >= 7 && h < 16 ? "giorno" : h >= 16 && h < 19 ? "tramonto" : "notte"];
     $$(".v2-sky, .v2-floor-img", hero).forEach(function (x) {
-      x.style.backgroundImage = "url(" + U(p, x.classList.contains("v2-sky") ? 2000 : 1400) + ")";
+      x.style.backgroundImage = "url(" + U(p, 1800) + ")";
     });
     var sh = $(".v2-mshadow", hero);
     if (sh) sh.setAttribute("d", moonPath(false));
@@ -11453,51 +11440,63 @@ var WG_CONFIG = {
       W,
       Hh,
       S = [],
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      SP = {},
+      last = 0;
+    /* ogni colore e' disegnato una volta sola, con il suo alone, su una tela piccola */
+    function sprite(k, col) {
+      if (SP[k]) return SP[k];
+      var s = d.createElement("canvas"),
+        g = s.getContext("2d");
+      s.width = s.height = 32;
+      g.translate(16, 16);
+      g.fillStyle = col;
+      g.shadowColor = col;
+      g.shadowBlur = 7;
+      g.beginPath();
+      g.moveTo(0, -7);
+      g.lineTo(3.5, 0);
+      g.lineTo(0, 7);
+      g.lineTo(-3.5, 0);
+      g.closePath();
+      g.fill();
+      return (SP[k] = s);
+    }
     function size() {
-      W = c.width = c.offsetWidth * dpr;
-      Hh = c.height = c.offsetHeight * dpr;
+      W = c.width = c.offsetWidth;
+      Hh = c.height = c.offsetHeight;
     }
     function mk(y) {
-      return { x: Math.random() * W, y: y == null ? -20 : y, v: (0.15 + Math.random() * 0.5) * dpr, s: (1 + Math.random() * 2.4) * dpr, h: Math.random() * 360, r: Math.random() * 6, w: (Math.random() - 0.5) * 0.02 };
+      return { x: Math.random() * W, y: y == null ? -20 : y, v: 0.25 + Math.random() * 0.7, s: 0.45 + Math.random() * 0.7, h: Math.floor(Math.random() * 12), r: Math.random() * 6, w: (Math.random() - 0.5) * 0.03 };
     }
     size();
     window.addEventListener("resize", size);
-    for (var i = 0; i < 40; i++) S.push(mk(Math.random() * Hh));
+    for (var i = 0; i < 32; i++) S.push(mk(Math.random() * Hh));
     var vis = true;
     if ("IntersectionObserver" in window)
       new IntersectionObserver(function (e) {
         vis = e[0].isIntersecting;
       }).observe(c);
-    (function f() {
-      if (vis) {
-        x.clearRect(0, 0, W, Hh);
-        var snow = H.classList.contains("ct-gelo");
-        S.forEach(function (p) {
-          p.y += p.v * (snow ? 1.8 : 1);
-          p.x += Math.sin(p.y * 0.01) * 0.3;
-          p.r += p.w;
-          if ((p.y > Hh * 0.72 && !snow) || p.y > Hh) Object.assign(p, mk());
-          x.save();
-          x.translate(p.x, p.y);
-          x.rotate(p.r);
-          x.globalAlpha = 0.75;
-          x.fillStyle = snow ? "rgba(235,245,255,.9)" : "hsla(" + p.h + ",90%,88%,.9)";
-          x.shadowColor = x.fillStyle;
-          x.shadowBlur = 8 * dpr;
-          x.beginPath();
-          x.moveTo(0, -p.s * 2);
-          x.lineTo(p.s, 0);
-          x.lineTo(0, p.s * 2);
-          x.lineTo(-p.s, 0);
-          x.closePath();
-          x.fill();
-          x.restore();
-          p.h += 0.3;
-        });
-      }
+    (function f(t) {
       requestAnimationFrame(f);
-    })();
+      if (!vis || d.hidden || t - last < 33) return;
+      last = t;
+      x.clearRect(0, 0, W, Hh);
+      var snow = H.classList.contains("ct-gelo");
+      for (var j = 0; j < S.length; j++) {
+        var p = S[j];
+        p.y += p.v * (snow ? 1.8 : 1);
+        p.x += Math.sin(p.y * 0.01) * 0.3;
+        p.r += p.w;
+        if ((p.y > Hh * 0.72 && !snow) || p.y > Hh) Object.assign(p, mk());
+        var img = snow ? sprite("s", "rgba(235,245,255,.95)") : sprite(p.h, "hsla(" + p.h * 30 + ",90%,88%,.95)"),
+          z = 32 * p.s;
+        x.setTransform(1, 0, 0, 1, p.x, p.y);
+        x.rotate(p.r);
+        x.globalAlpha = 0.8;
+        x.drawImage(img, -z / 2, -z / 2, z, z);
+      }
+      x.setTransform(1, 0, 0, 1, 0, 0);
+    })(0);
   }
   /* ogni stella online accende una finestra della citta' */
   function windows(hero) {
@@ -11653,8 +11652,12 @@ var WG_CONFIG = {
     });
     s += '<g class="v2-orb"><circle cx="500" cy="-4" r="14" fill="#e9e6f5"/><path d="M496 -16 L501 -6 L497 4" stroke="#7a6aa8" stroke-width="1.5" fill="none"/></g></svg>';
     box.innerHTML = s;
-    var cardEl = $(".v2-dcard");
+    var cardEl = $(".v2-dcard"),
+      curD = "",
+      hov = 0;
     function show(id) {
+      if (id === curD) return;
+      curD = id;
       var D = DIST.filter(function (x) {
           return x.id === id;
         })[0],
@@ -11670,12 +11673,14 @@ var WG_CONFIG = {
         '<p class="v2-dq">' + esc(S.quote || c.desc) + '</p><p class="v2-mline">' + esc(D.m) + "</p>" +
         '<div class="v2-stats"><span><b>' + c.n + "</b>giocate</span><span><b>" + c.posts + "</b>risposte</span><span><b>" + D.t + "/6</b>tensione</span><span><b class=\"is-s\">" + esc(D.ctl) + "</b>chi comanda</span></div>" +
         '<div class="v2-dlive" data-f="' + D.f + '"><p class="v2-dl-k">In strada adesso</p><ul><li class="is-wait">La Reggenza guarda le telecamere&hellip;</li></ul></div>' +
-        (D.sub
-          ? '<div class="v2-chips">' + D.sub.map(function (f) {
-              var cc = card(f);
-              return '<a class="v2-chip" href="/?f=' + f + '">' + esc(cc.name || "") + (cc.n ? " · " + cc.n : "") + "</a>";
-            }).join("") + "</div>"
-          : "") +
+        '<div class="v2-chips">' +
+        (D.sub || [])
+          .map(function (f) {
+            var cc = card(f);
+            return '<a class="v2-chip" href="/?f=' + f + '">' + esc(cc.name || "") + (cc.n ? " · " + cc.n : "") + "</a>";
+          })
+          .join("") +
+        "</div>" +
         '<div class="v2-go"><a class="ct-btn is-main" href="/?f=' + D.f + '">Scendi in strada</a><a class="ct-btn" href="/?act=Post&amp;CODE=00&amp;f=' + D.f + '">Apri una giocata qui</a></div></div>';
       liveTopics(D.f).then(function (l) {
         var ul = $(".v2-dlive[data-f='" + D.f + "'] ul", cardEl);
@@ -11688,20 +11693,32 @@ var WG_CONFIG = {
       });
     }
     show("shibuya");
+    /* un attimo di pausa prima di cambiare quartiere: attraversare la mappa non ricostruisce sei schede */
     box.addEventListener("mouseover", function (e) {
       var a = e.target.closest(".sec");
-      if (a) show(a.getAttribute("data-d"));
+      if (!a) return;
+      clearTimeout(hov);
+      hov = setTimeout(function () {
+        show(a.getAttribute("data-d"));
+      }, 90);
     });
     box.addEventListener("focusin", function (e) {
       var a = e.target.closest(".sec");
       if (a) show(a.getAttribute("data-d"));
     });
+    var tilt = 0,
+      ev = null;
     box.addEventListener("pointermove", function (e) {
-      var b = box.getBoundingClientRect(),
-        x = (e.clientX - b.left) / b.width - 0.5,
-        y = (e.clientY - b.top) / b.height - 0.5;
-      box.style.setProperty("--ry", (x * 10).toFixed(1) + "deg");
-      box.style.setProperty("--rx", (16 + y * -10).toFixed(1) + "deg");
+      ev = e;
+      if (tilt) return;
+      tilt = requestAnimationFrame(function () {
+        tilt = 0;
+        var b = box.getBoundingClientRect(),
+          x = (ev.clientX - b.left) / b.width - 0.5,
+          y = (ev.clientY - b.top) / b.height - 0.5;
+        box.style.setProperty("--ry", (x * 10).toFixed(1) + "deg");
+        box.style.setProperty("--rx", (16 + y * -10).toFixed(1) + "deg");
+      });
     });
   }
 
@@ -12024,17 +12041,8 @@ var WG_CONFIG = {
     });
   }
 
-  /* ---------- il filtro dell'acqua per i riflessi ---------- */
-  function defs() {
-    if ($("#v2-defs")) return;
-    var w = d.createElement("div");
-    w.id = "v2-defs";
-    w.setAttribute("aria-hidden", "true");
-    w.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
-    w.innerHTML =
-      '<svg width="0" height="0"><defs><filter id="v2ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.08" numOctaves="1" seed="3"><animate attributeName="baseFrequency" dur="14s" values="0.004 0.08;0.005 0.095;0.004 0.08" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>';
-    B.appendChild(w);
-  }
+  /* ---------- (il filtro SVG dell'acqua e' stato tolto: ridisegnava il pavimento a ogni fotogramma) ---------- */
+  function defs() {}
 
   /* ---------- avvio ---------- */
   function all() {
