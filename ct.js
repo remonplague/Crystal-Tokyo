@@ -11433,70 +11433,24 @@ var WG_CONFIG = {
     shards(hero);
     windows(hero);
   }
+  /* le schegge che cadono: piccoli elementi mossi solo con transform (niente tela a tutto schermo
+     da ridisegnare e rispedire alla scheda video a ogni fotogramma) */
   function shards(hero) {
     var c = $(".v2-shards", hero);
-    if (!c || RM) return;
-    var x = c.getContext("2d"),
-      W,
-      Hh,
-      S = [],
-      SP = {},
-      last = 0;
-    /* ogni colore e' disegnato una volta sola, con il suo alone, su una tela piccola */
-    function sprite(k, col) {
-      if (SP[k]) return SP[k];
-      var s = d.createElement("canvas"),
-        g = s.getContext("2d");
-      s.width = s.height = 32;
-      g.translate(16, 16);
-      g.fillStyle = col;
-      g.shadowColor = col;
-      g.shadowBlur = 7;
-      g.beginPath();
-      g.moveTo(0, -7);
-      g.lineTo(3.5, 0);
-      g.lineTo(0, 7);
-      g.lineTo(-3.5, 0);
-      g.closePath();
-      g.fill();
-      return (SP[k] = s);
+    if (!c || RM || c.getAttribute("data-on")) return;
+    var box = d.createElement("div");
+    box.className = "v2-shards";
+    box.setAttribute("data-on", "1");
+    box.setAttribute("aria-hidden", "true");
+    var h = "";
+    for (var i = 0; i < 12; i++) {
+      var dur = 16 + Math.random() * 20;
+      h +=
+        '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;--d:" + dur.toFixed(1) + "s;--w:" + (-Math.random() * dur).toFixed(1) + "s;--s:" + (0.55 + Math.random() * 0.8).toFixed(2) +
+        ";--h:" + Math.floor(Math.random() * 360) + ";--x:" + ((Math.random() - 0.5) * 80).toFixed(0) + 'px"><b></b></i>';
     }
-    function size() {
-      W = c.width = c.offsetWidth;
-      Hh = c.height = c.offsetHeight;
-    }
-    function mk(y) {
-      return { x: Math.random() * W, y: y == null ? -20 : y, v: 0.25 + Math.random() * 0.7, s: 0.45 + Math.random() * 0.7, h: Math.floor(Math.random() * 12), r: Math.random() * 6, w: (Math.random() - 0.5) * 0.03 };
-    }
-    size();
-    window.addEventListener("resize", size);
-    for (var i = 0; i < 32; i++) S.push(mk(Math.random() * Hh));
-    var vis = true;
-    if ("IntersectionObserver" in window)
-      new IntersectionObserver(function (e) {
-        vis = e[0].isIntersecting;
-      }).observe(c);
-    (function f(t) {
-      requestAnimationFrame(f);
-      if (!vis || d.hidden || t - last < 33) return;
-      last = t;
-      x.clearRect(0, 0, W, Hh);
-      var snow = H.classList.contains("ct-gelo");
-      for (var j = 0; j < S.length; j++) {
-        var p = S[j];
-        p.y += p.v * (snow ? 1.8 : 1);
-        p.x += Math.sin(p.y * 0.01) * 0.3;
-        p.r += p.w;
-        if ((p.y > Hh * 0.72 && !snow) || p.y > Hh) Object.assign(p, mk());
-        var img = snow ? sprite("s", "rgba(235,245,255,.95)") : sprite(p.h, "hsla(" + p.h * 30 + ",90%,88%,.95)"),
-          z = 32 * p.s;
-        x.setTransform(1, 0, 0, 1, p.x, p.y);
-        x.rotate(p.r);
-        x.globalAlpha = 0.8;
-        x.drawImage(img, -z / 2, -z / 2, z, z);
-      }
-      x.setTransform(1, 0, 0, 1, 0, 0);
-    })(0);
+    box.innerHTML = h;
+    c.parentNode.replaceChild(box, c);
   }
   /* ogni stella online accende una finestra della citta' */
   function windows(hero) {

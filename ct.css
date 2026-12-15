@@ -5446,3 +5446,12 @@ html.ct-v2 .ct-latest .wg-hub-tabs{display:none!important}
 html.ct-v2 .ct-latest .wg-hub-pane[data-pane="forum"]{display:block!important}
 /* la tagboard si usa dal Comunicatore: nella pagina di Chiacchiere non si ripete */
 html.ct-v2 .container > div.tag{display:none!important}
+/* le schegge (elementi, non piu' una tela) */
+.v2-shards{overflow:hidden}
+.v2-shards i{position:absolute; top:-30px; width:14px; height:22px; margin-left:-7px; animation:v2-fall var(--d) linear var(--w) infinite; will-change:transform; filter:drop-shadow(0 0 4px hsl(var(--h) 90% 82%))}
+.v2-shards b{display:block; width:100%; height:100%; transform:scale(var(--s)); background:hsl(var(--h) 90% 88%); clip-path:polygon(50% 0, 64% 50%, 50% 100%, 36% 50%); opacity:.85; animation:v2-twirl 5s ease-in-out infinite alternate}
+@keyframes v2-fall{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(var(--x), calc(min(max(100vh,700px),1100px) * .72 + 10px), 0)}}
+html.ct-gelo .v2-shards i{animation-name:v2-snow}
+@keyframes v2-snow{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(var(--x), calc(min(max(100vh,700px),1100px) + 30px), 0)}}
+@keyframes v2-twirl{to{transform:scale(var(--s)) rotate(160deg)}}
+html.ct-gelo .v2-shards b{background:#eef6ff; clip-path:circle(30%)}
