@@ -5712,4 +5712,4 @@ html.wg-light .v2-orrery text.v{fill:#a83369}
 html.wg-light .ct-mw-tier.is-maggiore b{background:linear-gradient(115deg,#b8703a,#c4467f); -webkit-background-clip:text; background-clip:text}
 html.wg-light .ct-mw-tier.is-errante b{color:#2f8f9e}
 /* la tessera e' l'ultima cosa in alto a destra, come nel prototipo */
-html.ct-v2 body .wg-topbar .menuwrap li.v2-idc-li{order:20!important; margin-left:10px!important}
+html.ct-v2 body .wg-topbar.wg-topbar .menuwrap ul>li.v2-idc-li.v2-idc-li{order:20!important; margin-left:10px!important}
