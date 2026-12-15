@@ -11814,11 +11814,11 @@ var WG_CONFIG = {
       var CX = -700,
         CY = 300,
         P = [
-          { k: "mercurio", x: 80, r: 9, c: ["#e3e1ea", "#8f8a9e"] },
-          { k: "venere", x: 150, r: 12, c: ["#fff1d6", "#d9a86a"] },
-          { k: "terra", x: 238, r: 15, c: ["#bfe3ff", "#2f56a8"], m: ["luna"], dy: [-78] },
-          { k: "marte", x: 325, r: 11, c: ["#ffc6a8", "#b8503a"] },
-          { k: "giove", x: 470, r: 30, c: ["#e9cba6", "#a77b56"], m: ["io", "europa", "ganimede", "callisto"], dy: [-212, -110, 110, 212] },
+          { k: "mercurio", x: 70, r: 9, c: ["#e3e1ea", "#8f8a9e"] },
+          { k: "venere", x: 160, r: 12, c: ["#fff1d6", "#d9a86a"] },
+          { k: "terra", x: 255, r: 15, c: ["#bfe3ff", "#2f56a8"], m: ["luna"], dy: [-78] },
+          { k: "marte", x: 345, r: 11, c: ["#ffc6a8", "#b8503a"] },
+          { k: "giove", x: 482, r: 30, c: ["#e9cba6", "#a77b56"], m: ["io", "europa", "ganimede", "callisto"], dy: [-212, -110, 110, 212] },
           { k: "saturno", x: 660, r: 24, c: ["#f1dfb6", "#b39462"], ring: 1, m: ["titano", "encelado"], dy: [-124, 124] },
           { k: "urano", x: 810, r: 17, c: ["#c9f1f3", "#6fb6c2"], m: ["titania"], dy: [-106] },
           { k: "nettuno", x: 935, r: 17, c: ["#a9c3ff", "#4a65c8"], m: ["tritone"], dy: [106] },
@@ -11893,7 +11893,7 @@ var WG_CONFIG = {
           tier = TI[k] || "minore",
           parts = String(A[1] || "").split(" · "),
           st = h.length
-            ? (tier === "minore" ? "LA PORTANO: " : "LA PORTA: ") + h.map(function (c) { return String(c.nome).toUpperCase(); }).join(", ") + (tier === "minore" ? " · PUÒ SCEGLIERE ANCHE TE" : "")
+            ? (h.length > 1 ? "LA PORTANO: " : "LA PORTA: ") + h.map(function (c) { return String(c.nome).toUpperCase(); }).join(", ") + (tier === "minore" ? " · PUÒ SCEGLIERE ANCHE TE" : "")
             : tier === "minore"
               ? "NESSUNA SENSHI, PER ORA: PUÒ SCEGLIERE TE"
               : "POSTO VACANTE: SI CHIEDE ALLA REGGENZA";
