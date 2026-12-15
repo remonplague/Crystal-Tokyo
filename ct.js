@@ -11388,11 +11388,17 @@ var WG_CONFIG = {
     var hero = $(".v2-hero");
     if (!hero || hero.getAttribute("data-on")) return;
     hero.setAttribute("data-on", "1");
-    var h = tk().h,
-      p = SKY[h >= 5 && h < 7 ? "alba" : h >= 7 && h < 16 ? "giorno" : h >= 16 && h < 19 ? "tramonto" : "notte"];
-    $$(".v2-sky, .v2-floor-img", hero).forEach(function (x) {
-      x.style.backgroundImage = "url(" + U(p, 1800) + ")";
-    });
+    function paintSky() {
+      var h = tk().h,
+        p = H.classList.contains("wg-light") ? SKY.alba : SKY[h >= 5 && h < 7 ? "alba" : h >= 7 && h < 16 ? "giorno" : h >= 16 && h < 19 ? "tramonto" : "notte"];
+      if (hero.getAttribute("data-sky") === p) return;
+      hero.setAttribute("data-sky", p);
+      $$(".v2-sky, .v2-floor-img", hero).forEach(function (x) {
+        x.style.backgroundImage = "url(" + U(p, 1800) + ")";
+      });
+    }
+    paintSky();
+    new MutationObserver(paintSky).observe(H, { attributes: true, attributeFilter: ["class"] });
     var sh = $(".v2-mshadow", hero);
     if (sh) sh.setAttribute("d", moonPath(false));
     /* il reticolo della Cupola */
@@ -12009,11 +12015,91 @@ var WG_CONFIG = {
   /* ---------- (il filtro SVG dell'acqua e' stato tolto: ridisegnava il pavimento a ogni fotogramma) ---------- */
   function defs() {}
 
+  /* ---------- la tessera: la tua stella in alto a destra; si gira e mostra la Senshi ---------- */
+  function idCard() {
+    if (!window.OLF_PG || B.classList.contains("guest") || $(".v2-idc-li")) return;
+    var acc = $(".wg-topbar li.av-m-account");
+    if (!acc) return;
+    var li = d.createElement("li");
+    li.className = "v2-idc-li";
+    li.innerHTML =
+      '<button type="button" class="v2-idc foil" aria-label="La tua stella: gira la tessera"><span class="v2-idc-in"><span class="v2-idc-f"><span class="v2-idc-pic">&#10022;</span><span><b>&hellip;</b></span></span><span class="v2-idc-b"></span></span></button>' +
+      '<span class="v2-charms" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></span>';
+    acc.parentNode.insertBefore(li, acc.nextSibling);
+    var btn = $(".v2-idc", li);
+    btn.addEventListener("click", function () {
+      if (btn.getAttribute("data-go")) location.href = btn.getAttribute("data-go");
+      else btn.classList.toggle("flip");
+    });
+    function first(x) {
+      return String(x || "").split(/[,;(]/)[0].trim();
+    }
+    function paint(c) {
+      var f = $(".v2-idc-f", li),
+        b = $(".v2-idc-b", li);
+      if (!c) {
+        btn.setAttribute("data-go", "/?f=65102409");
+        btn.setAttribute("aria-label", "Accendi la tua stella: scrivi la scheda");
+        f.innerHTML = '<span class="v2-idc-pic">&#10022;</span><span><b>Nessuna stella</b><small>Accendi la tua &rarr;</small></span>';
+        b.innerHTML = "";
+        return;
+      }
+      btn.removeAttribute("data-go");
+      var n = Math.max(0, Math.min(9, parseInt(c.pressione, 10) || 0)),
+        pips = "";
+      for (var i = 0; i < 9; i++) pips += "<i" + (i < n ? ' class="on"' : "") + "></i>";
+      var where = [first(c.villaggio), first(c.natale).replace(/ Prisma$/, "")].filter(Boolean).join(" · ");
+      f.innerHTML =
+        '<span class="v2-idc-pic">' + (/^https?:\/\//.test(c.ritratto || "") ? '<img src="' + esc(c.ritratto) + '" alt="">' : esc((c.nome || "?").charAt(0))) + "</span>" +
+        "<span><b>" + esc(c.nome || "") + "</b><small>" + esc(where) + '</small><span class="v2-pips" aria-label="Crepe ' + n + ' su 9">' + pips + "</span></span>";
+      b.innerHTML =
+        '<span class="v2-idc-ast">' + (window.CT_ASTRO ? window.CT_ASTRO(c.specialita || "") : "") + "</span>" +
+        "<span><b>" + esc(c.alias || "Stella senza nome") + "</b><small>Astro: " + esc(c.specialita || "?") + " · Rango " + esc(c.anno || "1") + "</small></span>";
+      btn.setAttribute("aria-label", c.nome + ": gira la tessera per vedere " + (c.alias || "la Senshi"));
+    }
+    function load() {
+      Promise.resolve(window.OLF_PG.mine())
+        .then(function (l) {
+          paint(window.OLF_PG.current(l));
+        })
+        .catch(function () {
+          paint(null);
+        });
+    }
+    load();
+    d.addEventListener("olf-pg", load);
+  }
+  /* il riflesso del foil segue il puntatore (solo sopra l'elemento) */
+  function foil() {
+    if (foil.on) return;
+    foil.on = 1;
+    var raf = 0,
+      ev = null;
+    d.addEventListener(
+      "pointermove",
+      function (e) {
+        ev = e;
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          var f = ev.target.closest && ev.target.closest(".foil");
+          if (!f) return;
+          var b = f.getBoundingClientRect();
+          f.style.setProperty("--mx", (((ev.clientX - b.left) / b.width) * 100).toFixed(1) + "%");
+          f.style.setProperty("--my", (((ev.clientY - b.top) / b.height) * 100).toFixed(1) + "%");
+        });
+      },
+      { passive: true },
+    );
+  }
+
   /* ---------- avvio ---------- */
   function all() {
     try {
       defs();
       hud();
+      idCard();
+      foil();
       dock();
       commToDock();
       air();
