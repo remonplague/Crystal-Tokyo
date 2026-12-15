@@ -79,7 +79,7 @@ section{position:relative}
 <!-- ===================== l'interfaccia: niente barra in alto ===================== -->
 <style>
 .hud{position:fixed;left:0;right:0;top:0;z-index:60;height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,2.4vw,34px);pointer-events:none;transition:background .4s}
-.hud::before{content:'';position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(180deg,rgba(5,4,10,.75),rgba(5,4,10,0));opacity:0;transition:opacity .4s}
+.hud::before{content:'';position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(180deg,rgba(5,4,10,.94) 40%,rgba(5,4,10,0));opacity:0;transition:opacity .4s}
 body.scrolled .hud::before{opacity:1}
 .hud>*{pointer-events:auto}
 .wm{display:flex;align-items:baseline;gap:8px;text-decoration:none;line-height:1}
@@ -232,13 +232,13 @@ html.mirror .mbanner{display:block}
 .floor{position:absolute;left:0;right:0;top:var(--hz);bottom:0;overflow:hidden;z-index:1}
 .floor-img{position:absolute;left:0;right:0;bottom:100%;height:257.14%;background-size:cover;background-position:center 70%;transform:scaleY(-1);transform-origin:center bottom;filter:url(#ripple) saturate(.7) brightness(.4) blur(.6px);animation:lag 9s ease-in-out infinite}
 .floor::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,10,.15),rgba(5,4,10,.92) 85%);pointer-events:none}
-.moonpath{position:absolute;top:0;bottom:0;width:min(10vw,140px);left:calc(100% - 7vw - min(13.5vw,195px));transform:translateX(-50%);background:linear-gradient(180deg,rgba(235,235,255,.55),rgba(235,235,255,0) 80%);filter:url(#ripple) blur(3px);mix-blend-mode:screen;z-index:2;animation:lag2 5s ease-in-out infinite}
+.moonpath{position:absolute;top:0;bottom:0;width:min(12vw,170px);left:calc(100% - 7vw - min(13.5vw,195px));transform:translateX(-50%);background:linear-gradient(180deg,rgba(235,235,255,.5),rgba(235,235,255,0) 75%),repeating-linear-gradient(180deg,rgba(255,255,255,.35) 0 2px,transparent 2px 9px);-webkit-mask:radial-gradient(ellipse 50% 100% at 50% 0,#000 20%,transparent 70%);mask:radial-gradient(ellipse 50% 100% at 50% 0,#000 20%,transparent 70%);filter:url(#ripple) blur(2px);mix-blend-mode:screen;z-index:2;animation:lag2 5s ease-in-out infinite}
 .whisper{position:absolute;left:50%;top:26%;z-index:3;transform:translateX(-50%) scaleX(-1);font:900 clamp(30px,5vw,72px)/1 var(--f-d);letter-spacing:.3em;color:rgba(127,242,255,.0);text-shadow:0 0 0 transparent;transition:color .25s,text-shadow .25s;pointer-events:none;white-space:nowrap}
 .whisper.on,html.mirror .whisper{color:rgba(127,242,255,.4);text-shadow:0 0 24px rgba(127,242,255,.6)}
 @keyframes lag{0%,100%{opacity:.95}46%{opacity:.95}50%{opacity:.6}54%{opacity:.95}}
 @keyframes lag2{0%,100%{opacity:.7}50%{opacity:.95}}
 .hero .scroll{position:absolute;z-index:6;left:50%;bottom:22px;transform:translateX(-50%);font:400 10px/1 var(--f-p);letter-spacing:.3em;color:var(--muted)}
-html.mirror .sky,html.mirror .floor-img{transform:scaleX(-1);filter:hue-rotate(150deg) saturate(1.2) brightness(.55)}
+html.mirror .sky,html.mirror .floor-img{transform:scaleX(-1);filter:grayscale(1) sepia(.9) hue-rotate(140deg) saturate(1.7) brightness(.55) contrast(1.15)}
 html.mirror .floor-img{transform:scale(-1,-1)}
 html.mirror .moon .crack{stroke:var(--mirror)}
 @media (max-width:760px){.moon{width:42vw;right:4vw;top:90px}.title{top:auto;bottom:calc(100% - var(--hz) + 26px)}.title .jp{margin-bottom:10px}}
@@ -257,7 +257,7 @@ html.mirror .moon .crack{stroke:var(--mirror)}
   <div class="moon" id="moon">
    <svg viewBox="0 0 200 200" role="img" aria-label="La Luna di stanotte, con la cicatrice">
     <defs><clipPath id="mclip"><circle cx="100" cy="100" r="94"/></clipPath><filter id="soft"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
-    <image href="https://images.unsplash.com/photo-1640871979307-a9ae26aed90b?w=700&h=700&q=72&auto=format&fit=crop" x="-8" y="-8" width="216" height="216" clip-path="url(#mclip)" preserveAspectRatio="xMidYMid slice" style="filter:grayscale(1) brightness(1.15) contrast(1.05)"/>
+    <image href="https://images.unsplash.com/photo-1640871979307-a9ae26aed90b?w=700&h=700&q=72&auto=format&fit=crop" x="-26" y="-26" width="252" height="252" clip-path="url(#mclip)" preserveAspectRatio="xMidYMid slice" style="filter:grayscale(1) brightness(1.15) contrast(1.05)"/>
     <circle cx="100" cy="100" r="94" fill="rgba(200,190,255,.08)"/>
     <path id="mshadow" d="" fill="rgba(5,4,12,.9)" filter="url(#soft)" clip-path="url(#mclip)"/>
     <path class="crack" d="M128 10 L118 38 L131 55 L112 84 L124 103 L104 132 L113 150 L99 178 L104 191"/>
@@ -291,6 +291,7 @@ html.mirror .moon .crack{stroke:var(--mirror)}
 .chan .lbl i{width:8px;height:8px;border-radius:50%;background:#e2185b;box-shadow:0 0 8px #e2185b;animation:pulse 1.2s infinite}
 .chan .run{flex:1;display:flex;align-items:center;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .chan .track{display:flex;gap:56px;padding-left:40px;white-space:nowrap;animation:ticker 70s linear infinite;font:400 14px/1 var(--f-p);letter-spacing:.04em;color:var(--soft)}
+.chan .track span{flex:none}
 .chan .track b{font-weight:400;color:var(--rose);margin-right:10px}
 .chan:hover .track{animation-play-state:paused}
 @keyframes ticker{to{transform:translateX(-50%)}}
@@ -483,7 +484,8 @@ html.mirror .dcard .mirrorline{display:block}
 .dhero .ph{position:absolute;inset:0 0 18% 0;background-size:cover;background-position:center 45%;filter:saturate(.9) brightness(.55) contrast(1.15);transform:scale(1.04);transition:transform 8s linear}
 .dhero.in .ph{transform:scale(1.1)}
 .dhero .ph::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 40%,transparent 30%,rgba(5,4,10,.7)),linear-gradient(90deg,rgba(5,4,10,.85),rgba(5,4,10,.1) 50%,rgba(5,4,10,.4)),linear-gradient(180deg,rgba(5,4,10,.6),transparent 25%)}
-html.mirror .dhero .ph{transform:scaleX(-1);filter:hue-rotate(150deg) saturate(1.2) brightness(.5)}
+html.mirror .dhero .ph{transform:scaleX(-1);filter:grayscale(1) sepia(.9) hue-rotate(140deg) saturate(1.7) brightness(.5) contrast(1.15)}
+html.mirror .dtitle h1 em,html.mirror .title h1 .b{background:linear-gradient(115deg,#7ff2ff,#b6f3e6,#d4c3ff);-webkit-background-clip:text;background-clip:text}
 .dhero .fl{position:absolute;left:0;right:0;bottom:0;height:18%;overflow:hidden}
 .dhero .fl .fi{position:absolute;left:0;right:0;bottom:100%;height:455.6%;background-size:cover;background-position:center 45%;transform:scaleY(-1);transform-origin:center bottom;filter:url(#ripple) saturate(.7) brightness(.35) blur(.6px)}
 .dhero .fl::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,10,.1),rgba(5,4,10,.95))}
@@ -540,7 +542,7 @@ html.mirror .dhero .ph{transform:scaleX(-1);filter:hue-rotate(150deg) saturate(1
 .scene:hover{transform:translateX(6px)}
 .scene .th{position:relative;height:120px;border-radius:18px;background-size:cover;background-position:center;overflow:hidden}
 .scene .th::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,4,10,.85)),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
-.scene .th span{position:absolute;left:12px;bottom:10px;z-index:2;font:400 10px/1.2 var(--f-p);letter-spacing:.14em;color:#fff}
+.scene .th .lc{position:absolute;left:12px;bottom:10px;z-index:2;font:400 10px/1.2 var(--f-p);letter-spacing:.14em;color:#fff}
 .scene .rec{position:absolute;right:10px;top:10px;z-index:2;display:flex;align-items:center;gap:6px;font:400 10px/1 var(--f-p);letter-spacing:.14em;color:#fff}
 .scene .rec::before{content:'';width:7px;height:7px;border-radius:50%;background:#ff3d7f;box-shadow:0 0 8px #ff3d7f;animation:pulse 1.2s infinite}
 .scene h3{font:700 19px/1.25 var(--f-d);color:#fff}
@@ -868,15 +870,15 @@ $('#online').insertAdjacentHTML('beforeend',['Skylark','Hoshi','Luce di Marzo','
 
 /* ---------- il Planetario ---------- */
 {
- const CX=-640,CY=250,G=[
-  {n:'GIOVE',x:230,r:30,c:['#e9cba6','#a77b56'],m:['io','europa','ganimede','callisto'],dy:[-170,-88,88,170]},
-  {n:'SATURNO',x:430,r:25,c:['#f1dfb6','#b39462'],ring:1,m:['titano','encelado'],dy:[-110,110]},
+ const CX=-640,CY=272,G=[
+  {n:'GIOVE',x:230,r:30,c:['#e9cba6','#a77b56'],m:['io','europa','ganimede','callisto'],dy:[-206,-104,104,206]},
+  {n:'SATURNO',x:430,r:25,c:['#f1dfb6','#b39462'],ring:1,m:['titano','encelado'],dy:[-120,120]},
   {n:'URANO',x:590,r:18,c:['#c9f1f3','#6fb6c2'],m:['titania'],dy:[-100]},
   {n:'NETTUNO',x:720,r:18,c:['#a9c3ff','#4a65c8'],m:['tritone'],dy:[100]},
-  {n:'AI CONFINI',x:855,r:9,c:['#e8d6c8','#9a7c68'],m:['caronte','eris','sedna','haumea'],dy:[-170,-86,86,170]}
+  {n:'AI CONFINI',x:855,r:9,c:['#e8d6c8','#9a7c68'],m:['caronte','eris','sedna','haumea'],dy:[-206,-104,104,206]}
  ];
- const FX={sirio:[1010,90],vega:[1100,180],antares:[1175,95],polaris:[1040,330],algol:[1150,330]};
- let s=`<svg viewBox="0 0 1240 500" role="img" aria-label="Il Planetario delle Stelle Minori"><defs>`;
+ const FX={sirio:[1010,96],vega:[1100,200],antares:[1180,100],polaris:[1030,350],algol:[1160,340]};
+ let s=`<svg viewBox="0 0 1240 548" role="img" aria-label="Il Planetario delle Stelle Minori"><defs>`;
  G.forEach((g,i)=>s+=`<radialGradient id="pg${i}" cx=".35" cy=".3"><stop offset="0" stop-color="${g.c[0]}"/><stop offset="1" stop-color="${g.c[1]}"/></radialGradient>`);
  s+=`<radialGradient id="earth" cx=".35" cy=".3"><stop offset="0" stop-color="#bfe3ff"/><stop offset=".6" stop-color="#3f63b8"/><stop offset="1" stop-color="#101a3a"/></radialGradient></defs>`;
  G.forEach(g=>s+=`<circle class="orbit" cx="${CX}" cy="${CY}" r="${g.x-CX}"/>`);
@@ -889,7 +891,7 @@ $('#online').insertAdjacentHTML('beforeend',['Skylark','Hoshi','Luce di Marzo','
  });
  s+=`<text class="g" x="1105" y="30">STELLE LONTANE</text>`;
  Object.entries(FX).forEach(([k,[x,y]])=>s+=node(k,x,y));
- s+=`<path d="M1000 470 Q1060 440 1110 420" stroke="url(#iriG)" stroke-width="2" fill="none" opacity=".6"/>`+node('cometa',1130,415).replace('class="as','class="as cm');
+ s+=`<path d="M990 530 Q1050 495 1100 470" stroke="url(#iriG)" stroke-width="2" fill="none" opacity=".6"/>`+node('cometa',1120,462).replace('class="as','class="as cm');
  s+=`</svg>`;
  $('#orrery').insertAdjacentHTML('afterbegin',`<div class="oscroll">${s}</div>`);
  const tip=k=>{const t=HOLD[k];$('#otip').innerHTML=`<b>${esc(AST[k][0])}</b><i>${esc(AST[k][1].split(' · ')[0])}</i><p>${esc(AST[k][1].split(' · ')[1]||'')}</p><small>${t?'PRESA DA '+esc(t.toUpperCase()):'LIBERA: PUÒ SCEGLIERTI'}</small>`};
@@ -919,7 +921,7 @@ $('#online').insertAdjacentHTML('beforeend',['Skylark','Hoshi','Luce di Marzo','
   {t:'Camerino 4',loc:'La torre Prisma 109',img:'1702906109291-4e4954fe3014',f:['noa'],turn:'aperta a tutti',n:2,ago:'ieri',q:'Lo specchio del camerino aveva ancora il rossetto di qualcun altro. Noa quel colore non l’aveva mai comprato.'},
   {t:'Riprese abusive',loc:'Il palco sul tetto',img:'1617870435601-4a5d43be4bd7',f:['mio','yui','sora'],turn:'Mio Hanabusa',n:14,ago:'2 giorni fa',q:'«Se ci registrano, almeno che ci registrino bene.» Il drone della Reggenza si fermò a mezz’aria, come se avesse capito.'}
  ];
- $('#scenes').innerHTML=SC.map(s=>`<a class="scene glass foil" href="#shibuya"><span class="th" style="background-image:url(${U(s.img,600)})"><span class="rec">IN ONDA</span><span>${esc(s.loc.toUpperCase())}</span></span><span><h3>${esc(s.t)}</h3><blockquote>${esc(s.q)}</blockquote><span class="meta"><span>${s.n} POST</span><span>${esc(s.ago).toUpperCase()}</span><span>TOCCA A <em>${esc(s.turn.toUpperCase())}</em></span></span></span><span class="side"><span class="av">${s.f.map(k=>`<img src="${U(FACE[k],120,120)}" alt="">`).join('')}</span></span></a>`).join('');
+ $('#scenes').innerHTML=SC.map(s=>`<a class="scene glass foil" href="#shibuya"><span class="th" style="background-image:url(${U(s.img,600)})"><span class="rec">IN ONDA</span><span class="lc">${esc(s.loc.toUpperCase())}</span></span><span><h3>${esc(s.t)}</h3><blockquote>${esc(s.q)}</blockquote><span class="meta"><span>${s.n} POST</span><span>${esc(s.ago).toUpperCase()}</span><span>TOCCA A <em>${esc(s.turn.toUpperCase())}</em></span></span></span><span class="side"><span class="av">${s.f.map(k=>`<img src="${U(FACE[k],120,120)}" alt="">`).join('')}</span></span></a>`).join('');
  const VO=[
   ['AGENZIA STARLIGHT','Cercasi quarta voce per le Prism Lullaby. Le audizioni sono a mezzanotte, a porte chiuse, e nessuno ricorda chi le ha vinte l’anno scorso.','Spunto · Idol, Fantasma'],
   ['CABINE PURIKURA','Nelle cabine di Center Gai è comparsa una foto di due ragazze che nessuno ha scattato. Una delle due sei tu.','Spunto · chiunque'],
