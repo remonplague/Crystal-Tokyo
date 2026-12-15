@@ -12013,6 +12013,15 @@ var WG_CONFIG = {
     requestAnimationFrame(function () {
       hero.classList.add("in");
     });
+    /* il meteo arriva dal terminale */
+    [600, 2500, 6000].forEach(function (ms) {
+      setTimeout(function () {
+        var t = $("#ct-sys .ct-wx-t"),
+          dd = $("#ct-sys .ct-wx-d");
+        if (t) $(".v2-dstat .ct-wx-t", hero).textContent = t.textContent;
+        if (dd) $(".v2-dstat .ct-wx-d", hero).textContent = dd.textContent;
+      }, ms);
+    });
   }
 
   /* ---------- il filtro dell'acqua per i riflessi ---------- */
