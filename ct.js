@@ -9649,6 +9649,70 @@ var WG_CONFIG = {
     });
   }
 
+  /* ---------- il terminale della Reggenza: una pillola in basso a sinistra, su ogni pagina ---------- */
+  function ctState() {
+    var st = {};
+    try {
+      st = JSON.parse(localStorage.getItem("ct-state") || "{}") || {};
+    } catch (e) {}
+    var el = q(".v2-state");
+    if (el) {
+      ["light", "mirror", "phase", "dome", "gelo"].forEach(function (k) {
+        var v = attr(el, "data-" + k);
+        if (v != null && v !== "") st[k] = v;
+      });
+      try {
+        localStorage.setItem("ct-state", JSON.stringify(st));
+      } catch (e) {}
+    }
+    return st;
+  }
+  window.CT_STATE = ctState;
+  function terminal() {
+    if (q("#ct-sys") || !B) return;
+    var st = ctState(),
+      w = d.createElement("div");
+    w.id = "ct-sys";
+    w.className = "ct-sys";
+    w.setAttribute("data-ct-clock", "1");
+    w.setAttribute("data-ct-sun", "1");
+    w.setAttribute("data-ct-moon", "1");
+    w.setAttribute("data-ct-wx", "1");
+    w.innerHTML =
+      '<button type="button" class="ct-sys-pill" aria-expanded="false" aria-controls="ct-sys-panel" title="Il terminale della Reggenza">' +
+      '<i class="ct-sys-dot" aria-hidden="true"></i><span class="ct-sys-air">IN ONDA</span><span class="ct-sys-sep" aria-hidden="true">/</span>' +
+      '<span>TYO <b data-c="hm">--:--</b></span><span class="ct-sys-sep" aria-hidden="true">/</span>' +
+      '<span class="ct-sys-moon"><i class="ct-moon-i" data-moon="i"></i><b data-moon="n">&hellip;</b></span><span class="ct-sys-sep ct-sys-x" aria-hidden="true">/</span>' +
+      '<span class="ct-sys-x"><i class="ct-wx-i"></i><b class="ct-wx-t">--&deg;</b></span></button>' +
+      '<div class="ct-sys-panel ct-alm" id="ct-sys-panel" hidden>' +
+      '<header class="ct-alm-h"><span class="ct-alm-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ct-alm-k">Reggenza&middot;net</span><b>anno <span data-c="y">3027</span> &middot; <span data-c="season">&nbsp;</span></b></header>' +
+      '<div class="ct-alm-lcd"><b data-c="hm">--:--</b><em data-c="s">--</em><span><i data-c="wd">&nbsp;</i> <i data-c="date">&nbsp;</i><small>ora di Tokyo &middot; <u data-c="part">&nbsp;</u></small></span></div>' +
+      '<ul class="ct-alm-l">' +
+      '<li><i class="ct-i" data-ico="sunrise"></i><span>Alba</span><b data-sun="rise">--:--</b></li>' +
+      '<li><i class="ct-i" data-ico="sunset"></i><span>Tramonto</span><b data-sun="set">--:--</b></li>' +
+      '<li><i class="ct-moon-i" data-moon="i"></i><span>Luna</span><b><span data-moon="n">&hellip;</span><small data-moon="p"></small></b></li>' +
+      '<li><i class="ct-wx-i"></i><span>Cielo</span><b><span class="ct-wx-t">--&deg;</span> <small class="ct-wx-d">la Cupola guarda il cielo&hellip;</small></b></li>' +
+      '<li><i class="ct-i" data-ico="shield"></i><span>Cupola</span><b class="ct-dome">' + esc(st.dome || "Tiene, per ora") + "</b></li></ul>" +
+      '<div class="ct-level" data-ct-light="' + esc(st.light || 3) + '"></div><div class="ct-level" data-ct-mirror="' + esc(st.mirror || 3) + '"></div></div>';
+    B.appendChild(w);
+    icons(w);
+    var pill = q(".ct-sys-pill", w),
+      panel = q(".ct-sys-panel", w);
+    pill.addEventListener("click", function () {
+      var on = panel.hidden;
+      panel.hidden = !on;
+      pill.setAttribute("aria-expanded", String(on));
+      w.classList.toggle("is-open", on);
+    });
+    d.addEventListener("click", function (e) {
+      if (!panel.hidden && !e.target.closest("#ct-sys")) {
+        panel.hidden = true;
+        pill.setAttribute("aria-expanded", "false");
+        w.classList.remove("is-open");
+      }
+    });
+  }
+
   /* ---------- chi c'e' adesso ---------- */
   function online() {
     var box = q("[data-ct-online]");
@@ -10707,15 +10771,16 @@ var WG_CONFIG = {
     if (FRAMED) return;
     manual();
     prestavolti();
-    if (B.id !== "board") return;
-    icons();
-    hero();
-    quick();
+    terminal();
     clock();
     sunTimes();
     moon();
     weather();
     levels();
+    if (B.id !== "board") return;
+    icons();
+    hero();
+    quick();
     online();
     census();
     arrivals();
@@ -10921,3 +10986,1075 @@ var WG_CONFIG = {
   });
 })();
 
+
+/* =====================================================================
+   CRYSTAL TOKYO - seconda versione: maestosa da lontano, carina da vicino.
+   Niente barra in alto (la spilla apre il Compact, la tessera e' il personaggio),
+   il terminale in basso, lo Specchio, la Cupola che trema al tramonto vero di Tokyo,
+   il Gelo, l'ingresso della trasformazione, Ondine che gira per il forum, le scintille;
+   in homepage la citta' come menu, l'Ufficio, la trama, le segnalazioni, il Planetario
+   e Fuori orbita; nei quartieri la strada vista dall'alto con i cartelli dei luoghi.
+   ===================================================================== */
+(function () {
+  "use strict";
+  var d = document,
+    H = d.documentElement,
+    B = d.body;
+  if (!B || H.classList.contains("v2-on")) return;
+  var FRAMED = true;
+  try {
+    FRAMED = window.self !== window.top;
+  } catch (e) {}
+  if (FRAMED) return;
+  H.classList.add("v2-on", "ct-v2");
+  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var C = window.WG_CONFIG || {},
+    SEC = C.sections || {};
+  function $(s, r) {
+    return (r || d).querySelector(s);
+  }
+  function $$(s, r) {
+    return Array.prototype.slice.call((r || d).querySelectorAll(s));
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function U(id, w, h) {
+    return "https://images.unsplash.com/photo-" + id + "?w=" + (w || 1600) + (h ? "&h=" + h : "") + "&q=70&auto=format&fit=crop";
+  }
+  function ss(k, v) {
+    try {
+      if (v === undefined) return sessionStorage.getItem(k);
+      sessionStorage.setItem(k, v);
+    } catch (e) {}
+    return null;
+  }
+  function tk() {
+    var p = {};
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+        .formatToParts(new Date())
+        .forEach(function (x) {
+          p[x.type] = x.value;
+        });
+    } catch (e) {}
+    return { m: +p.month || 1, d: +p.day || 1, h: (+p.hour || 0) % 24, mi: +p.minute || 0, hm: ("0" + ((+p.hour || 0) % 24)).slice(-2) + ":" + ("0" + (+p.minute || 0)).slice(-2) };
+  }
+  var FID = (String(B.className).match(/(^|\s)f(\d+)(\s|$)/) || [])[2] || (location.search.match(/[?&]f=(\d+)/) || [])[1] || "";
+  var HOME = B.id === "board";
+  var GAME = ["65102412", "65123613", "65123614", "65123615", "65123616", "65123617", "65123618", "65123619", "65123620", "65123621", "65123622"];
+  var STATE = (window.CT_STATE && window.CT_STATE()) || {};
+
+  /* ---------- gli Astri ---------- */
+  var AST = window.CT_ASTRI || {};
+  function glyph(k, cls) {
+    return window.CT_ASTRO ? window.CT_ASTRO(k, cls) : "";
+  }
+
+  /* ---------- un avviso in alto ---------- */
+  var toastT;
+  function toast(t) {
+    var e = $("#v2-toast");
+    if (!e) {
+      e = d.createElement("div");
+      e.id = "v2-toast";
+      e.setAttribute("role", "status");
+      B.appendChild(e);
+    }
+    e.textContent = t;
+    e.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function () {
+      e.classList.remove("on");
+    }, 4200);
+  }
+  window.CT_TOAST = toast;
+
+  /* ---------- la barra non c'e' piu': solo cose che galleggiano ---------- */
+  function hud() {
+    if (hud.on) return;
+    var bar = $(".wg-topbar");
+    if (!bar) return;
+    hud.on = 1;
+    var sc = function () {
+      H.classList.toggle("ct-scrolled", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", sc, { passive: true });
+    sc();
+    var who = $(".olf-who", bar);
+    if (who && !$(".v2-charms", who)) who.insertAdjacentHTML("beforeend", '<span class="v2-charms" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></span>');
+    var cp = $(".ct-cp-btn", bar);
+    if (cp && !$(".v2-gem", cp)) {
+      cp.insertAdjacentHTML(
+        "afterbegin",
+        '<span class="v2-gem" aria-hidden="true"><i class="v2-gem-ring"></i><svg viewBox="0 0 64 64"><defs><linearGradient id="v2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f3dcff"/><stop offset="1" stop-color="#bfe6ff"/></linearGradient></defs><path d="M32 4l6 20 20 8-20 8-6 20-6-20-20-8 20-8z" fill="url(#v2g)"/><path d="M32 4v56M4 32h56" stroke="rgba(120,90,160,.3)" stroke-width="1"/><circle cx="32" cy="32" r="3.6" fill="#fff"/></svg></span>'
+      );
+      cp.insertAdjacentHTML("beforeend", '<span class="v2-charms is-gem" aria-hidden="true"><i class="c1"></i><i class="c2"></i></span>');
+    }
+  }
+
+  /* ---------- in basso a destra: lo Specchio e il Comunicatore ---------- */
+  function dock() {
+    if ($("#v2-dock")) return;
+    var k = d.createElement("div");
+    k.id = "v2-dock";
+    k.innerHTML =
+      '<button type="button" class="v2-dk" data-mirror aria-pressed="false" title="Guarda dal lato dello specchio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Specchio</span></button>';
+    B.appendChild(k);
+    var mb = d.createElement("p");
+    mb.id = "v2-mbanner";
+    mb.textContent = "Lato dello specchio";
+    B.appendChild(mb);
+    var on = ss("ct-mirror") === "1";
+    function set(v, say) {
+      H.classList.toggle("ct-mirror", v);
+      $("[data-mirror]", k).setAttribute("aria-pressed", String(v));
+      ss("ct-mirror", v ? "1" : "0");
+      if (say) toast(v ? "Lato dello specchio: le stesse pagine, e quello che nascondono." : "Sei tornata dal lato giusto. Credo.");
+    }
+    set(on, false);
+    $("[data-mirror]", k).addEventListener("click", function () {
+      set(!H.classList.contains("ct-mirror"), true);
+    });
+  }
+
+  function commToDock() {
+    var k = $("#v2-dock"),
+      comm = $(".wg-topbar .ct-comm-btn");
+    if (!k || !comm) return;
+    comm.classList.add("v2-dk");
+    if (!$("span", comm)) comm.insertAdjacentHTML("beforeend", "<span>Comunicatore</span>");
+    k.appendChild(comm);
+    var li = $(".wg-topbar .ct-comm-li");
+    if (li) li.style.display = "none";
+  }
+
+  /* ---------- in onda o fuori onda ---------- */
+  function air() {
+    var game = HOME || GAME.indexOf(FID) >= 0;
+    H.classList.toggle("ct-offair", !game);
+    $$(".ct-sys-air").forEach(function (x) {
+      x.textContent = game ? "IN ONDA" : "FUORI ONDA";
+    });
+  }
+
+  /* ---------- l'ingresso: la trasformazione, una volta per sessione ---------- */
+  function intro(force) {
+    if (!force && (ss("ct-intro") === "1" || RM)) return;
+    ss("ct-intro", "1");
+    var n = d.createElement("div");
+    n.id = "v2-intro";
+    n.setAttribute("aria-hidden", "true");
+    n.innerHTML = '<span class="rb"></span><span class="rb b"></span><span class="ln"></span><span class="gl">クリスタル東京</span><span class="fl"></span><span class="sk">clicca per saltare</span>';
+    B.appendChild(n);
+    var end = function () {
+      n.classList.add("out");
+      setTimeout(function () {
+        n.remove();
+      }, 520);
+    };
+    n.addEventListener("click", end);
+    setTimeout(end, 2300);
+  }
+
+  /* ---------- la Cupola trema al tramonto vero di Tokyo ---------- */
+  function tremble(say) {
+    var f = $("#v2-flash");
+    if (!f) {
+      f = d.createElement("div");
+      f.id = "v2-flash";
+      B.appendChild(f);
+    }
+    f.classList.remove("go");
+    void f.offsetWidth;
+    f.classList.add("go");
+    var L = $(".v2-lattice");
+    if (L)
+      [[0, 0.7], [90, 0], [200, 0.55], [300, 0], [520, 0.85], [720, 0]].forEach(function (x) {
+        setTimeout(function () {
+          L.style.opacity = x[1];
+        }, x[0]);
+      });
+    if (say !== false) toast("La Cupola ha tremato · " + tk().hm + " a Tokyo");
+  }
+  window.CT_TREMBLE = tremble;
+  function sunset() {
+    if (sunset.on) return;
+    sunset.on = 1;
+    setInterval(function () {
+      var s = ($("[data-sun='set']") || {}).textContent || "",
+        t = tk();
+      if (!/^\d\d:\d\d$/.test(s)) return;
+      $$("[data-v2-sunset]").forEach(function (x) {
+        x.textContent = s;
+      });
+      var key = "ct-tr-" + t.m + "-" + t.d;
+      if (t.hm === s && ss(key) !== "1") {
+        ss(key, "1");
+        tremble();
+      }
+    }, 15000);
+  }
+
+  /* ---------- il Gelo: quando l'orologio e' quasi pieno, la brina sui bordi ---------- */
+  function gelo() {
+    var g = String(STATE.gelo || "").split("/"),
+      v = +g[0],
+      m = +g[1] || 8;
+    if (v && v >= m - 1 && !$("#v2-frost")) {
+      var f = d.createElement("div");
+      f.id = "v2-frost";
+      f.setAttribute("aria-hidden", "true");
+      B.appendChild(f);
+      H.classList.add("ct-gelo");
+    }
+  }
+
+  /* ---------- scintille sui clic ---------- */
+  function sparkles() {
+    if (sparkles.on || RM) return;
+    sparkles.on = 1;
+    d.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest(".ct-btn, .v2-btn, .v2-dk, .ct-cp-btn, .olf-who-btn, .v2-sticker, .v2-folder, .v2-pan, button[type='submit']");
+      if (!t || !e.clientX) return;
+      for (var i = 0; i < 7; i++) {
+        var s = d.createElement("i");
+        s.className = "v2-spark";
+        var a = (Math.PI * 2 * i) / 7 + Math.random() * 0.5,
+          r = 26 + Math.random() * 22;
+        s.style.left = e.clientX + "px";
+        s.style.top = e.clientY + "px";
+        s.style.setProperty("--dx", Math.cos(a) * r + "px");
+        s.style.setProperty("--dy", Math.sin(a) * r + "px");
+        s.style.setProperty("--h", Math.round(Math.random() * 360));
+        B.appendChild(s);
+        setTimeout(s.remove.bind(s), 760);
+      }
+    });
+  }
+
+  /* ---------- Ondine: la gatta del karaoke gira per il forum ---------- */
+  var CAT =
+    '<svg viewBox="0 0 110 64" aria-hidden="true"><path class="tail" d="M86 52c10-2 16-10 14-20-1-6-6-9-10-7"/>' +
+    '<path class="head" d="M22 58C18 44 20 30 28 22L26 4l15 11c8-3 20-3 28 0L84 4l-2 18c8 8 10 22 6 36z"/>' +
+    '<path class="ear" d="M30 10l2 11 7-5zM80 10l-2 11-7-5z"/>' +
+    '<g class="eyes"><ellipse cx="42" cy="38" rx="6" ry="6.4"/><ellipse cx="68" cy="38" rx="6" ry="6.4"/></g>' +
+    '<g class="pup"><ellipse cx="42.6" cy="38" rx="1.6" ry="5"/><ellipse cx="68.6" cy="38" rx="1.6" ry="5"/><circle cx="44.4" cy="35.4" r="1.3" fill="#fff"/><circle cx="70.4" cy="35.4" r="1.3" fill="#fff"/></g>' +
+    '<path class="nose" d="M52.6 46h4.8l-2.4 2.6z"/><path class="wh" d="M34 47l-14-2M34 50l-13 3M76 47l14-2M76 50l13 3"/>' +
+    '<path class="charm" d="M55 56l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.8-3.3 1.8.8-3.6-2.7-2.4 3.6-.4z"/>' +
+    '<ellipse class="paw" cx="36" cy="60" rx="10" ry="5.5"/><ellipse class="paw" cx="74" cy="60" rx="10" ry="5.5"/></svg>';
+  var RUMORS = [
+    "Al molo 9 stanotte vendono Schegge che cantano. Non comprarle. O comprane due.",
+    "Ho visto il tuo riflesso uscire da una vetrina a Shinjuku. Ti salutava. Tu no.",
+    "La Reggenza tiene un registro delle Stelle Libere. È più lungo di quello ufficiale.",
+    "Il guscio del Palazzo è caldo. Ci dormo sopra quando nessuno guarda.",
+    "Al caffè dei gatti di Juban c'è un tavolo dove nessuno si siede. Chiediti perché.",
+    "Nella sala 7 del karaoke qualcuno canta alle tre di notte. Ha una voce da stella.",
+    "Oltre il varco nord c'è una luce che lampeggia tre volte. È un messaggio. Per te.",
+    "Le Schegge non cadono a caso. Scelgono. Come i gatti.",
+    "Mi pagano in tonno. Tu cos'hai?",
+  ];
+  function ondine() {
+    if (ondine.on) return;
+    ondine.on = 1;
+    var n = +(ss("ct-ondine") || 0);
+    ss("ct-ondine", String(n + 1));
+    if (n > 0 && Math.random() > 0.45) return;
+    setTimeout(function () {
+      var cands = $$(HOME ? ".v2-folder, .v2-clock, .v2-dcard, .v2-air, .v2-pager" : ".v2-voice, .v2-npc, .wg-sec-head, .wg-card, ol.big_list > li, .ct-man-hero, li.post")
+        .filter(function (x) {
+          var r = x.getBoundingClientRect();
+          return r.width > 220 && r.height > 60;
+        });
+      if (!cands.length) return;
+      var t = cands[Math.floor(Math.random() * Math.min(cands.length, 6))],
+        cat = d.createElement("button");
+      cat.type = "button";
+      cat.className = "v2-ondine";
+      cat.setAttribute("aria-label", "Ondine, la gatta del karaoke: clicca per un pettegolezzo");
+      cat.innerHTML = CAT + '<span class="v2-bub" hidden></span>';
+      B.appendChild(cat);
+      function place() {
+        var r = t.getBoundingClientRect();
+        cat.style.top = r.top + window.scrollY - 52 + "px";
+        cat.style.left = Math.min(r.right + window.scrollX - 130, window.innerWidth - 130) + "px";
+      }
+      place();
+      window.addEventListener("resize", place);
+      var said = 0;
+      cat.addEventListener("click", function () {
+        var b = $(".v2-bub", cat),
+          L = (window.CT_DISTRICT && window.CT_DISTRICT.v) || [];
+        var pool = L.length ? L.map(function (x) {
+          return x[1];
+        }).concat(RUMORS) : RUMORS;
+        said++;
+        b.hidden = false;
+        b.textContent = said > 2 ? "Basta così. Ci vediamo in un altro vicolo." : pool[Math.floor(Math.random() * pool.length)];
+        if (said > 2)
+          setTimeout(function () {
+            cat.classList.add("bye");
+            setTimeout(function () {
+              cat.remove();
+            }, 700);
+          }, 1800);
+      });
+    }, 1600);
+  }
+
+  /* =====================================================================
+     HOMEPAGE
+     ===================================================================== */
+  var DIST = [
+    { f: "65102412", id: "palazzo", n: "I Giardini del Palazzo", jp: "宮殿の庭", k: "Il centro di tutto, sotto il guscio", c: "#F3ECFF", hq: 1, ctl: "La Reggenza", t: 1,
+      m: "Nello specchio il guscio è trasparente. Dentro c’è qualcuno seduto, e non è la Regina." },
+    { f: "65123613", id: "juban", n: "Azabu-Juban", jp: "麻布十番", k: "Il quartiere più antico", c: "#FFB3C7", a0: -50, a1: 40, ctl: "I vecchi del quartiere", t: 1,
+      m: "Nello specchio la campana del santuario suona ogni notte alle 3:33. Nel mondo vero, solo una volta." },
+    { f: "65123616", id: "specchi", n: "Il Quartiere degli Specchi", jp: "鏡の街", k: "Shinjuku, dopo il tramonto", c: "#9FE6E0", a0: 40, a1: 130, ctl: "La Maison Mirage", t: 5,
+      m: "Nello specchio la Maison Mirage ha una porta sul retro. Dà su un’altra Shinjuku, identica, vuota." },
+    { f: "65123615", id: "baia", n: "La Baia di Cristallo", jp: "水晶湾", k: "Odaiba e il porto stellare", c: "#8EC9F5", a0: 130, a1: 220, ctl: "Il Sindacato della Baia", t: 4,
+      m: "Nello specchio il molo 9 ha un numero in più: il 10. Ci attracca una nave senza luci." },
+    { f: "65123614", id: "shibuya", n: "Shibuya Prisma", jp: "渋谷プリズム", k: "Il cuore pop", c: "#E9A6F2", a0: 220, a1: 310, ctl: "Le Stelle Libere", t: 3,
+      m: "Nello specchio i megaschermi trasmettono tutti la stessa faccia. Cambia ogni notte." },
+    { f: "65123617", id: "cupola", n: "Oltre la Cupola", jp: "ドームの外", k: "Il Gelo", c: "#CFE3F7", ring: 1, ctl: "Nessuno", t: 4,
+      m: "Nello specchio il Gelo non c’è. C’è una città verde, e qualcuno che ti saluta da lontano." },
+    { f: "65123618", id: "orbita", n: "Oltre l’atmosfera", jp: "大気の向こう", k: "La Luna, le lune, il Mare dei Sogni", c: "#D4C3FF", orb: 1, ctl: "Nessuno lo sa", t: 2, sub: ["65123618", "65123619", "65123620", "65123621", "65123622"],
+      m: "Nello specchio la cicatrice della Luna è chiusa. È sulla Terra che c’è una crepa." },
+  ];
+  function card(f) {
+    var li = $('.board li[id="f' + f + '"]') || $(".board .f" + f),
+      o = { f: f, n: 0, posts: 0, name: "", desc: "", last: null, when: "", who: "", isNew: false };
+    if (!li) return o;
+    var cnt = ($(".wg-count", li) || {}).textContent || "",
+      m = cnt.match(/(\d+)\D+(\d+)/);
+    o.n = m ? +m[1] : +((cnt.match(/\d+/) || [0])[0]);
+    o.posts = m ? +m[2] : 0;
+    o.name = (($(".wg-card-title a", li) || {}).textContent || "").trim();
+    o.desc = (($(".wg-card-desc", li) || {}).textContent || "").trim();
+    var a = $(".wg-last-title", li);
+    if (a) o.last = { t: a.textContent.trim(), h: a.getAttribute("href") };
+    o.when = (($(".wg-last-when", li) || {}).textContent || "").trim();
+    o.who = (($(".wg-last-who", li) || {}).textContent || "").trim();
+    o.isNew = /(^|\s)on(\s|$)/.test(li.className);
+    return o;
+  }
+  var LIVE = {};
+  function liveTopics(f) {
+    if (LIVE[f]) return LIVE[f];
+    LIVE[f] = fetch("/?f=" + f, { credentials: "same-origin" })
+      .then(function (r) {
+        return r.arrayBuffer();
+      })
+      .then(function (buf) {
+        try {
+          return new TextDecoder(d.characterSet || "utf-8").decode(buf);
+        } catch (e) {
+          return new TextDecoder().decode(buf);
+        }
+      })
+      .then(function (h) {
+        var doc = new DOMParser().parseFromString(h, "text/html");
+        return $$("ol.big_list > li", doc)
+          .filter(function (li) {
+            return $(".bb h3 a", li);
+          })
+          .slice(0, 3)
+          .map(function (li) {
+            var a = $(".bb h3 a", li);
+            return { t: a.textContent.trim(), h: a.getAttribute("href"), w: (($(".zz .when", li) || {}).textContent || "").trim(), who: (($(".zz .who a", li) || {}).textContent || "").trim() };
+          });
+      })
+      .catch(function () {
+        return [];
+      });
+    return LIVE[f];
+  }
+  function onlineUsers() {
+    var seen = {},
+      out = [];
+    $$(".stats ol.users > li > a, .stats .users a[href*='MID=']").forEach(function (a) {
+      var n = (a.textContent || "").trim();
+      if (!n || seen[n] || /snapshot|bot\b/i.test(n)) return;
+      seen[n] = 1;
+      out.push(n);
+    });
+    return out;
+  }
+
+  /* ---------- la finestra: cielo, luna vera, finestre accese, pavimento a specchio ---------- */
+  var SKY = { notte: "1606044466411-207a9a49711f", alba: "1513407030348-c983a97b98d8", giorno: "1758293898459-3fe78534f1f9", tramonto: "1741097574041-d70d3fe6a3ab" };
+  function moonPath(full) {
+    var syn = 29.530588853,
+      age = full ? syn / 2 : (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % syn + syn) % syn,
+      k = Math.cos((2 * Math.PI * age) / syn),
+      ill = Math.round(((1 - k) / 2) * 100),
+      wax = age < syn / 2,
+      r = 94,
+      rx = Math.abs(k) * r;
+    if (ill >= 99) return "";
+    if (ill <= 1) return "M100 6A94 94 0 1 1 100 194A94 94 0 1 1 100 6Z";
+    return wax ? "M100 6A94 94 0 0 0 100 194A" + rx + " 94 0 0 " + (k > 0 ? 0 : 1) + " 100 6Z" : "M100 6A94 94 0 0 1 100 194A" + rx + " 94 0 0 " + (k > 0 ? 1 : 0) + " 100 6Z";
+  }
+  function heroV2() {
+    var hero = $(".v2-hero");
+    if (!hero || hero.getAttribute("data-on")) return;
+    hero.setAttribute("data-on", "1");
+    var h = tk().h,
+      p = SKY[h >= 5 && h < 7 ? "alba" : h >= 7 && h < 16 ? "giorno" : h >= 16 && h < 19 ? "tramonto" : "notte"];
+    $$(".v2-sky, .v2-floor-img", hero).forEach(function (x) {
+      x.style.backgroundImage = "url(" + U(p, x.classList.contains("v2-sky") ? 2000 : 1400) + ")";
+    });
+    var sh = $(".v2-mshadow", hero);
+    if (sh) sh.setAttribute("d", moonPath(false));
+    /* il reticolo della Cupola */
+    var lat = $(".v2-lattice g", hero);
+    if (lat) {
+      var dd = "",
+        cx = 800,
+        cy = 1150,
+        R = 1100;
+      for (var i = 0; i <= 14; i++) {
+        var a = Math.PI * (1.12 + i * 0.054);
+        dd += "M" + cx + " " + cy + "L" + (cx + R * Math.cos(a)).toFixed(0) + " " + (cy + R * Math.sin(a)).toFixed(0);
+      }
+      for (var j = 1; j <= 6; j++) {
+        var rr = (R * j) / 6;
+        dd += "M" + (cx - rr) + " " + cy + "A" + rr + " " + rr + " 0 0 1 " + (cx + rr) + " " + cy;
+      }
+      lat.innerHTML = '<path d="' + dd + '"/>';
+    }
+    /* il riflesso in ritardo */
+    var wh = $(".v2-whisper", hero);
+    if (wh && !RM)
+      setTimeout(function loop() {
+        wh.classList.add("on");
+        setTimeout(function () {
+          wh.classList.remove("on");
+        }, 900);
+        setTimeout(loop, 16000 + Math.random() * 14000);
+      }, 9000);
+    /* l'anniversario dell'Incrinatura */
+    var t = tk(),
+      an = $(".v2-anniv", hero);
+    if (an && t.m === 12 && t.d <= 21) {
+      var left = 21 - t.d;
+      an.hidden = false;
+      an.innerHTML = left ? "<b>" + left + "</b> " + (left === 1 ? "giorno" : "giorni") + " all’anniversario dell’Incrinatura" : "<b>Oggi</b> è un anno dall’Incrinatura";
+    }
+    shards(hero);
+    windows(hero);
+  }
+  function shards(hero) {
+    var c = $(".v2-shards", hero);
+    if (!c || RM) return;
+    var x = c.getContext("2d"),
+      W,
+      Hh,
+      S = [],
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+    function size() {
+      W = c.width = c.offsetWidth * dpr;
+      Hh = c.height = c.offsetHeight * dpr;
+    }
+    function mk(y) {
+      return { x: Math.random() * W, y: y == null ? -20 : y, v: (0.15 + Math.random() * 0.5) * dpr, s: (1 + Math.random() * 2.4) * dpr, h: Math.random() * 360, r: Math.random() * 6, w: (Math.random() - 0.5) * 0.02 };
+    }
+    size();
+    window.addEventListener("resize", size);
+    for (var i = 0; i < 40; i++) S.push(mk(Math.random() * Hh));
+    var vis = true;
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(function (e) {
+        vis = e[0].isIntersecting;
+      }).observe(c);
+    (function f() {
+      if (vis) {
+        x.clearRect(0, 0, W, Hh);
+        var snow = H.classList.contains("ct-gelo");
+        S.forEach(function (p) {
+          p.y += p.v * (snow ? 1.8 : 1);
+          p.x += Math.sin(p.y * 0.01) * 0.3;
+          p.r += p.w;
+          if ((p.y > Hh * 0.72 && !snow) || p.y > Hh) Object.assign(p, mk());
+          x.save();
+          x.translate(p.x, p.y);
+          x.rotate(p.r);
+          x.globalAlpha = 0.75;
+          x.fillStyle = snow ? "rgba(235,245,255,.9)" : "hsla(" + p.h + ",90%,88%,.9)";
+          x.shadowColor = x.fillStyle;
+          x.shadowBlur = 8 * dpr;
+          x.beginPath();
+          x.moveTo(0, -p.s * 2);
+          x.lineTo(p.s, 0);
+          x.lineTo(0, p.s * 2);
+          x.lineTo(-p.s, 0);
+          x.closePath();
+          x.fill();
+          x.restore();
+          p.h += 0.3;
+        });
+      }
+      requestAnimationFrame(f);
+    })();
+  }
+  /* ogni stella online accende una finestra della citta' */
+  function windows(hero) {
+    var box = $(".v2-windows", hero);
+    if (!box) return;
+    var users = onlineUsers(),
+      seed = 7,
+      rnd = function () {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      },
+      spots = [];
+    for (var i = 0; i < 46; i++) spots.push([4 + rnd() * 92, 58 + rnd() * 38]);
+    box.innerHTML = spots
+      .map(function (s, i) {
+        var u = users[i];
+        return u
+          ? '<button type="button" class="v2-win on" style="left:' + s[0].toFixed(1) + "%;top:" + s[1].toFixed(1) + "%;--d:" + (rnd() * 6).toFixed(1) + 's" aria-label="' + esc(u) + ' è sveglia"><i></i><span>' + esc(u) + " è sveglia</span></button>"
+          : '<i class="v2-win" style="left:' + s[0].toFixed(1) + "%;top:" + s[1].toFixed(1) + '%"></i>';
+      })
+      .join("");
+    var n = $(".v2-wincount", hero);
+    if (n) n.textContent = users.length === 1 ? "1 finestra accesa: una stella è online" : users.length + " finestre accese: " + users.length + " stelle online";
+  }
+
+  /* ---------- Crystal Channel: le notizie le scrive il forum ---------- */
+  function ticker() {
+    var tr = $(".v2-ticker");
+    if (!tr || tr.getAttribute("data-on")) return;
+    tr.setAttribute("data-on", "1");
+    var items = [];
+    $$(".v2-news li").forEach(function (li) {
+      items.push([li.getAttribute("data-k") || "DALLA REGGENZA", li.textContent.trim()]);
+    });
+    DIST.forEach(function (D) {
+      var c = card(D.f);
+      if (c.last && c.last.t) items.push(["AVVISTAMENTI", D.n + ": «" + c.last.t + "»" + (c.who ? " · " + c.who : "")]);
+    });
+    var t = tk();
+    if (t.m === 12 && t.d <= 21) items.unshift(["ANNIVERSARIO", t.d === 21 ? "Oggi è un anno dall’Incrinatura. La città accende le candele sulla Cupola." : "Mancano " + (21 - t.d) + " giorni all’anniversario dell’Incrinatura."]);
+    function paint() {
+      var h = items
+        .map(function (x) {
+          return "<span><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</span>";
+        })
+        .join("");
+      tr.innerHTML = h + h;
+    }
+    paint();
+    if (window.OLF_PG)
+      window.OLF_PG.all()
+        .then(function (l) {
+          (l || [])
+            .filter(function (c) {
+              return c && c.nome;
+            })
+            .sort(function (a, b) {
+              return (+b.t || 0) - (+a.t || 0);
+            })
+            .slice(0, 3)
+            .forEach(function (c) {
+              items.splice(1, 0, ["NUOVE STELLE", "Si è accesa una stella: " + c.nome + (c.alias ? ", " + c.alias : "") + (c.casata ? " · " + String(c.casata).split(",")[0] : "")]);
+            });
+          paint();
+        })
+        .catch(function () {});
+  }
+
+  /* ---------- l'Ufficio delle Stelle Minori: i fascicoli ---------- */
+  var UFF = [
+    ["65102392", "Bacheca", "Annunci, eventi e assenze", "leggi qui"],
+    ["65102393", "Presentazioni", "Dicci chi sei", "ciao!"],
+    ["65102406", "Il Codice d’Argento", "Ambientazione, regole, sistema, scheda", "leggimi"],
+    ["65102410", "Prestavolti", "Un volto per ogni nome", ""],
+    ["65102409", "Schede in revisione", "In attesa del timbro", ""],
+    ["65102408", "Schede approvate", "Le stelle registrate", "★"],
+    ["65102407", "Il Registro delle Stelle", "Tutti i personaggi", ""],
+    ["65102411", "Richieste e legami", "Costellazioni, rivali, amori", "♡"],
+  ];
+  function ufficio() {
+    var box = $(".v2-folders");
+    if (!box || box.getAttribute("data-on")) return;
+    box.setAttribute("data-on", "1");
+    box.innerHTML = UFF.map(function (u, i) {
+      var c = card(u[0]),
+        s = SEC["f" + u[0]] || {};
+      return (
+        '<a class="v2-folder foil" href="/?f=' + u[0] + '" style="--i:' + i + '"><span class="v2-tab">' + esc(("0" + (i + 1)).slice(-2)) + "</span>" +
+        '<span class="v2-tape" aria-hidden="true"></span>' +
+        (u[3] || c.isNew ? '<span class="v2-stk">' + esc(c.isNew ? "nuovo!" : u[3]) + "</span>" : "") +
+        (s.img ? '<span class="v2-fph" style="background-image:url(' + esc(s.img.replace(/w=\d+/, "w=500")) + ')"></span>' : "") +
+        "<b>" + esc(c.name || u[1]) + "</b><small>" + esc(u[2]) + "</small>" +
+        '<span class="v2-flast">' + (c.last ? "<em>" + esc(c.last.t) + "</em><i>" + esc([c.when, c.who].filter(Boolean).join(" · ")) + "</i>" : "<i>Ancora niente qui: comincia tu.</i>") + "</span>" +
+        '<span class="v2-fn">' + c.n + (c.n === 1 ? " discussione" : " discussioni") + "</span></a>"
+      );
+    }).join("");
+  }
+
+  /* ---------- la Rosa di Cristallo: la citta' e' il menu ---------- */
+  function rp(r, a) {
+    var t = (a * Math.PI) / 180;
+    return [+(500 + r * Math.sin(t)).toFixed(1), +(500 - r * Math.cos(t)).toFixed(1)];
+  }
+  function sector(r0, r1, a0, a1) {
+    a0 += 1.4;
+    a1 -= 1.4;
+    var lg = a1 - a0 > 180 ? 1 : 0,
+      A = rp(r1, a0),
+      Bq = rp(r1, a1),
+      Cq = rp(r0, a1),
+      E = rp(r0, a0);
+    return "M" + A + "A" + r1 + " " + r1 + " 0 " + lg + " 1 " + Bq + "L" + Cq + "A" + r0 + " " + r0 + " 0 " + lg + " 0 " + E + "Z";
+  }
+  function ring(r0, r1) {
+    return "M500 " + (500 - r1) + "a" + r1 + " " + r1 + " 0 1 1 0 " + 2 * r1 + "a" + r1 + " " + r1 + " 0 1 1 0 -" + 2 * r1 + "ZM500 " + (500 - r0) + "a" + r0 + " " + r0 + " 0 1 0 0 " + 2 * r0 + "a" + r0 + " " + r0 + " 0 1 0 0 -" + 2 * r0 + "Z";
+  }
+  function arc(r, a0, a1) {
+    var m = ((((a0 + a1) / 2) % 360) + 360) % 360,
+      fl = m > 90 && m < 270,
+      s = rp(r, fl ? a1 - 4 : a0 + 4),
+      e = rp(r, fl ? a0 + 4 : a1 - 4);
+    return "M" + s + "A" + r + " " + r + " 0 0 " + (fl ? 0 : 1) + " " + e;
+  }
+  function rose() {
+    var box = $(".v2-rose");
+    if (!box || box.getAttribute("data-on")) return;
+    box.setAttribute("data-on", "1");
+    var s = '<svg viewBox="-40 -40 1080 1080" role="img" aria-label="Mappa della città: la Rosa di Cristallo"><defs>';
+    DIST.forEach(function (D) {
+      if (D.a0 != null) s += '<path id="v2lp-' + D.id + '" d="' + arc(240, D.a0, D.a1) + '"/><path id="v2lq-' + D.id + '" d="' + arc(206, D.a0, D.a1) + '"/>';
+    });
+    s +=
+      '<path id="v2lp-cupola" d="' + arc(424, -60, 60) + '"/><path id="v2lq-cupola" d="' + arc(424, 120, 240) + '"/><path id="v2lp-orbita" d="' + arc(508, -40, 40) + '"/>' +
+      '<radialGradient id="v2core"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e9dcff"/><stop offset="1" stop-color="#7a6aa8" stop-opacity="0"/></radialGradient></defs>' +
+      '<g class="v2-grid"><circle cx="500" cy="500" r="102"/><circle cx="500" cy="500" r="340"/><circle cx="500" cy="500" r="480"/></g>' +
+      '<g class="v2-orb2"><circle cx="500" cy="500" r="500" fill="none" stroke="rgba(212,195,255,.25)" stroke-dasharray="1 9"/></g>';
+    DIST.forEach(function (D) {
+      var c = card(D.f),
+        p,
+        lab = "";
+      if (D.hq) p = '<circle class="s" cx="500" cy="500" r="92"/>';
+      else if (D.ring) p = '<path class="s" d="' + ring(366, 476) + '" fill-rule="evenodd"/>';
+      else if (D.orb) p = '<path class="s" d="' + ring(492, 516) + '" fill-rule="evenodd"/>';
+      else p = '<path class="s" d="' + sector(112, 330, D.a0, D.a1) + '"/>';
+      if (D.a0 != null)
+        lab =
+          '<text dominant-baseline="middle"><textPath href="#v2lp-' + D.id + '" startOffset="50%" text-anchor="middle">' + esc(D.n.toUpperCase()) + "</textPath></text>" +
+          '<text class="s" dominant-baseline="middle"><textPath href="#v2lq-' + D.id + '" startOffset="50%" text-anchor="middle">' + esc(D.jp) + (c.n ? " · " + c.n : "") + "</textPath></text>";
+      if (D.ring) lab = '<text dominant-baseline="middle"><textPath href="#v2lp-cupola" startOffset="50%" text-anchor="middle">OLTRE LA CUPOLA · IL GELO</textPath></text><text class="s" dominant-baseline="middle"><textPath href="#v2lq-cupola" startOffset="50%" text-anchor="middle">' + esc(D.jp) + "</textPath></text>";
+      if (D.orb) lab = '<text class="s" dominant-baseline="middle"><textPath href="#v2lp-orbita" startOffset="50%" text-anchor="middle">OLTRE L’ATMOSFERA</textPath></text>';
+      if (D.hq) lab = '<circle cx="500" cy="500" r="40" fill="url(#v2core)" opacity=".8"/><path d="M470 520a30 30 0 0 1 60 0z" fill="none" stroke="#fff" stroke-width="2"/><path d="M500 478v-12M488 484l-6-8M512 484l6-8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="500" y="546" text-anchor="middle" style="font-size:11px">IL PALAZZO</text>';
+      s += '<a href="/?f=' + D.f + '" class="sec' + (c.isNew ? " is-new" : "") + '" data-d="' + D.id + '" style="--c:' + D.c + '" aria-label="' + esc(D.n) + '">' + p + lab + "</a>";
+    });
+    s += '<g class="v2-orb"><circle cx="500" cy="-4" r="14" fill="#e9e6f5"/><path d="M496 -16 L501 -6 L497 4" stroke="#7a6aa8" stroke-width="1.5" fill="none"/></g></svg>';
+    box.innerHTML = s;
+    var cardEl = $(".v2-dcard");
+    function show(id) {
+      var D = DIST.filter(function (x) {
+          return x.id === id;
+        })[0],
+        c = card(D.f),
+        S = SEC["f" + D.f] || {};
+      $$(".sec", box).forEach(function (a) {
+        a.classList.toggle("on", a.getAttribute("data-d") === id);
+      });
+      if (!cardEl) return;
+      cardEl.innerHTML =
+        '<div class="v2-dph" style="background-image:url(' + esc((S.img || "").replace(/w=\d+/, "w=1200")) + ')"><span class="jp">' + esc(D.jp) + "</span></div>" +
+        '<div class="v2-dbd"><h3>' + esc(D.n) + '</h3><p class="v2-dk2">' + esc(D.k) + "</p>" +
+        '<p class="v2-dq">' + esc(S.quote || c.desc) + '</p><p class="v2-mline">' + esc(D.m) + "</p>" +
+        '<div class="v2-stats"><span><b>' + c.n + "</b>giocate</span><span><b>" + c.posts + "</b>risposte</span><span><b>" + D.t + "/6</b>tensione</span><span><b class=\"is-s\">" + esc(D.ctl) + "</b>chi comanda</span></div>" +
+        '<div class="v2-dlive" data-f="' + D.f + '"><p class="v2-dl-k">In strada adesso</p><ul><li class="is-wait">La Reggenza guarda le telecamere&hellip;</li></ul></div>' +
+        (D.sub
+          ? '<div class="v2-chips">' + D.sub.map(function (f) {
+              var cc = card(f);
+              return '<a class="v2-chip" href="/?f=' + f + '">' + esc(cc.name || "") + (cc.n ? " · " + cc.n : "") + "</a>";
+            }).join("") + "</div>"
+          : "") +
+        '<div class="v2-go"><a class="ct-btn is-main" href="/?f=' + D.f + '">Scendi in strada</a><a class="ct-btn" href="/?act=Post&amp;CODE=00&amp;f=' + D.f + '">Apri una giocata qui</a></div></div>';
+      liveTopics(D.f).then(function (l) {
+        var ul = $(".v2-dlive[data-f='" + D.f + "'] ul", cardEl);
+        if (!ul) return;
+        ul.innerHTML = l.length
+          ? l.map(function (x) {
+              return '<li><a href="' + esc(x.h) + '"><b>' + esc(x.t) + "</b><small>" + esc([x.w, x.who].filter(Boolean).join(" · ")) + "</small></a></li>";
+            }).join("")
+          : '<li class="is-wait">Nessuna giocata, per ora. La prima stella la accendi tu.</li>';
+      });
+    }
+    show("shibuya");
+    box.addEventListener("mouseover", function (e) {
+      var a = e.target.closest(".sec");
+      if (a) show(a.getAttribute("data-d"));
+    });
+    box.addEventListener("focusin", function (e) {
+      var a = e.target.closest(".sec");
+      if (a) show(a.getAttribute("data-d"));
+    });
+    box.addEventListener("pointermove", function (e) {
+      var b = box.getBoundingClientRect(),
+        x = (e.clientX - b.left) / b.width - 0.5,
+        y = (e.clientY - b.top) / b.height - 0.5;
+      box.style.setProperty("--ry", (x * 10).toFixed(1) + "deg");
+      box.style.setProperty("--rx", (16 + y * -10).toFixed(1) + "deg");
+    });
+  }
+
+  /* ---------- gli orologi della citta': li aggiorna lo staff nel riquadro ---------- */
+  function wedge(r0, r1, a0, a1) {
+    var P = function (r, a) {
+      var t = (a * Math.PI) / 180;
+      return (60 + r * Math.sin(t)).toFixed(2) + "," + (60 - r * Math.cos(t)).toFixed(2);
+    };
+    return "M" + P(r1, a0) + "A" + r1 + " " + r1 + " 0 0 1 " + P(r1, a1) + "L" + P(r0, a1) + "A" + r0 + " " + r0 + " 0 0 0 " + P(r0, a0) + "Z";
+  }
+  function clocks() {
+    $$(".v2-clock").forEach(function (c) {
+      if (c.getAttribute("data-on")) return;
+      c.setAttribute("data-on", "1");
+      var v = +c.getAttribute("data-v") || 0,
+        m = +c.getAttribute("data-m") || 8,
+        st = 360 / m,
+        p = "";
+      for (var i = 0; i < m; i++) p += '<path class="' + (i < v ? "on" : "off") + '" d="' + wedge(16, 54, i * st + 3, (i + 1) * st - 3) + '"/>';
+      var desc = c.innerHTML;
+      c.classList.add("foil");
+      c.innerHTML =
+        '<svg viewBox="0 0 120 120" role="img" aria-label="' + esc(c.getAttribute("data-n")) + ": " + v + " su " + m + '"><defs><linearGradient id="v2iri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2df"/><stop offset=".3" stop-color="#d4c3ff"/><stop offset=".55" stop-color="#a9d6ff"/><stop offset=".78" stop-color="#b6f3e6"/><stop offset="1" stop-color="#ffe2bd"/></linearGradient></defs>' + p + "</svg>" +
+        '<div><span class="v">' + v + " su " + m + "</span><h3>" + esc(c.getAttribute("data-n")) + "</h3></div><p>" + desc + "</p>" +
+        (c.getAttribute("data-l") ? '<span class="last">Ultimo scatto: ' + esc(c.getAttribute("data-l")) + "</span>" : "");
+    });
+  }
+
+  /* ---------- le segnalazioni: le scrive lo staff (presto: i giocatori) ---------- */
+  function signals() {
+    $$(".v2-sgn").forEach(function (ul) {
+      if (ul.getAttribute("data-on")) return;
+      ul.setAttribute("data-on", "1");
+      var rows = $$("li", ul).map(function (li) {
+        var g = +li.getAttribute("data-g") || 1,
+          st = li.getAttribute("data-st") || "aperta",
+          by = li.getAttribute("data-by") || "",
+          f = li.getAttribute("data-f") || "",
+          act =
+            st === "aperta"
+              ? '<a class="v2-take" href="/?act=Post&amp;CODE=00&amp;f=' + esc(f) + '">PRENDILA</a>'
+              : st === "presa"
+              ? "<span>PRESA · " + esc(by) + "</span>"
+              : '<span class="done">CHIUSA' + (by ? " · " + esc(by) : "") + "</span>";
+        return (
+          '<div class="v2-sg"><span class="c">' + esc(li.getAttribute("data-c") || "") + '</span><span class="w">' + esc((li.getAttribute("data-w") || "").toUpperCase()) + '</span><span class="st">' + act + '</span><span class="dg" aria-label="pericolo ' + g + ' su 3">' +
+          "★★★".slice(0, g) + "☆☆☆".slice(0, 3 - g) + '</span><p class="t">' + esc(li.textContent.trim()) + "</p></div>"
+        );
+      });
+      var box = d.createElement("div");
+      box.className = "v2-lcd";
+      box.innerHTML = rows.join("");
+      ul.hidden = true;
+      ul.parentNode.insertBefore(box, ul.nextSibling);
+    });
+  }
+
+  /* ---------- il Planetario: chi ha preso quale stella (dal Registro vero) ---------- */
+  function orrery() {
+    var box = $(".v2-orrery");
+    if (!box || box.getAttribute("data-on") || !Object.keys(AST).length) return;
+    box.setAttribute("data-on", "1");
+    var key = function (s) {
+      return String(s || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/^(sailor|senshi|stella|astro|luna|pianeta nano) (di |della |del |dell')?/, "")
+        .replace(/[^a-z]/g, "");
+    };
+    function draw(HOLD) {
+      var CX = -640,
+        CY = 272,
+        G = [
+          { n: "GIOVE", x: 230, r: 30, c: ["#e9cba6", "#a77b56"], m: ["io", "europa", "ganimede", "callisto"], dy: [-206, -104, 104, 206] },
+          { n: "SATURNO", x: 430, r: 25, c: ["#f1dfb6", "#b39462"], ring: 1, m: ["titano", "encelado"], dy: [-120, 120] },
+          { n: "URANO", x: 590, r: 18, c: ["#c9f1f3", "#6fb6c2"], m: ["titania"], dy: [-100] },
+          { n: "NETTUNO", x: 720, r: 18, c: ["#a9c3ff", "#4a65c8"], m: ["tritone"], dy: [100] },
+          { n: "AI CONFINI", x: 855, r: 9, c: ["#e8d6c8", "#9a7c68"], m: ["caronte", "eris", "sedna", "haumea"], dy: [-206, -104, 104, 206] },
+        ],
+        FX = { sirio: [1010, 96], vega: [1100, 200], antares: [1180, 100], polaris: [1030, 350], algol: [1160, 340], cometa: [1120, 462] };
+      var s = '<svg viewBox="0 0 1240 548" role="img" aria-label="Il Planetario delle Stelle Minori"><defs>';
+      G.forEach(function (g, i) {
+        s += '<radialGradient id="v2pg' + i + '" cx=".35" cy=".3"><stop offset="0" stop-color="' + g.c[0] + '"/><stop offset="1" stop-color="' + g.c[1] + '"/></radialGradient>';
+      });
+      s += '<radialGradient id="v2earth" cx=".35" cy=".3"><stop offset="0" stop-color="#bfe3ff"/><stop offset=".6" stop-color="#3f63b8"/><stop offset="1" stop-color="#101a3a"/></radialGradient></defs>';
+      G.forEach(function (g) {
+        s += '<circle class="orbit" cx="' + CX + '" cy="' + CY + '" r="' + (g.x - CX) + '"/>';
+      });
+      s += '<circle cx="70" cy="' + CY + '" r="34" fill="url(#v2earth)"/><circle cx="70" cy="' + CY + '" r="38" fill="none" stroke="rgba(169,214,255,.4)"/><circle cx="118" cy="' + (CY - 46) + '" r="10" fill="#e9e6f5"/><text class="g" x="70" y="' + (CY + 64) + '">CRYSTAL TOKYO</text>';
+      var node = function (k, x, y) {
+        var h = HOLD[k],
+          A = AST[k] || [k, ""];
+        return (
+          '<a href="' + (h ? "/?t=" + esc(h.t) : "/?f=65102410") + '" class="as' + (h ? " taken" : "") + '" data-a="' + k + '" aria-label="' + esc(A[0]) + (h ? ", presa da " + esc(h.nome) : ", libera") + '"><circle class="n" cx="' + x + '" cy="' + y + '" r="24"/>' +
+          '<g transform="translate(' + (x - 13) + " " + (y - 13) + ') scale(.65)"><path d="' + esc(A[2] || "") + '"/></g><text x="' + x + '" y="' + (y + 42) + '">' + esc(A[0]) + "</text>" +
+          (h ? '<text class="h" x="' + x + '" y="' + (y + 58) + '">' + esc(h.nome) + "</text>" : '<text class="f" x="' + x + '" y="' + (y + 57) + '">LIBERA</text>') + "</a>"
+        );
+      };
+      G.forEach(function (g, i) {
+        var R = g.x - CX;
+        if (g.ring) s += '<ellipse cx="' + g.x + '" cy="' + CY + '" rx="' + g.r * 1.9 + '" ry="' + g.r * 0.55 + '" fill="none" stroke="#e6d3a6" stroke-opacity=".7" stroke-width="3" transform="rotate(-18 ' + g.x + " " + CY + ')"/>';
+        s += '<circle cx="' + g.x + '" cy="' + CY + '" r="' + g.r + '" fill="url(#v2pg' + i + ')"/><text class="g" x="' + g.x + '" y="' + (CY + g.r + 20) + '">' + g.n + "</text>";
+        g.m.forEach(function (k, j) {
+          var a = Math.asin(g.dy[j] / R);
+          s += node(k, +(CX + R * Math.cos(a)).toFixed(1), +(CY + R * Math.sin(a)).toFixed(1));
+        });
+      });
+      s += '<text class="g" x="1105" y="30">STELLE LONTANE</text><path d="M990 530 Q1050 495 1100 470" stroke="url(#v2iri2)" stroke-width="2" fill="none" opacity=".6"/>';
+      Object.keys(FX).forEach(function (k) {
+        s += node(k, FX[k][0], FX[k][1]);
+      });
+      s += '<defs><linearGradient id="v2iri2"><stop offset="0" stop-color="#ffc2df"/><stop offset="1" stop-color="#a9d6ff"/></linearGradient></defs></svg>';
+      var taken = Object.keys(HOLD).length;
+      box.innerHTML = '<div class="v2-oscroll">' + s + '</div><div class="v2-otip" aria-live="polite"></div>';
+      $$("[data-v2-free]").forEach(function (x) {
+        x.textContent = 18 - taken;
+      });
+      var tip = function (k) {
+        var A = AST[k] || [k, ""],
+          h = HOLD[k],
+          parts = String(A[1] || "").split(" · ");
+        $(".v2-otip", box).innerHTML = "<b>" + esc(A[0]) + "</b><i>" + esc(parts[0] || "") + "</i><p>" + esc(parts[1] || "") + "</p><small>" + (h ? "PRESA DA " + esc(String(h.nome).toUpperCase()) : "LIBERA: PUÒ SCEGLIERE TE") + "</small>";
+      };
+      tip(Object.keys(HOLD)[0] || "callisto");
+      box.addEventListener("mouseover", function (e) {
+        var a = e.target.closest(".as");
+        if (a) tip(a.getAttribute("data-a"));
+      });
+      box.addEventListener("focusin", function (e) {
+        var a = e.target.closest(".as");
+        if (a) tip(a.getAttribute("data-a"));
+      });
+    }
+    var P = window.OLF_PG ? window.OLF_PG.all() : Promise.resolve([]);
+    P.then(function (l) {
+      var HOLD = {};
+      (l || []).forEach(function (c) {
+        var k = key(c.specialita || c.alias);
+        if (k && AST[k] && !HOLD[k]) HOLD[k] = c;
+      });
+      draw(HOLD);
+    }).catch(function () {
+      draw({});
+    });
+  }
+
+  /* ---------- Fuori orbita: il foglio di adesivi ---------- */
+  var FUORI = [
+    ["65123623", "Chiacchiere", "anime, serie, musica e bubble tea", "#ffc2df", -3],
+    ["65123624", "Giochi e contest", "si vince anche senza trasformarsi", "#b6f3e6", 2],
+    ["65102405", "Alleanze", "forum amici e banner", "#d4c3ff", -1.5],
+    ["65123625", "L’Archivio", "storie concluse", "#ffe2bd", 3],
+  ];
+  function fuori() {
+    var box = $(".v2-stickers");
+    if (!box || box.getAttribute("data-on")) return;
+    box.setAttribute("data-on", "1");
+    box.innerHTML = FUORI.map(function (u) {
+      var c = card(u[0]);
+      return (
+        '<a class="v2-sticker" href="/?f=' + u[0] + '" style="--c:' + u[3] + ";--r:" + u[4] + 'deg"><b>' + esc(c.name || u[1]) + "</b><small>" + esc(u[2]) + "</small>" +
+        (c.last ? "<em>" + esc(c.last.t) + "</em>" : "<em>ancora vuoto: scrivi tu il primo!</em>") + '<span class="v2-sn">' + c.n + "</span></a>"
+      );
+    }).join("") + '<span class="v2-deco d1" aria-hidden="true">★</span><span class="v2-deco d2" aria-hidden="true">♡</span><span class="v2-deco d3" aria-hidden="true">✦</span>';
+    var pr = $("#al-partners"),
+      slot = $(".v2-partners");
+    if (pr && slot && !slot.contains(pr)) slot.appendChild(pr);
+  }
+
+  function home() {
+    if (!HOME || !$(".v2-hero")) return;
+    H.classList.add("v2-home");
+    heroV2();
+    clocks();
+    signals();
+    orrery();
+    if (!$(".board .wg-card .wg-count")) return;
+    ticker();
+    ufficio();
+    rose();
+    fuori();
+  }
+
+  /* =====================================================================
+     I QUARTIERI: la strada vista dall'alto, i cartelli dei luoghi
+     ===================================================================== */
+  var POS = [[56, 54], [30, 31], [77, 33], [89, 52], [66, 74]];
+  var QUART = {
+    "65102412": { n: "I Giardini del Palazzo", jp: "宮殿の庭 · IL CENTRO", ctl: "Il Consiglio di Reggenza", t: 1,
+      d: "Il Palazzo di Cristallo è chiuso in un guscio opaco da un anno. Intorno restano i giardini pensili, la Sala della Reggenza e l’Ufficio delle Stelle Minori, dove ogni nuova Senshi dovrebbe presentarsi. Dovrebbe.",
+      l: [["Il guscio del Palazzo", "guscio", "Caldo al tatto, opaco come il latte. Ogni tanto, da dentro, una luce."], ["La Sala della Reggenza", "sala", "Dove il Consiglio decide per tutti. Le sedute sono pubbliche, le decisioni no."], ["L’Ufficio delle Stelle Minori", "ufficio", "Moduli, timbri e una fila che non finisce mai. Qui ci si registra."], ["I giardini pensili", "giardin", "Rose di cristallo che nessuno ha piantato, e panchine dove si parla piano."]],
+      v: [["CONSIGLIO DI REGGENZA", "Ogni notte alle 3:33 il guscio del Palazzo si scalda di un grado. Lo misurano in tre, e nessuno lo dice al Consiglio."], ["UFFICIO DELLE STELLE MINORI", "Cercasi archivista che non faccia domande. La precedente ne faceva."], ["GIARDINI PENSILI", "È sbocciata una rosa di cristallo. I giardinieri giurano di non averla piantata."]],
+      p: [["Ayame Kujo", "Consigliera della Reggenza", "1613698808499-f772ccb4f527", "Firma tutto con la stilografica. Non ha mai firmato il registro delle Stelle Libere."], ["Sora Ishida", "Archivista dell’Ufficio", "1572852781348-4634bb3225bd", "Sa il vero nome di ogni Senshi registrata. Lo dimentica a pagamento."]],
+      f: [["La Reggenza", 48, "#d4c3ff"], ["Il Circolo di Mau", 20, "#ffdcb8"], ["Gli Archivisti Lunari", 18, "#a9d6ff"], ["Le Stelle Libere", 6, "#ffb8d9"]], q: 8 },
+    "65123613": { n: "Azabu-Juban", jp: "麻布十番 · IL QUARTIERE PIÙ ANTICO", ctl: "I vecchi del quartiere", t: 1,
+      d: "Case basse, vicoli in salita, il santuario sulla collina, caffè dove il tempo sembra fermo e sale giochi con i cabinati di mille anni fa. I vecchi raccontano ancora di ragazze che salvavano il mondo dopo la scuola.",
+      l: [["Il santuario sulla collina", "santuario", "Tavolette votive, una campana che suona quando vuole e una miko che ci azzecca."], ["La sala giochi Kirakira", "kirakira", "Cabinati di mille anni fa. Uno dà premi solo a chi ha una Scheggia in tasca."], ["Il caffè dei gatti", "caff", "Si paga in yen o in pettegolezzi. I gatti ascoltano tutto."], ["Il vicolo delle lanterne", "lantern", "Bancarelle, takoyaki e lanterne che si accendono da sole."]],
+      v: [["SANTUARIO", "La campana ha suonato da sola. Per la terza volta questo mese, sempre alle 3:33."], ["SALA GIOCHI KIRAKIRA", "C’è un cabinato che dà un premio solo a chi ha una Scheggia in tasca. Il premio è un indirizzo."], ["CAFFÈ DEI GATTI", "Hanno preso un gatto nuovo. Parla solo con chi ha già sentito parlare un gatto."]],
+      p: [["Hikari Tsuru", "Miko del santuario", "1519097186222-b26cc78c3077", "Legge i presagi nelle tavolette votive. Di solito ci azzecca, purtroppo."], ["Mochi", "Mau, gatto del caffè", "1578509346069-76dc8926e077", "Dorme sul bancone e ascolta tutto. Si sveglia solo per i dolci al sesamo."]],
+      f: [["I vecchi del quartiere", 34, "#ffb3c7"], ["Il Circolo di Mau", 26, "#ffdcb8"], ["Le Stelle Libere", 18, "#ffb8d9"], ["La Reggenza", 14, "#d4c3ff"]], q: 8 },
+    "65123616": { n: "Il Quartiere degli Specchi", jp: "鏡の街 · SHINJUKU, DOPO IL TRAMONTO", ctl: "La Maison Mirage", t: 5,
+      d: "Grattacieli di vetro, vetrine infinite e la Maison Mirage, che promette un volto perfetto per sempre. Da quando c’è l’Incrinatura, qui i riflessi si muovono con un passo di ritardo.",
+      l: [["La Maison Mirage", "mirage", "Il salone di bellezza più famoso della città. I clienti escono perfetti. Troppo."], ["Il viale delle vetrine", "vetrin", "Chilometri di vetro. Non guardarti troppo a lungo."], ["L’hotel senza specchi", "hotel", "Ogni superficie lucida è coperta. Anche i cucchiaini."]],
+      v: [["MAISON MIRAGE", "Una commessa è uscita dal turno due volte, alle 23:10. La seconda non aveva ombra."], ["HOTEL SENZA SPECCHI", "Le camere costano il doppio. Sono tutte prenotate fino a primavera."], ["VIALE DELLE VETRINE", "Un manichino ha cambiato posa durante la notte. Ora indica verso est."]],
+      p: [["Madame Célestine", "Direttrice della Maison Mirage", "1543868519-fc5437bc63fe", "Non invecchia dal 2890. Dice che è la crema."], ["Kai Mizuno", "Portiere dell’hotel senza specchi", "1559386484-97dfc0e15539", "Ha coperto ogni superficie lucida dell’hotel. Anche i cucchiaini."]],
+      f: [["La Maison Mirage", 44, "#9fe6e0"], ["La Reggenza", 16, "#d4c3ff"], ["Le Stelle Libere", 14, "#ffb8d9"], ["Il Sindacato della Baia", 8, "#8ec9f5"]], q: 18 },
+    "65123615": { n: "La Baia di Cristallo", jp: "水晶湾 · ODAIBA E IL PORTO STELLARE", ctl: "Il Sindacato della Baia", t: 4,
+      d: "Il ponte arcobaleno, lo spazioporto delle navette per la Luna, i magazzini del Sindacato e, di notte, il mercato delle Schegge sul molo 9: si compra luce a peso, e non si fanno domande.",
+      l: [["Il molo 9", "molo", "Il mercato notturno delle Schegge. Si compra luce a peso."], ["Lo spazioporto di Odaiba", "spazioporto", "Navette per la Luna ogni ora. Quella delle 4:10 non ha mai un pilota in lista."], ["I magazzini del Sindacato", "magazzin", "Casse senza etichetta, guardie con troppe domande."], ["Il ponte arcobaleno", "ponte", "Di notte cambia colore. Sotto, si vende di tutto."]],
+      v: [["MOLO 9", "Un carico di Schegge è sparito. Il Sindacato paga in luce chi lo ritrova, e non chiede come."], ["SPAZIOPORTO", "La navetta delle 4:10 per la Luna è partita vuota. È tornata con un passeggero."], ["PONTE ARCOBALENO", "Qualcuno vende Schegge false. Brillano lo stesso, per una notte."]],
+      p: [["Ryo Shimabukuro", "Capo del molo 9", "1729195770589-1bf33f564d45", "Conosce il prezzo di ogni cosa. Il valore, quasi mai."], ["Vael", "Esule stellare, pilota di navette", "1535467728855-93fe6218a7b1", "Viene da un sistema che non esiste più. Pilota come se avesse fretta di tornarci."]],
+      f: [["Il Sindacato della Baia", 46, "#8ec9f5"], ["Gli Esuli stellari", 20, "#d4c3ff"], ["La Reggenza", 14, "#ffdcb8"], ["Le Stelle Libere", 10, "#ffb8d9"]], q: 10 },
+    "65123614": { n: "Shibuya Prisma", jp: "渋谷プリズム · IL CUORE POP", ctl: "Le Stelle Libere", t: 3,
+      d: "L’incrocio più famoso del mondo, sotto mille megaschermi. Idol, moda, cabine per le foto e negozi aperti tutta la notte. Le Stelle Libere ci girano i loro video, e la Reggenza fa finta di non vederli.",
+      l: [["L’incrocio dei mille schermi", "incrocio", "Dove si incrociano tutti. E dove i megaschermi, a volte, guardano indietro."], ["La torre Prisma 109", "109", "Boutique, camerini e un ascensore che si ferma a un piano che non c’è."], ["Il palco sul tetto", "palco", "Dove le Stelle Libere girano i video. Senza permesso, ovviamente."], ["Karaoke Asakura", "karaoke", "Sala 7, aperta tutta la notte. La gatta sul tetto ascolta tutto."], ["Le cabine Purikura", "purikura", "Due personaggi in cabina: la foto finisce nelle schede di entrambi."]],
+      v: [["AGENZIA STARLIGHT", "Cercasi quarta voce per le Prism Lullaby. Le audizioni sono a mezzanotte, a porte chiuse, e nessuno ricorda chi le ha vinte l’anno scorso."], ["CABINE PURIKURA", "Nelle cabine di Center Gai è comparsa una foto di due ragazze che nessuno ha scattato. Una delle due sei tu."], ["STELLE LIBERE", "Concerto sul tetto della Prisma 109, sabato, senza permesso. La Reggenza ha già mandato i droni."]],
+      p: [["Ondine", "Mau, gatta del karaoke", "1503431128871-cd250803fa41", "Sa chi si trasforma in quale vicolo. Si fa pagare in tonno, o in segreti."], ["Kaede Morimoto", "Produttrice, agenzia Starlight", "1591624739238-f2b789898aa7", "Ha fatto debuttare quattro gruppi. Due non esistono più, e lei non ne parla."], ["DJ Haru", "La voce pirata delle Stelle Libere", "1655373325205-bbae7ede0e21", "Trasmette da un furgone che nessuno ha mai visto fermo."]],
+      f: [["Le Stelle Libere", 42, "#ffb8d9"], ["Agenzie e idol", 21, "#e9a6f2"], ["La Reggenza", 17, "#d4c3ff"], ["La Maison Mirage", 12, "#9fe6e0"]], q: 8 },
+    "65123617": { n: "Oltre la Cupola", jp: "ドームの外 · IL GELO", ctl: "Nessuno", t: 4,
+      d: "Fuori dalla Cupola la luce del Cristallo non arriva: c’è il Gelo, la vecchia Tokyo addormentata sotto il ghiaccio, e qualcuno che ci vive lo stesso. Da quando la Cupola trema, il ghiaccio avanza di qualche metro ogni notte.",
+      l: [["La Tokyo sommersa", "sommers", "Tram, insegne e appartamenti fermi sotto il ghiaccio, come in una foto."], ["Il varco nord", "varco", "L’unica porta della Cupola. Si apre una volta a notte."], ["L’accampamento dei Senza Luce", "accampament", "Fuochi, coperte e baratti. Nessuno chiede da dove vieni."]],
+      v: [["VARCO NORD", "Luci nel Gelo oltre il varco. Qualcuno sta segnalando con uno specchio."], ["SENZA LUCE", "Barattano coperte con Schegge. Dicono che fuori dalla Cupola le Schegge cantano."], ["TOKYO SOMMERSA", "Il ghiaccio ha restituito un tram della vecchia Tokyo. Dentro c’era un biglietto, timbrato ieri."]],
+      p: [["Yuki", "Guida dei Senza Luce", "1500305614571-ae5b6592e65d", "Conosce ogni crepa nel ghiaccio. Le ha contate, una per una."], ["Mira Kanzaki", "Guardia del varco nord", "1551361975-61fdff227c70", "Apre il varco una volta a notte. Per tutti gli altri c’è il tariffario."]],
+      f: [["I Senza Luce", 38, "#cfe3f7"], ["La Reggenza", 22, "#d4c3ff"], ["Il Sindacato della Baia", 18, "#8ec9f5"], ["Gli Esuli stellari", 8, "#ffdcb8"]], q: 14 },
+  };
+  function district() {
+    var Q = QUART[FID];
+    if (!Q || B.id !== "forum" || $(".v2-dhero")) return;
+    var head = $(".wg-sec-head");
+    var anchor = head || $(".navsub.top") || $(".forum");
+    if (!anchor) return;
+    window.CT_DISTRICT = Q;
+    H.classList.add("v2-district");
+    var S = SEC["f" + FID] || {},
+      img = (S.img || "").replace(/w=\d+/, "w=2200");
+    var rows = $$("ol.big_list > li").filter(function (li) {
+      return $(".bb h3 a", li);
+    });
+    function count(k) {
+      k = k.toLowerCase();
+      return rows.filter(function (li) {
+        return (li.textContent || "").toLowerCase().indexOf(k) >= 0;
+      }).length;
+    }
+    var hero = d.createElement("section");
+    hero.className = "v2-dhero";
+    hero.setAttribute("aria-label", Q.n);
+    hero.innerHTML =
+      '<div class="v2-dph2" style="background-image:url(' + esc(img) + ')"></div><div class="v2-dfl" aria-hidden="true"><div class="v2-dfi" style="background-image:url(' + esc(img) + ')"></div></div><div class="v2-dhz" aria-hidden="true"></div>' +
+      '<div class="v2-signs">' +
+      Q.l.map(function (l, i) {
+        var p = POS[i] || POS[0],
+          n = count(l[1]);
+        return (
+          '<button type="button" class="v2-sign" data-k="' + esc(l[1]) + '" style="--x:' + p[0] + "%;--y:" + p[1] + "%;--d:" + -i * 1.3 + "s;--ry:" + (p[0] > 50 ? "10deg" : "-10deg") + '" aria-pressed="false"><span class="tag"><b>' + esc(l[0]) + "</b><small>" +
+          (n ? n + (n === 1 ? " giocata qui" : " giocate qui") : "nessuna giocata: aprila tu") + '</small><span class="more">' + esc(l[2]) + '</span></span><span class="stem"></span><span class="pin"></span></button>'
+        );
+      }).join("") +
+      "</div>" +
+      '<div class="v2-dtitle"><nav class="v2-crumb"><a href="/">La città</a> › <span>' + esc(Q.n) + '</span></nav><span class="jp">' + esc(Q.jp) + "</span><h1>" + esc(Q.n) + "</h1><p>" + esc(Q.d) + "</p></div>" +
+      '<aside class="v2-dstat"><div class="row">Chi comanda <b>' + esc(Q.ctl) + '</b></div><div class="row">Tensione <span class="v2-mini" aria-label="' + Q.t + ' su 6">' +
+      [1, 2, 3, 4, 5, 6].map(function (i) {
+        return "<i" + (i <= Q.t ? ' class="on"' : "") + "></i>";
+      }).join("") +
+      '</span></div><div class="row">Stanotte <b><span class="ct-wx-t">--°</span> <small class="ct-wx-d"></small></b></div><div class="row">Giocate qui <b>' + rows.length + "</b></div></aside>";
+    if (head) head.parentNode.insertBefore(hero, head);
+    else anchor.parentNode.insertBefore(hero, anchor);
+    /* il cartello filtra le giocate di quel luogo */
+    var cur = "";
+    hero.addEventListener("click", function (e) {
+      var b = e.target.closest(".v2-sign");
+      if (!b) return;
+      var k = b.getAttribute("data-k");
+      cur = cur === k ? "" : k;
+      $$(".v2-sign", hero).forEach(function (x) {
+        x.setAttribute("aria-pressed", String(x.getAttribute("data-k") === cur));
+      });
+      rows.forEach(function (li) {
+        li.style.display = !cur || (li.textContent || "").toLowerCase().indexOf(cur.toLowerCase()) >= 0 ? "" : "none";
+      });
+      var list = $(".forum");
+      if (list) list.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+      toast(cur ? "Solo le giocate di «" + b.querySelector("b").textContent + "». Riclicca il cartello per vederle tutte." : "Di nuovo tutte le giocate del quartiere.");
+    });
+    /* sotto le giocate: voci, volti e forze */
+    var more = d.createElement("section");
+    more.className = "v2-dmore";
+    more.innerHTML =
+      '<div class="v2-dcol"><header class="v2-h"><span class="k">VOCI DI QUARTIERE</span><h2>Quello che dicono gli schermi</h2></header>' +
+      Q.v.map(function (v) {
+        return '<article class="v2-voice"><span>' + esc(v[0]) + "</span><p>" + esc(v[1]) + "</p><small>Spunto · chiunque può raccoglierlo</small></article>";
+      }).join("") +
+      '</div><div class="v2-dcol"><header class="v2-h"><span class="k">VOLTI DEL QUARTIERE</span><h2>Chi incontri, se resti abbastanza</h2></header><div class="v2-npcs">' +
+      Q.p.map(function (p) {
+        return '<article class="v2-npc foil"><img src="' + U(p[2], 480, 620) + '" alt="" loading="lazy"><div><b>' + esc(p[0]) + "</b><i>" + esc(p[1]) + "</i><p>" + esc(p[3]) + "</p></div></article>";
+      }).join("") +
+      '</div><p class="v2-note">Personaggi non giocanti: chiunque li può usare nelle giocate.</p></div>' +
+      '<div class="v2-dcol is-wide"><header class="v2-h"><span class="k">CHI COMANDA</span><h2>Le forze in ' + esc(Q.n) + '</h2></header><div class="v2-inf">' +
+      Q.f.map(function (f) {
+        return '<div class="r" style="--c:' + f[2] + '"><span>' + esc(f[0]) + '</span><span class="bar"><i style="width:' + f[1] * 2 + '%"></i></span><b>' + f[1] + "%</b></div>";
+      }).join("") +
+      '<div class="r q"><span>Qualcos’altro</span><span class="bar"><i style="width:' + Q.q * 2 + '%"></i></span><b>??</b></div></div></div>';
+    var after = $(".navsub.bottom") || $(".forum");
+    if (after) after.parentNode.insertBefore(more, after.nextSibling);
+    var fl = $(".forum");
+    if (fl && !$(".v2-strada")) fl.insertAdjacentHTML("beforebegin", '<header class="v2-h v2-strada"><span class="k">IN STRADA ADESSO</span><h2>Le giocate in ' + esc(Q.n) + "</h2></header>");
+    requestAnimationFrame(function () {
+      hero.classList.add("in");
+    });
+  }
+
+  /* ---------- il filtro dell'acqua per i riflessi ---------- */
+  function defs() {
+    if ($("#v2-defs")) return;
+    var w = d.createElement("div");
+    w.id = "v2-defs";
+    w.setAttribute("aria-hidden", "true");
+    w.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    w.innerHTML =
+      '<svg width="0" height="0"><defs><filter id="v2ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.08" numOctaves="1" seed="3"><animate attributeName="baseFrequency" dur="14s" values="0.004 0.08;0.005 0.095;0.004 0.08" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>';
+    B.appendChild(w);
+  }
+
+  /* ---------- avvio ---------- */
+  function all() {
+    try {
+      defs();
+      hud();
+      dock();
+      commToDock();
+      air();
+      sunset();
+      gelo();
+      sparkles();
+      home();
+      district();
+      ondine();
+    } catch (e) {
+      if (window.console) console.warn("Crystal Tokyo v2", e);
+    }
+  }
+  intro(false);
+  all();
+  if (window.WG && window.WG.ready) {
+    window.WG.after = window.WG.after || [];
+    window.WG.after.push(all);
+  } else
+    (window.WG_PLUGINS = window.WG_PLUGINS || []).push(function (W) {
+      W.after = W.after || [];
+      W.after.push(all);
+    });
+  setTimeout(all, 1300);
+  setTimeout(all, 3600);
+})();
