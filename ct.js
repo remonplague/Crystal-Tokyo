@@ -11644,7 +11644,18 @@ var WG_CONFIG = {
               return '<li><a href="' + esc(x.h) + '"><b>' + esc(x.t) + "</b><small>" + esc([x.w, x.who].filter(Boolean).join(" · ")) + "</small></a></li>";
             }).join("")
           : '<li class="is-wait">Nessuna giocata, per ora. La prima stella la accendi tu.</li>';
+        keep();
       });
+      keep();
+    }
+    /* la scheda non si accorcia mai: quello che sta sotto la mappa resta fermo */
+    function keep() {
+      if (!cardEl) return;
+      var hh = cardEl.offsetHeight;
+      if (hh > (cardEl._mh || 0)) {
+        cardEl._mh = hh;
+        cardEl.style.minHeight = hh + "px";
+      }
     }
     show("shibuya");
     /* un attimo di pausa prima di cambiare quartiere: attraversare la mappa non ricostruisce sei schede */
