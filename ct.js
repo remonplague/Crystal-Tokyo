@@ -5299,7 +5299,7 @@ var WG_CONFIG = {
     if (!window.fetch) return;
     var need = {},
       me = myId(),
-      mine = q(".menuwrap .left .avatar img");
+      mine = q(".menuwrap .left .avatar img, .menuwrap .v2-console .avatar img");
     if (me && mine && mine.getAttribute("src")) store("wg-ava2:" + me, { t: Date.now(), src: mine.getAttribute("src") });
     qa(".wg-ava[data-user]", root).forEach(function (box) {
       if (box.getAttribute("data-done")) return;
@@ -5935,7 +5935,7 @@ var WG_CONFIG = {
     });
   }
   function myId() {
-    var a = qa(".menuwrap .left a").filter(function (x) {
+    var a = qa(".menuwrap .left a, .menuwrap .v2-console a").filter(function (x) {
       return /\buser\d+/.test(x.className);
     })[0];
     return a ? (a.className.match(/user(\d+)/) || [])[1] : "";
@@ -11125,10 +11125,21 @@ var WG_CONFIG = {
     sc();
     var who = $(".olf-who", bar);
     if (who && !$(".v2-charms", who)) who.insertAdjacentHTML("beforeend", '<span class="v2-charms" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></span>');
+    barFix();
+    /* il motore costruisce la barra a pezzi: si ripassa finche' non e' tutta montata */
+    [250, 900, 2000, 4500].forEach(function (ms) {
+      setTimeout(barFix, ms);
+    });
+    window.addEventListener("load", barFix);
+  }
+  function barFix() {
+    var bar = $(".wg-topbar");
+    if (!bar) return;
     /* il marchio come nel prototipo: CRYSTAL in cromo, Tokyo iridescente, l'anno */
     var sm = $(".al-brand-name small", bar);
-    if (sm) sm.textContent = "3027";
+    if (sm && sm.textContent !== "3027") sm.textContent = "3027";
     console_(bar);
+    idcPlace();
     var cp = $(".ct-cp-btn", bar);
     /* la Spilla: il nome e la forma di una spilla di trasformazione (non piu' "Compact") */
     if (cp) {
@@ -11149,8 +11160,8 @@ var WG_CONFIG = {
   /* ---------- la console: tutte le icone della barra in una sola capsula di vetro ---------- */
   function console_(bar) {
     var mw = $(".menuwrap", bar);
-    if (!mw || $(".v2-console", mw)) return;
-    var lis = $$(":scope > ul > li", mw);
+    if (!mw) return;
+    var lis = $$(":scope > ul:not(.v2-console):not(.v2-idc-ul) > li", mw);
     function bySub(t) {
       return lis.filter(function (li) {
         var x = $("ul", li);
@@ -11170,23 +11181,41 @@ var WG_CONFIG = {
       [byHref(/act=UserCP/), "act", "Le tue discussioni"],
       [bySub("Aggiungi ai preferiti"), "fav", "Preferiti"],
       [bySub("Amministrazione"), "adm", "Amministrazione"],
-      [$(":scope > ul > li.av-m-account", mw), "acc", ""],
-      [$(":scope > ul > li.al-theme", mw), "theme", ""],
+      [$(":scope > ul:not(.v2-console) > li.av-m-account", mw), "acc", ""],
+      [$(":scope > ul:not(.v2-console) > li.al-theme", mw), "theme", ""],
     ];
-    var ul = d.createElement("ul");
-    ul.className = "v2-console";
-    ul.setAttribute("aria-label", "Strumenti");
+    var ul = $(":scope > ul.v2-console", mw);
+    if (!ul) {
+      ul = d.createElement("ul");
+      ul.className = "v2-console";
+      ul.setAttribute("aria-label", "Strumenti");
+    }
+    var ORD = ["search", "msg", "not", "act", "fav", "adm", "acc", "theme"];
     parts.forEach(function (p) {
-      if (!p[0]) return;
+      if (!p[0] || p[0].parentNode === ul) return;
       p[0].classList.add("v2-c", "v2-c-" + p[1]);
       var a = $(":scope > a", p[0]);
       if (a && p[2] && !a.getAttribute("aria-label")) {
         a.setAttribute("aria-label", p[2]);
         a.setAttribute("title", p[2]);
       }
+      p[0].style.setProperty("order", String(ORD.indexOf(p[1])), "important");
       ul.appendChild(p[0]);
     });
-    mw.appendChild(ul);
+    if (ul.parentNode !== mw) mw.appendChild(ul);
+  }
+  /* la tessera sta fuori dalla console, ultima a destra */
+  function idcPlace() {
+    var li = $(".v2-idc-li"),
+      mw = $(".wg-topbar .menuwrap");
+    if (!li || !mw) return;
+    var u = $(":scope > ul.v2-idc-ul", mw);
+    if (!u) {
+      u = d.createElement("ul");
+      u.className = "v2-idc-ul";
+      mw.appendChild(u);
+    }
+    if (li.parentNode !== u) u.appendChild(li);
   }
 
   /* ---------- in basso a destra: lo Specchio e il Comunicatore ---------- */
@@ -12449,9 +12478,8 @@ var WG_CONFIG = {
       '<button type="button" class="v2-idc foil" aria-label="La tua stella: gira la tessera"><span class="v2-idc-in"><span class="v2-idc-f"><span class="v2-idc-pic">&#10022;</span><span><b>&hellip;</b></span></span><span class="v2-idc-b"></span></span></button>' +
       '<span class="v2-charms" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></span>';
     /* come nel prototipo: l'ultima cosa in alto a destra, dopo il tema */
-    var th = $(".wg-topbar li.al-theme");
-    if (th) th.parentNode.insertBefore(li, th.nextSibling);
-    else acc.parentNode.insertBefore(li, acc.nextSibling);
+    acc.parentNode.insertBefore(li, acc.nextSibling);
+    idcPlace();
     var btn = $(".v2-idc", li);
     btn.addEventListener("click", function () {
       if (btn.getAttribute("data-go")) location.href = btn.getAttribute("data-go");

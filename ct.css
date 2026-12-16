@@ -5739,7 +5739,7 @@ html.ct-v2 .wg-topbar ul.v2-console>li.v2-c-acc>a::before, html.ct-v2 .wg-topbar
 .v2-c-not{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M6 16V11a6 6 0 0 1 12 0v5l2 2H4z'/%3E%3Cpath d='M10 20a2 2 0 0 0 4 0'/%3E%3C/svg%3E")}
 .v2-c-act{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3Cpath d='M8 9h8M8 12h5'/%3E%3C/svg%3E")}
 .v2-c-fav{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z'/%3E%3C/svg%3E")}
-.v2-c-adm{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1'/%3E%3C/svg%3E")}
+.v2-c-adm{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4 18h16l1-10-5 4-4-7-4 7-5-4z'/%3E%3Cpath d='M5 21h14'/%3E%3C/svg%3E")}
 /* la ricerca nella capsula */
 html.ct-v2 .wg-topbar ul.v2-console>li.v2-c-search{margin-right:4px!important}
 html.ct-v2 .wg-topbar ul.v2-console form.search{width:150px!important; height:36px!important; margin:0!important; border-radius:999px!important; background-color:rgba(255,255,255,.06)!important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important; transition:width .35s cubic-bezier(.2,.7,.1,1), background-color .3s}
@@ -5799,7 +5799,8 @@ html.ct-v2 .ct-btn.is-main::before{content:'\2726'; font-size:13px; margin-right
 /* il notiziario si aggancia sotto la barra e ti segue per tutta la homepage */
 html.v2-home .v2-chan{position:sticky; top:80px; z-index:40; transition:box-shadow .4s}
 html.v2-home.v2-past .v2-chan{box-shadow:0 14px 30px -18px #000}
-html.v2-home.ct-scrolled body .wg-topbar::before{inset:0 0 0 0!important; background:rgba(7,6,12,.97)!important}
+html.ct-v2.ct-scrolled body .wg-topbar::before{inset:0 0 0 0!important; height:auto!important; background:rgba(7,6,12,.97)!important; box-shadow:0 1px 0 rgba(255,255,255,.06)}
+html.ct-v2.ct-scrolled.wg-light body .wg-topbar::before{background:rgba(250,247,252,.97)!important; box-shadow:0 1px 0 rgba(90,64,130,.1)}
 html.v2-home body .wg-topbar{transition:none}
 /* le sezioni entrano in scena */
 html.v2-rv [data-rv]{opacity:0; transform:translate3d(0,26px,0); transition:opacity .8s cubic-bezier(.2,.7,.1,1), transform .8s cubic-bezier(.2,.7,.1,1)}
@@ -5977,11 +5978,11 @@ html.ct-v2.wg-light body#send h3.sunbar{color:#a83369!important}
 html.ct-v2 body#send ul.list>li{display:grid!important; grid-template-columns:160px minmax(0,1fr); align-items:center; gap:14px; padding:6px 0!important}
 html.ct-v2 body#send ul.list>li.top-addons, html.ct-v2 body#send ul.list>li:has(textarea){grid-template-columns:1fr}
 html.ct-v2 body#send ul.list label, html.ct-v2 body#send ul.list>li>.Sub>b{font:700 13px/1.2 var(--f-display)!important; color:var(--text-strong)!important}
-html.ct-v2 body#send input.forminput, html.ct-v2 body#send input[type=text], html.ct-v2 body#send select, html.ct-v2 body#send textarea{width:100%; min-height:44px; padding:10px 16px!important; border:0!important; border-radius:14px!important; font:400 15px/1.5 var(--f-text)!important; color:var(--text-strong)!important; background:rgba(0,0,0,.28)!important; box-shadow:inset 0 1px 3px rgba(0,0,0,.4), inset 0 0 0 1px var(--line2)!important; transition:box-shadow .25s}
+html.ct-v2 body#send form[name=REPLIER] input.forminput, html.ct-v2 body#send form[name=REPLIER] input[type=text], html.ct-v2 body#send form[name=REPLIER] select, html.ct-v2 body#send form[name=REPLIER] textarea{width:100%; min-height:44px; padding:10px 16px!important; border:0!important; border-radius:14px!important; font:400 15px/1.5 var(--f-text)!important; color:var(--text-strong)!important; background:rgba(0,0,0,.28)!important; box-shadow:inset 0 1px 3px rgba(0,0,0,.4), inset 0 0 0 1px var(--line2)!important; transition:box-shadow .25s}
 html.ct-v2 body#send select{width:auto; min-height:34px; padding:4px 12px!important; font-size:12.5px!important}
 html.ct-v2 body#send textarea{min-height:380px; padding:18px 20px!important; border-radius:20px!important; font-size:15.5px!important; line-height:1.75!important; resize:vertical}
-html.ct-v2 body#send input:focus, html.ct-v2 body#send textarea:focus, html.ct-v2 body#send select:focus{outline:none; box-shadow:inset 0 0 0 1px #ffc2df, 0 0 0 4px rgba(255,194,223,.15)!important}
-html.ct-v2.wg-light body#send input.forminput, html.ct-v2.wg-light body#send input[type=text], html.ct-v2.wg-light body#send select, html.ct-v2.wg-light body#send textarea{background:#fbf9fe!important; box-shadow:inset 0 1px 3px rgba(70,50,110,.12), inset 0 0 0 1px rgba(90,64,130,.14)!important}
+html.ct-v2 body#send form[name=REPLIER] input:focus, html.ct-v2 body#send form[name=REPLIER] textarea:focus, html.ct-v2 body#send form[name=REPLIER] select:focus{outline:none; box-shadow:inset 0 0 0 1px #ffc2df, 0 0 0 4px rgba(255,194,223,.15)!important}
+html.ct-v2.wg-light body#send form[name=REPLIER] input.forminput, html.ct-v2.wg-light body#send form[name=REPLIER] input[type=text], html.ct-v2.wg-light body#send form[name=REPLIER] select, html.ct-v2.wg-light body#send form[name=REPLIER] textarea{background:#fbf9fe!important; box-shadow:inset 0 1px 3px rgba(70,50,110,.12), inset 0 0 0 1px rgba(90,64,130,.14)!important}
 /* la barra dei codici: pastiglie */
 html.ct-v2 body#send .top-editor input[type=button], html.ct-v2 body#send .top-editor button, html.ct-v2 body#send .codebuttons{min-width:34px; height:32px; margin:0 4px 6px 0!important; padding:0 10px!important; border:0!important; border-radius:999px!important; font:600 11px/1 var(--f-display)!important; letter-spacing:0!important; color:var(--soft)!important; background:var(--panel2)!important; box-shadow:inset 0 0 0 1px var(--line2)!important; cursor:pointer; transition:box-shadow .2s, color .2s}
 html.ct-v2 body#send .top-editor input[type=button]:hover, html.ct-v2 body#send .top-editor button:hover{color:var(--text-strong)!important; box-shadow:inset 0 0 0 1px #ffc2df!important}
@@ -6062,3 +6063,40 @@ html.wg-light .ct-fxw{opacity:.95; filter:none}
 .ct-booth-st.s1{right:-8px; top:-10px; transform:rotate(14deg)}
 .ct-booth-st.s2{left:-10px; bottom:30%; font-size:18px; color:#fff7c2; text-shadow:0 0 10px rgba(255,226,189,.9), 0 2px 0 #e9b86c}
 .ct-booth-st.s3{right:24%; bottom:-12px; font-size:20px; color:#dff1ff; text-shadow:0 0 10px rgba(169,214,255,.9), 0 2px 0 #7fb6e6}
+
+/* v10.1: l'avatare dell'account resta visibile; la tessera ha la sua lista, fuori dalla capsula */
+html.ct-v2 .wg-topbar ul.v2-console>li.v2-c-acc>a>span.avatar{display:block!important; position:static!important; width:36px!important; height:36px!important; margin:0!important; border-radius:50%!important; overflow:hidden; box-shadow:0 0 0 2px rgba(255,194,223,.5)}
+html.ct-v2 .wg-topbar ul.v2-console>li.v2-c-acc>a>span.avatar img{display:block; width:100%!important; height:100%!important; object-fit:cover}
+html.ct-v2 .wg-topbar .menuwrap>ul.v2-idc-ul{display:flex!important; align-items:center; order:20!important; margin:0 0 0 10px!important; padding:0!important; list-style:none; flex:none}
+html.ct-v2 .wg-topbar .menuwrap>ul.v2-idc-ul>li.v2-idc-li{margin:0!important}
+html.ct-v2 .wg-topbar .al-brand-name{display:flex!important; align-items:baseline!important; gap:8px}
+html.ct-v2 .wg-topbar .al-brand-name small{align-self:baseline!important; margin:0 0 0 4px!important; transform:none!important}
+
+/* =====================================================================
+   v10.1 - le sezioni di gioco stanno nell'altezza della finestra
+   ===================================================================== */
+.v2-citta, .v2-trama, .v2-plan{padding-top:34px!important; padding-bottom:16px!important}
+.v2-citta .v2-h.is-row, .v2-trama .v2-h.is-row, .v2-plan .v2-h.is-row{flex-wrap:nowrap; align-items:end; gap:40px; margin-bottom:18px!important}
+.v2-citta .v2-h>div, .v2-trama .v2-h>div, .v2-plan .v2-h>div{flex:1 1 auto; min-width:0}
+.v2-citta .v2-h>p, .v2-trama .v2-h>p, .v2-plan .v2-h>p{flex:0 1 400px; font-size:14px!important; line-height:1.55!important}
+.v2-trama .v2-h h2, .v2-plan .v2-h h2{font-size:clamp(26px,2.7vw,40px)!important}
+.v2-trama .ct-phases{margin:0 0 12px!important}
+.v2-trama .ct-phases p, .v2-trama .ct-phases small{font-size:12.5px!important; line-height:1.4!important}
+.v2-clock{padding:16px 18px!important; gap:8px!important; font-size:13px!important; line-height:1.5!important}
+.v2-clock svg{width:clamp(70px, 10vh, 112px)!important; height:clamp(70px, 10vh, 112px)!important}
+.v2-rose{max-width:min(600px, calc(100vh - 320px))!important}
+.v2-plan .v2-orrery svg{max-height:calc(100vh - 360px)!important}
+@media (max-width:900px){.v2-citta .v2-h.is-row, .v2-trama .v2-h.is-row, .v2-plan .v2-h.is-row{flex-wrap:wrap}}
+
+/* v10.1 - l'effetto della vocazione si vede tutto intorno alla carta */
+.ct-fxw{width:180%; opacity:1}
+.ct-fx path, .ct-fx circle, .ct-fx rect{vector-effect:none}
+/* nella testata della discussione bastano titolo e sottotitolo: numeri e Rispondi stanno nella barra */
+html.ct-v2 .v2-phero[data-type="topic"] .v2-pstat, html.ct-v2 .v2-phero[data-type="topic"] .v2-cta{display:none!important}
+.ct-booth .ct-mood.n6 a:first-child img, .ct-booth .ct-mood.n7 a:first-child img, .ct-booth .ct-mood.n8 a:first-child img, .ct-booth .ct-mood.n9 a:first-child img{position:absolute; inset:0; width:100%; height:100%}
+.ct-booth .ct-mood a{min-height:0}
+
+/* v10.1 - il modulo: etichette larghe, barra degli strumenti allineata */
+html.ct-v2 body#send ul.list>li>.Sub.Item{width:auto!important; float:none!important; margin:0!important}
+html.ct-v2 body#send ul.list>li.Item{grid-template-columns:minmax(0,1fr)!important}
+html.ct-v2 body#send .top-editor, html.ct-v2 body#send .bottom-editor{width:100%!important; text-align:left!important; margin:0!important}
