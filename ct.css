@@ -6181,3 +6181,8 @@ html.ct-v2 .v2-rose{flex:none}
 /* "Ti potrebbero interessare": velato di viola, non di nero */
 #FFA-box{background:linear-gradient(160deg, rgba(122,95,214,.14), rgba(242,167,208,.06))!important; border-radius:26px}
 #FFA-box:hover, #FFA-box:focus-within{filter:none!important; opacity:1!important}
+html.ct-v2 #v2-ufficio, html.ct-v2 #v2-citta, html.ct-v2 #v2-trama, html.ct-v2 #v2-board, html.ct-v2 #v2-planetario, html.ct-v2 #v2-fuori, html.ct-v2 #al-registry{scroll-margin-top:96px}
+html.ct-v2 .v2-ci-grid{grid-template-columns:minmax(0,1fr) minmax(0,480px)!important}
+html.ct-v2 .v2-ci-grid>.v2-dcard{width:100%!important; max-width:none!important; justify-self:stretch!important; box-sizing:border-box}
+html.ct-v2 .v2-ci-grid>.v2-rose{justify-self:center}
+@media (max-width:980px){html.ct-v2 .v2-ci-grid{grid-template-columns:1fr!important}}

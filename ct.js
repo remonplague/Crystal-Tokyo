@@ -11234,11 +11234,12 @@ var WG_CONFIG = {
   function railV2() {
     var nav = $("#al-rail");
     if (!nav || nav.getAttribute("data-v2")) return;
+    if (HOME && !$(".v2-hero")) return;
     nav.setAttribute("data-v2", "1");
     $$(".al-rail-up, .al-rail-jump", nav).forEach(function (b) {
       b.parentNode.removeChild(b);
     });
-    var home = H.classList.contains("v2-home"),
+    var home = HOME,
       targets = [];
     JUMP.forEach(function (j) {
       var el = d.getElementById(j[0]);
