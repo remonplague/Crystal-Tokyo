@@ -6089,7 +6089,7 @@ html.ct-v2 .wg-topbar .al-brand-name small{align-self:baseline!important; margin
 @media (max-width:900px){.v2-citta .v2-h.is-row, .v2-trama .v2-h.is-row, .v2-plan .v2-h.is-row{flex-wrap:wrap}}
 
 /* v10.1 - l'effetto della vocazione si vede tutto intorno alla carta */
-.ct-fxw{width:180%; opacity:1}
+.ct-fxw{width:160%; opacity:1}
 .ct-fx path, .ct-fx circle, .ct-fx rect{vector-effect:none}
 /* nella testata della discussione bastano titolo e sottotitolo: numeri e Rispondi stanno nella barra */
 html.ct-v2 .v2-phero[data-type="topic"] .v2-pstat, html.ct-v2 .v2-phero[data-type="topic"] .v2-cta{display:none!important}
@@ -6100,3 +6100,16 @@ html.ct-v2 .v2-phero[data-type="topic"] .v2-pstat, html.ct-v2 .v2-phero[data-typ
 html.ct-v2 body#send ul.list>li>.Sub.Item{width:auto!important; float:none!important; margin:0!important}
 html.ct-v2 body#send ul.list>li.Item{grid-template-columns:minmax(0,1fr)!important}
 html.ct-v2 body#send .top-editor, html.ct-v2 body#send .bottom-editor{width:100%!important; text-align:left!important; margin:0!important}
+/* v10.2 - le icone della capsula: tonde da 36px, piu' forti delle regole del motore */
+html.ct-v2 body .wg-topbar.wg-topbar .menuwrap>ul.v2-console.v2-console>li.v2-c>a{width:36px!important; height:36px!important; min-height:0!important; max-height:36px!important; line-height:36px!important; padding:0!important; margin:0!important}
+html.ct-v2 body .wg-topbar.wg-topbar .menuwrap>ul.v2-console.v2-console{align-self:center!important; height:auto!important; max-height:52px; margin-top:0!important; margin-bottom:0!important}
+html.ct-v2 body .wg-topbar.wg-topbar .menuwrap>ul.v2-console.v2-console>li{height:auto!important; min-height:0!important; align-self:center!important}
+html.ct-v2 body .wg-topbar .v2-idc-f, html.ct-v2 body .wg-topbar .v2-idc-b{display:flex!important; align-items:center; gap:12px!important}
+html.ct-v2 body .wg-topbar .v2-idc-pic{flex:none!important}
+html.ct-v2 .wg-topbar .v2-gem svg{z-index:1; width:34px; height:34px; margin:-17px 0 0 -17px}
+/* v10.2 - la carta senza foto ha la stessa misura delle altre */
+html.ct-v2 .ct-card.is-none{display:block!important; height:auto!important; min-height:0!important; aspect-ratio:auto!important; padding:0!important; background:none!important}
+html.ct-v2 .ct-card.is-none .ct-card-in{display:block!important; width:100%!important; aspect-ratio:5/7!important; height:auto!important}
+html.ct-v2 .ct-card.is-none .ct-card-in>i{position:absolute; inset:5px; display:grid!important; place-items:center; height:auto!important; font:800 150px/1 var(--f-display)!important}
+html.ct-v2 .ct-card.is-none .ct-card-in>i::after{content:'\2726'; position:absolute; top:16px; left:18px; font:400 16px/1 var(--f-display); color:inherit; opacity:.7}
+html.ct-v2 body#send form[name=REPLIER] .top-editor select{width:auto!important; min-height:32px!important; height:32px!important; padding:0 30px 0 12px!important; margin:0 4px 6px 0!important; border-radius:999px!important; font:600 12px/1 var(--f-display)!important}
