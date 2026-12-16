@@ -11956,11 +11956,12 @@ var WG_CONFIG = {
         m = +c.getAttribute("data-m") || 8,
         st = 360 / m,
         p = "";
-      for (var i = 0; i < m; i++) p += '<path class="' + (i < v ? "on" : "off") + '" d="' + wedge(16, 54, i * st + 3, (i + 1) * st - 3) + '"/>';
+      var gid = "v2iri" + (clocks.n = (clocks.n || 0) + 1);
+      for (var i = 0; i < m; i++) p += '<path class="' + (i < v ? "on" : "off") + '" d="' + wedge(16, 54, i * st + 3, (i + 1) * st - 3) + '"' + (i < v ? ' style="fill:url(#' + gid + ')"' : "") + "/>";
       var desc = c.innerHTML;
       c.classList.add("foil");
       c.innerHTML =
-        '<svg viewBox="0 0 120 120" role="img" aria-label="' + esc(c.getAttribute("data-n")) + ": " + v + " su " + m + '"><defs><linearGradient id="v2iri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2df"/><stop offset=".3" stop-color="#d4c3ff"/><stop offset=".55" stop-color="#a9d6ff"/><stop offset=".78" stop-color="#b6f3e6"/><stop offset="1" stop-color="#ffe2bd"/></linearGradient></defs>' + p + "</svg>" +
+        '<svg viewBox="0 0 120 120" role="img" aria-label="' + esc(c.getAttribute("data-n")) + ": " + v + " su " + m + '"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2df"/><stop offset=".3" stop-color="#d4c3ff"/><stop offset=".55" stop-color="#a9d6ff"/><stop offset=".78" stop-color="#b6f3e6"/><stop offset="1" stop-color="#ffe2bd"/></linearGradient></defs>' + p + "</svg>" +
         '<div><span class="v">' + v + " su " + m + "</span><h3>" + esc(c.getAttribute("data-n")) + "</h3></div><p>" + desc + "</p>" +
         (c.getAttribute("data-l") ? '<span class="last">Ultimo scatto: ' + esc(c.getAttribute("data-l")) + "</span>" : "");
     });
@@ -12339,7 +12340,10 @@ var WG_CONFIG = {
     if (H.classList.contains("v2-home") || H.classList.contains("v2-district") || $(".v2-phero")) return;
     var cont = $(".container");
     if (!cont || !B.id) return;
-    if (B.id === "profile") return;
+    if (B.id === "profile") {
+      H.classList.add("v2-inner", "v2-t-profile");
+      return;
+    }
     var type = B.id === "topic" ? "topic" : B.id === "forum" ? "forum" : "page";
     if (type === "forum" && QUART[FID]) return;
     /* aspetta che il motore abbia finito (testata della sezione, barra dei post), al massimo 3 secondi */
@@ -12497,6 +12501,16 @@ var WG_CONFIG = {
       });
     }, 4000);
   }
+  /* ---------- nelle sezioni: niente matite orfane. In alto c'e' gia' il bottone della testata, in fondo una pillola con il nome ---------- */
+  function secButtons() {
+    if (B.id !== "forum") return;
+    $$(".navsub.bottom .buttons a.wg-btn").forEach(function (a) {
+      if ($(".v2-tb-t", a)) return;
+      a.insertAdjacentHTML("beforeend", '<span class="v2-tb-t">Nuova discussione</span>');
+      a.classList.add("v2-newt");
+    });
+  }
+
   /* ---------- in una discussione, una sola barra: torna, i numeri (al passaggio), segui, rispondi ---------- */
   function tbar() {
     if (B.id !== "topic" || $(".v2-tbar")) return;
@@ -12559,7 +12573,7 @@ var WG_CONFIG = {
     if (!hero) return;
     hero.insertAdjacentHTML(
       "afterend",
-      '<section class="v2-origini ct-peoples" aria-label="Le origini di Crystal Tokyo"><header class="v2-h is-row"><div><span class="k"><b data-ct-total="1">0</b> PERSONAGGI NEL REGISTRO DELLE STELLE</span><h2>Le origini</h2></div><p>Senshi, Cristallini, Lunariani, Mau, Esuli e Incrinati: chi vive sotto la Cupola, contato uno per uno.</p></header><div class="ct-census" data-ct-census="1"></div></section>',
+      '<section class="v2-origini ct-peoples" aria-label="Le origini di Crystal Tokyo"><header class="v2-h is-row"><div><span class="k"><b data-ct-total="1">&hellip;</b> PERSONAGGI NEL REGISTRO DELLE STELLE</span><h2>Le origini</h2></div><p>Senshi, Cristallini, Lunariani, Mau, Esuli e Incrinati: chi vive sotto la Cupola, contato uno per uno.</p></header><div class="ct-census" data-ct-census="1"></div></section>',
     );
     if (window.CT_CENSUS) window.CT_CENSUS();
   }
@@ -12681,6 +12695,7 @@ var WG_CONFIG = {
       district();
       inner();
       tbar();
+      secButtons();
       origini();
       credits();
       ondine();
