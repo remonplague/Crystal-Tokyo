@@ -6206,3 +6206,41 @@ html.ct-v2 .ct-cover .ct-card-astro{display:none!important}
 html.wg-light .ct-brooch svg{filter:drop-shadow(0 10px 16px rgba(70,50,110,.3)) drop-shadow(0 0 14px color-mix(in srgb, var(--gem) 45%, transparent))}
 @media (prefers-reduced-motion:reduce){.ct-brooch *{animation:none!important}}
 @media (max-width:760px){.ct-brooch{float:none; margin:0 auto 14px!important}}
+
+/* =====================================================================
+   v10.7 - IL PANNELLO DI NAVIGAZIONE: una piccola costellazione
+   ===================================================================== */
+html.ct-v2 body #al-rail.al-rail{right:26px!important; gap:16px!important; padding:0!important; background:none!important; box-shadow:none!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important; overflow:visible}
+html.ct-v2 body #al-rail.al-rail::before, html.ct-v2 body #al-rail.al-rail::after{content:''!important; display:block!important; position:absolute; left:50%; top:11px; width:1px; margin-left:-.5px; pointer-events:none}
+html.ct-v2 body #al-rail.al-rail::before{bottom:11px; background:linear-gradient(180deg, rgba(212,195,255,.45), rgba(212,195,255,.12))}
+html.ct-v2 body #al-rail.al-rail::after{height:calc((100% - 22px) * var(--p, 0)); background:linear-gradient(180deg,#ffc2df,#d4c3ff 40%,#a9d6ff 70%,#b6f3e6); box-shadow:0 0 8px rgba(212,195,255,.8); transition:height .6s cubic-bezier(.2,.8,.2,1)}
+html.ct-v2 body #al-rail .al-rail-btn{position:relative; z-index:1; width:22px!important; height:22px!important; padding:0!important; border:0!important; border-radius:50%!important; background:none!important; box-shadow:none!important; color:#d4c3ff!important; display:grid!important; place-items:center; cursor:pointer}
+html.ct-v2 body #al-rail .al-rail-btn>span{display:none!important}
+/* ogni tappa e' una stella a quattro punte; quella dove sei e' grande e accesa */
+html.ct-v2 body #al-rail .v2-jump::before{content:''!important; display:block!important; width:11px; height:11px; background:currentColor; clip-path:none!important; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'/%3E%3C/svg%3E") center/contain no-repeat; opacity:.55; transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .3s, filter .3s}
+html.ct-v2 body #al-rail .v2-jump.is-past::before{opacity:.9; color:#ffc2df}
+html.ct-v2 body #al-rail .v2-jump:hover::before{opacity:1; transform:scale(1.5) rotate(45deg)}
+html.ct-v2 body #al-rail .v2-jump.is-on::before{opacity:1; transform:scale(1.9); background:linear-gradient(135deg,#ffc2df,#d4c3ff 40%,#a9d6ff 70%,#b6f3e6); filter:drop-shadow(0 0 6px rgba(255,194,223,.9)); animation:ctrail-tw 2.8s ease-in-out infinite}
+@keyframes ctrail-tw{0%,100%{transform:scale(1.9) rotate(0)}50%{transform:scale(2.15) rotate(45deg)}}
+/* la casa: una falce di luna */
+html.ct-v2 body #al-rail .al-rail-home{width:26px!important; height:26px!important; margin-bottom:4px; color:#fff!important; background:radial-gradient(circle at 35% 30%, #fff, #e8dcff 55%, #b9a6f0)!important; box-shadow:0 0 0 3px rgba(212,195,255,.18), 0 0 18px rgba(212,195,255,.55)!important}
+html.ct-v2 body #al-rail .al-rail-home svg{width:15px; height:15px; fill:#3a2856; stroke:none}
+/* l'etichetta: numero e nome, in una pillola di vetro */
+html.ct-v2 body #al-rail .al-rail-btn[data-tip]::after{content:attr(data-n) "  " attr(data-tip)!important; right:calc(100% + 14px)!important; padding:7px 13px 7px 11px!important; font:400 11px/1 var(--f-title)!important; letter-spacing:.1em!important; text-transform:uppercase; color:#efeaf8!important; background:linear-gradient(120deg, rgba(255,255,255,.1), rgba(255,255,255,.03)), rgba(16,13,26,.88)!important; box-shadow:inset 0 0 0 1px rgba(212,195,255,.28), 0 12px 26px -14px #000!important; white-space:pre}
+html.ct-v2 body #al-rail .al-rail-btn.is-on:not(:hover)[data-tip]::after{opacity:0!important}
+html.ct-v2 body #al-rail:hover .al-rail-btn.is-on:not(:hover)[data-tip]::after{opacity:0!important}
+/* Perla */
+html.ct-v2.wg-light body #al-rail .al-rail-btn{color:#8a6fd0!important}
+html.ct-v2.wg-light body #al-rail.al-rail::before{background:linear-gradient(180deg, rgba(122,95,214,.4), rgba(122,95,214,.1))}
+html.ct-v2.wg-light body #al-rail .v2-jump.is-past::before{color:#d06aa0}
+html.ct-v2.wg-light body #al-rail .al-rail-btn[data-tip]::after{color:#2a2038!important; background:rgba(255,255,255,.96)!important; box-shadow:inset 0 0 0 1px rgba(122,95,214,.22), 0 12px 26px -14px rgba(70,50,110,.5)!important}
+@media (prefers-reduced-motion:reduce){html.ct-v2 body #al-rail .v2-jump.is-on::before{animation:none}}
+
+/* la spilla: in alto a destra della copertina, senza spingere i dati; la didascalia compare al passaggio */
+.ct-brooch{float:none!important; position:absolute!important; top:-20px; right:-18px; z-index:3; width:124px!important; margin:0!important; shape-outside:none}
+.ct-brooch svg{width:124px!important; height:130px!important}
+.ct-brooch figcaption{position:absolute; top:100%; right:50%; transform:translate(50%,4px); width:max-content; max-width:240px; padding:8px 12px; border-radius:14px; background:rgba(16,13,26,.92); box-shadow:inset 0 0 0 1px rgba(212,195,255,.28), 0 12px 26px -14px #000; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s}
+.ct-brooch:hover figcaption{opacity:1; transform:translate(50%,0)}
+html.wg-light .ct-brooch figcaption{background:#fff; box-shadow:inset 0 0 0 1px rgba(122,95,214,.22), 0 12px 26px -14px rgba(70,50,110,.5)}
+html.ct-v2 .ct-ds .ex-ds-id>.ex-ds-k, html.ct-v2 .ct-ds .ex-ds-id>h2, html.ct-v2 .ct-ds .ex-ds-id>.ex-ds-alias{padding-right:132px}
+@media (max-width:760px){.ct-brooch{position:static!important; margin:0 auto 12px!important}.ct-brooch figcaption{position:static; opacity:1; transform:none; margin:4px auto 0; background:none; box-shadow:none}html.ct-v2 .ct-ds .ex-ds-id>.ex-ds-k, html.ct-v2 .ct-ds .ex-ds-id>h2, html.ct-v2 .ct-ds .ex-ds-id>.ex-ds-alias{padding-right:0}}

@@ -11268,6 +11268,7 @@ var WG_CONFIG = {
       var b = d.createElement(tag);
       b.className = "al-rail-btn v2-jump";
       b.setAttribute("data-tip", j[1]);
+      b.setAttribute("data-n", j[2]);
       b.setAttribute("aria-label", j[1]);
       if (home) {
         b.type = "button";
@@ -11278,6 +11279,11 @@ var WG_CONFIG = {
       nav.appendChild(b);
     });
     nav.classList.add("v2-rail");
+    var hm = $(".al-rail-home", nav);
+    if (hm) {
+      hm.setAttribute("data-n", "\u263e");
+      hm.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.3A7 7 0 0 1 15.5 3.5z"/></svg>';
+    }
     if (!home) return;
     nav.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest(".v2-jump") : null;
@@ -11291,10 +11297,13 @@ var WG_CONFIG = {
         function (es) {
           es.forEach(function (en) {
             var i = targets.indexOf(en.target);
-            if (i > -1 && en.isIntersecting)
+            if (i > -1 && en.isIntersecting) {
               btns.forEach(function (x, k) {
                 x.classList.toggle("is-on", k === i);
+                x.classList.toggle("is-past", k < i);
               });
+              nav.style.setProperty("--p", ((i + 1) / btns.length).toFixed(3));
+            }
           });
         },
         { rootMargin: "-40% 0px -55% 0px" },
