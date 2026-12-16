@@ -6089,7 +6089,7 @@ html.ct-v2 .wg-topbar .al-brand-name small{align-self:baseline!important; margin
 @media (max-width:900px){.v2-citta .v2-h.is-row, .v2-trama .v2-h.is-row, .v2-plan .v2-h.is-row{flex-wrap:wrap}}
 
 /* v10.1 - l'effetto della vocazione si vede tutto intorno alla carta */
-.ct-fxw{width:160%; opacity:1}
+.ct-fxw{width:142%; opacity:1}
 .ct-fx path, .ct-fx circle, .ct-fx rect{vector-effect:none}
 /* nella testata della discussione bastano titolo e sottotitolo: numeri e Rispondi stanno nella barra */
 html.ct-v2 .v2-phero[data-type="topic"] .v2-pstat, html.ct-v2 .v2-phero[data-type="topic"] .v2-cta{display:none!important}
@@ -6113,3 +6113,24 @@ html.ct-v2 .ct-card.is-none .ct-card-in{display:block!important; width:100%!impo
 html.ct-v2 .ct-card.is-none .ct-card-in>i{position:absolute; inset:5px; display:grid!important; place-items:center; height:auto!important; font:800 150px/1 var(--f-display)!important}
 html.ct-v2 .ct-card.is-none .ct-card-in>i::after{content:'\2726'; position:absolute; top:16px; left:18px; font:400 16px/1 var(--f-display); color:inherit; opacity:.7}
 html.ct-v2 body#send form[name=REPLIER] .top-editor select{width:auto!important; min-height:32px!important; height:32px!important; padding:0 30px 0 12px!important; margin:0 4px 6px 0!important; border-radius:999px!important; font:600 12px/1 var(--f-display)!important}
+/* l'effetto resta dietro ai dati della scheda */
+html.ct-v2 .ct-cover>.ex-ds-id{position:relative; z-index:2}
+html.ct-v2 .ct-cover>.ct-card{z-index:1}
+
+/* =====================================================================
+   v10.3 - LA COPERTINA DELLA SCHEDA: i dati a destra stanno nell'altezza della carta
+   ===================================================================== */
+html.ct-v2 .ct-ds .ex-ds-cover{align-items:center; gap:46px; padding:40px 44px!important}
+html.ct-v2 .ct-ds .ex-ds-cover>.ct-card{align-self:center!important}
+html.ct-v2 .ct-ds .ex-ds-id .ex-ds-k{margin-bottom:12px!important}
+html.ct-v2 .ct-ds .ex-ds-id h2{font-size:clamp(34px, 3.7vw, 52px)!important}
+html.ct-v2 .ct-ds .ex-ds-id .ex-ds-alias{margin:10px 0 0!important; font:400 12.5px/1.55 var(--f-title)!important; font-style:normal!important; letter-spacing:.14em!important; text-transform:uppercase}
+html.ct-v2 .ct-ds .ex-ds-id blockquote{margin:16px 0 0!important; padding:11px 16px 11px 18px!important; font-size:17px!important; line-height:1.45!important}
+html.ct-v2 .ct-ds .ex-ds-id .ex-ds-data{grid-template-columns:repeat(3, minmax(0,1fr))!important; gap:0 20px!important; margin:16px 0 0!important}
+html.ct-v2 .ct-ds .ex-ds-id .ex-ds-data>div{display:block!important; padding:8px 0 7px!important}
+html.ct-v2 .ct-ds .ex-ds-id .ex-ds-data dt{display:block; margin:0 0 3px!important; font-size:9px!important}
+html.ct-v2 .ct-ds .ex-ds-id .ex-ds-data dd{font-size:13.5px!important; line-height:1.35!important}
+@media (max-width:1100px){html.ct-v2 .ct-ds .ex-ds-id .ex-ds-data{grid-template-columns:repeat(2, minmax(0,1fr))!important}}
+@media (max-width:760px){html.ct-v2 .ct-ds .ex-ds-id .ex-ds-data{grid-template-columns:1fr!important}}
+/* Perla: niente ombra bianca sotto le parole iridescenti, se no diventano bianche */
+html.ct-v2.wg-light .v2-h h2 em, html.ct-v2.wg-light .v2-title h1 .b, html.ct-v2.wg-light .v2-phero h1 em, html.ct-v2.wg-light .ct-ds .ex-ds-id h2{text-shadow:none!important}
