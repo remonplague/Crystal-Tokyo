@@ -5080,7 +5080,7 @@ html.ct-mirror .v2-mline{display:block!important}
 /* =====================================================================
    HOMEPAGE
    ===================================================================== */
-html.v2-home .container>ul.board.List, html.v2-home #al-rail{display:none!important}
+html.v2-home .container>ul.board.List{display:none!important}
 html.v2-home .container>table{margin:0!important; width:100%!important; table-layout:fixed}
 html.v2-home body, html.v2-district body{overflow-x:clip}
 html.v2-home .container, html.v2-district .container{border:0!important; box-shadow:none!important; background:none!important}
@@ -5797,10 +5797,10 @@ html.ct-v2 .ct-btn.is-main::before{content:'\2726'; font-size:13px; margin-right
 @keyframes v2-drip{to{top:110%}}
 .v2-down:hover span{color:#fff}
 /* il notiziario si aggancia sotto la barra e ti segue per tutta la homepage */
-html.v2-home .v2-chan{position:sticky; top:80px; z-index:40; transition:box-shadow .4s}
-html.v2-home.v2-past .v2-chan{box-shadow:0 14px 30px -18px #000}
-html.ct-v2.ct-scrolled body .wg-topbar::before{inset:0 0 0 0!important; height:auto!important; background:rgba(7,6,12,.97)!important; box-shadow:0 1px 0 rgba(255,255,255,.06)}
-html.ct-v2.ct-scrolled.wg-light body .wg-topbar::before{background:rgba(250,247,252,.97)!important; box-shadow:0 1px 0 rgba(90,64,130,.1)}
+html.v2-home .v2-chan{position:relative; z-index:2}
+
+
+
 html.v2-home body .wg-topbar{transition:none}
 /* le sezioni entrano in scena */
 html.v2-rv [data-rv]{opacity:0; transform:translate3d(0,26px,0); transition:opacity .8s cubic-bezier(.2,.7,.1,1), transform .8s cubic-bezier(.2,.7,.1,1)}
@@ -5892,7 +5892,7 @@ html.ct-v2 .v2-notices .ct-quick, html.ct-v2 nav.ct-quick.v2-quick{position:stat
 html.wg-light .v2-cr-word text{stroke-width:2; opacity:1}
 html.wg-light .v2-cr-cols .k, html.wg-light .v2-cr-sign em{color:#a83369}
 /* "Ti potrebbero interessare": piu' discreto, si accende solo sotto il puntatore */
-#FFA-box{filter:grayscale(1) contrast(.9); opacity:.42; transition:filter .4s, opacity .4s}
+#FFA-box{filter:grayscale(1) sepia(1) hue-rotate(218deg) saturate(2.2) brightness(.78) contrast(.92); opacity:.6; transition:filter .4s, opacity .4s}
 #FFA-box:hover, #FFA-box:focus-within{filter:none; opacity:1}
 
 /* =====================================================================
@@ -6065,8 +6065,6 @@ html.wg-light .ct-fxw{opacity:.95; filter:none}
 .ct-booth-st.s3{right:24%; bottom:-12px; font-size:20px; color:#dff1ff; text-shadow:0 0 10px rgba(169,214,255,.9), 0 2px 0 #7fb6e6}
 
 /* v10.1: l'avatare dell'account resta visibile; la tessera ha la sua lista, fuori dalla capsula */
-html.ct-v2 .wg-topbar ul.v2-console>li.v2-c-acc>a>span.avatar{display:block!important; position:static!important; width:36px!important; height:36px!important; margin:0!important; border-radius:50%!important; overflow:hidden; box-shadow:0 0 0 2px rgba(255,194,223,.5)}
-html.ct-v2 .wg-topbar ul.v2-console>li.v2-c-acc>a>span.avatar img{display:block; width:100%!important; height:100%!important; object-fit:cover}
 html.ct-v2 .wg-topbar .menuwrap>ul.v2-idc-ul{display:flex!important; align-items:center; order:20!important; margin:0 0 0 10px!important; padding:0!important; list-style:none; flex:none}
 html.ct-v2 .wg-topbar .menuwrap>ul.v2-idc-ul>li.v2-idc-li{margin:0!important}
 html.ct-v2 .wg-topbar .al-brand-name{display:flex!important; align-items:baseline!important; gap:8px}
@@ -6134,3 +6132,52 @@ html.ct-v2 .ct-ds .ex-ds-id .ex-ds-data dd{font-size:13.5px!important; line-heig
 @media (max-width:760px){html.ct-v2 .ct-ds .ex-ds-id .ex-ds-data{grid-template-columns:1fr!important}}
 /* Perla: niente ombra bianca sotto le parole iridescenti, se no diventano bianche */
 html.ct-v2.wg-light .v2-h h2 em, html.ct-v2.wg-light .v2-title h1 .b, html.ct-v2.wg-light .v2-phero h1 em, html.ct-v2.wg-light .ct-ds .ex-ds-id h2{text-shadow:none!important}
+
+
+/* =====================================================================
+   v10.4 - capsula solo icone, pannello di navigazione, niente "torna su"
+   ===================================================================== */
+html.ct-v2 body .wg-topbar::before{opacity:0!important}
+/* la ricerca: una lente che apre lo script (Ctrl K), il modulo di ForumFree resta nascosto */
+html.ct-v2 body .wg-topbar ul.v2-console>li.v2-c-search form{position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip:rect(0 0 0 0)!important; opacity:0!important; pointer-events:none!important}
+html.ct-v2 body .wg-topbar ul.v2-console>li.v2-c-search{margin-right:0!important}
+html.ct-v2 .v2-c-sbtn{display:grid; place-items:center; width:36px; height:36px; padding:0; border:0; border-radius:50%; background:none; color:#e9e4f2; cursor:pointer; transition:background .2s}
+html.ct-v2 .v2-c-sbtn:hover{background:rgba(255,255,255,.1)}
+html.ct-v2 .v2-c-sbtn::before{content:''; width:18px; height:18px; background:currentColor; -webkit-mask:var(--ico) center/contain no-repeat; mask:var(--ico) center/contain no-repeat}
+html.ct-v2.wg-light .v2-c-sbtn{color:#3a2d4f}
+html.ct-v2.wg-light .v2-c-sbtn:hover{background:rgba(90,64,130,.08)}
+.v2-c-search{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 20 20'/%3E%3C/svg%3E")}
+/* l'account: un'icona, niente avatare */
+.v2-c-acc{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.5' r='4'/%3E%3Cpath d='M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5'/%3E%3C/svg%3E")}
+html.ct-v2 body .wg-topbar ul.v2-console>li.v2-c-acc>a>span, html.ct-v2 body .wg-topbar ul.v2-console>li.v2-c-acc>a>img{display:none!important}
+html.ct-v2 body .wg-topbar.wg-topbar ul.v2-console>li.v2-c-acc>a::before{content:''!important; display:block!important; width:18px; height:18px; background:currentColor; -webkit-mask:var(--ico) center/contain no-repeat; mask:var(--ico) center/contain no-repeat}
+/* il "torna su" di ForumFree non serve piu' */
+#f_up, a.UP, html.ct-v2 .al-rail-up{display:none!important}
+/* il pannello di navigazione a destra: a meta' altezza, lontano dal Comunicatore */
+html.ct-v2 body #al-rail.al-rail{right:16px!important; top:50%!important; bottom:auto!important; transform:translateY(-50%)!important; gap:6px!important; padding:10px 6px!important; border:0!important; border-radius:999px!important; z-index:60}
+html.ct-v2 body #al-rail .al-rail-btn{width:34px!important; height:34px!important; border-radius:50%!important}
+html.ct-v2 body #al-rail .v2-jump span{font:400 10.5px/1 var(--f-title)!important}
+html.ct-v2 body #al-rail .al-rail-btn[data-tip]::after{content:attr(data-tip); position:absolute; right:calc(100% + 12px); top:50%; transform:translate(6px,-50%); padding:7px 12px; border-radius:999px; white-space:nowrap; font:600 12px/1 var(--f-display); letter-spacing:0; color:#1b1020; background:linear-gradient(115deg,#ffc2df,#d4c3ff 35%,#a9d6ff 65%,#b6f3e6); box-shadow:0 10px 24px -12px rgba(0,0,0,.6); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s}
+html.ct-v2 body #al-rail .al-rail-btn[data-tip]:hover::after, html.ct-v2 body #al-rail .al-rail-btn.is-on[data-tip]::after{opacity:1; transform:translate(0,-50%)}
+html.ct-v2 body #al-rail .al-rail-btn.is-on:not(:hover)[data-tip]::after{opacity:.0}
+html.ct-v2 body #al-rail .al-rail-btn::before{content:none!important}
+@media (max-width:900px){html.ct-v2 body #al-rail.al-rail{display:none!important}}
+/* ultimi messaggi: due riquadri uguali, senza "Stelle accese" */
+html.ct-v2 .v2-board{grid-template-columns:repeat(2, minmax(0,1fr))!important; align-items:stretch!important}
+html.ct-v2 .v2-board>.v2-pager, html.ct-v2 .v2-board>.v2-air{height:auto!important; min-height:0!important}
+html.ct-v2 .v2-air .v2-people{display:none!important}
+html.ct-v2 .v2-air{display:flex!important; flex-direction:column}
+html.ct-v2 .v2-air>.ct-latest{flex:1 1 auto; min-height:0}
+@media (max-width:900px){html.ct-v2 .v2-board{grid-template-columns:1fr!important}}
+/* la Rosa: la scheda del quartiere ha sempre la stessa misura, la foto pure: la cupola non salta piu' */
+html.ct-v2 .v2-ci-grid{align-items:center!important}
+html.ct-v2 .v2-dcard{height:clamp(470px, calc(100vh - 250px), 590px)!important; min-height:0!important; max-height:none!important; display:flex!important; flex-direction:column; overflow:hidden}
+html.ct-v2 .v2-dcard .v2-dph{flex:none!important; height:clamp(140px, 21vh, 200px)!important}
+html.ct-v2 .v2-dcard .v2-dbd{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
+html.ct-v2 .v2-dcard .v2-dq{-webkit-line-clamp:2!important; display:-webkit-box!important; -webkit-box-orient:vertical; overflow:hidden}
+html.ct-v2 .v2-dcard .v2-chips{max-height:68px; overflow:hidden}
+html.ct-v2 .v2-dcard .v2-go{margin-top:auto!important; padding-top:12px}
+html.ct-v2 .v2-rose{flex:none}
+/* "Ti potrebbero interessare": velato di viola, non di nero */
+#FFA-box{background:linear-gradient(160deg, rgba(122,95,214,.14), rgba(242,167,208,.06))!important; border-radius:26px}
+#FFA-box:hover, #FFA-box:focus-within{filter:none!important; opacity:1!important}

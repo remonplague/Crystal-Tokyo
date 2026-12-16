@@ -3282,6 +3282,7 @@ var WG_CONFIG = {
       d.documentElement.classList.remove("wg-fn-open");
     }
     function buildFastNav() {
+      window.CT_FN = fnOpen;
       d.addEventListener("keydown", function (e) {
         var tag = (e.target && e.target.tagName) || "",
           typing = /input|textarea|select/i.test(tag) || (e.target && e.target.isContentEditable);
@@ -11140,6 +11141,7 @@ var WG_CONFIG = {
     if (sm && sm.textContent !== "3027") sm.textContent = "3027";
     console_(bar);
     idcPlace();
+    railV2();
     var cp = $(".ct-cp-btn", bar);
     /* la Spilla: il nome e la forma di una spilla di trasformazione (non piu' "Compact") */
     if (cp) {
@@ -11203,7 +11205,92 @@ var WG_CONFIG = {
       ul.appendChild(p[0]);
     });
     if (ul.parentNode !== mw) mw.appendChild(ul);
+    /* la ricerca e l'account: solo icone. La lente apre la ricerca dello script (Ctrl K) */
+    var sl = $(":scope > li.v2-c-search", ul);
+    if (sl && !$(".v2-c-sbtn", sl)) {
+      sl.insertAdjacentHTML("afterbegin", '<button type="button" class="v2-c-sbtn" aria-label="Cerca nel forum (Ctrl K)" title="Cerca (Ctrl K)"></button>');
+      $(".v2-c-sbtn", sl).addEventListener("click", function (e) {
+        e.preventDefault();
+        if (window.CT_FN) window.CT_FN();
+        else d.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
+      });
+    }
+    var al = $(":scope > li.v2-c-acc > a", ul);
+    if (al && !al.getAttribute("aria-label")) {
+      al.setAttribute("aria-label", "Il tuo account");
+      al.setAttribute("title", "Il tuo account");
+    }
   }
+  /* ---------- a destra: il pannello di navigazione (al posto del "torna su") ---------- */
+  var JUMP = [
+    ["v2-ufficio", "Il notiziario", "01"],
+    ["v2-citta", "La citt\u00e0", "02"],
+    ["v2-trama", "La trama", "03"],
+    ["v2-board", "In onda", "04"],
+    ["v2-planetario", "Il Planetario", "05"],
+    ["v2-fuori", "Fuori orbita", "06"],
+    ["al-registry", "Il Registro", "\u2726"],
+  ];
+  function railV2() {
+    var nav = $("#al-rail");
+    if (!nav || nav.getAttribute("data-v2")) return;
+    nav.setAttribute("data-v2", "1");
+    $$(".al-rail-up, .al-rail-jump", nav).forEach(function (b) {
+      b.parentNode.removeChild(b);
+    });
+    var home = H.classList.contains("v2-home"),
+      targets = [];
+    JUMP.forEach(function (j) {
+      var el = d.getElementById(j[0]);
+      if (home && !el) return;
+      var tag = home ? "button" : "a";
+      var b = d.createElement(tag);
+      b.className = "al-rail-btn v2-jump";
+      b.setAttribute("data-tip", j[1]);
+      b.setAttribute("aria-label", j[1]);
+      if (home) {
+        b.type = "button";
+        b.setAttribute("data-t", j[0]);
+        targets.push(el);
+      } else b.href = "/#" + j[0];
+      b.innerHTML = "<span>" + j[2] + "</span>";
+      nav.appendChild(b);
+    });
+    nav.classList.add("v2-rail");
+    if (!home) return;
+    nav.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".v2-jump") : null;
+      if (!b) return;
+      var t = d.getElementById(b.getAttribute("data-t"));
+      if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 96, behavior: "smooth" });
+    });
+    if ("IntersectionObserver" in window) {
+      var btns = $$(".v2-jump", nav);
+      var io = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (en) {
+            var i = targets.indexOf(en.target);
+            if (i > -1 && en.isIntersecting)
+              btns.forEach(function (x, k) {
+                x.classList.toggle("is-on", k === i);
+              });
+          });
+        },
+        { rootMargin: "-40% 0px -55% 0px" },
+      );
+      targets.forEach(function (t) {
+        io.observe(t);
+      });
+    }
+    /* arrivando da un'altra pagina con #v2-..., si scende al punto giusto */
+    var hs = (location.hash || "").slice(1);
+    if (hs && d.getElementById(hs))
+      setTimeout(function () {
+        var t = d.getElementById(hs);
+        window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 96, behavior: "smooth" });
+      }, 350);
+  }
+
   /* la tessera sta fuori dalla console, ultima a destra */
   function idcPlace() {
     var li = $(".v2-idc-li"),
