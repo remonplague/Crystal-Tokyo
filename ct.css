@@ -6259,3 +6259,9 @@ html.ct-v2 .v2-ci-grid>.v2-rose{width:100%!important; max-width:min(640px, calc(
 .ct-brooch figcaption{right:0!important; left:auto!important; transform:translateY(4px)!important; text-align:right; max-width:260px}
 .ct-brooch:hover figcaption{transform:none!important}
 .ct-brooch:focus-visible figcaption{opacity:1; transform:none!important}.ct-brooch:focus{outline:none}
+
+/* v10.10 - nessun riquadro dietro la carta: bordo, velo e anello stanno sulla carta arrotondata */
+html.ct-v2 .ct-ds .ex-ds-cover>.ct-card{border:0!important; outline:0!important; border-radius:22px!important; background:none!important; box-shadow:none!important}
+html.ct-v2 .ct-ds .ex-ds-cover>.ct-card::after, html.ct-v2 .ct-ds .ex-ds-cover>.ct-card::before{content:none!important; display:none!important}
+html.ct-v2 .ct-ds.is-maggiore .ct-card-in{box-shadow:0 0 0 2px rgba(255,226,189,.9), 0 0 40px -6px rgba(255,210,160,.6), 0 30px 50px -24px rgba(0,0,0,.85)!important}
+html.ct-v2 .ct-ds.is-errante .ct-card-in{box-shadow:0 0 0 2px rgba(127,242,255,.75), 0 0 40px -6px rgba(127,242,255,.5), 0 30px 50px -24px rgba(0,0,0,.85)!important}
