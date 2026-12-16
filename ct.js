@@ -12955,7 +12955,7 @@ var WG_CONFIG = {
       top = o.astro || o.originName || "",
       sub = [o.originName, o.astro ? tl : "", o.rankName].filter(Boolean).join(" · ");
     return (
-      '<figure class="ct-brooch is-' + ok + " is-" + tier + '" style="--gem:' + gem + '" title="' + esc(sub) + '">' +
+      '<figure class="ct-brooch is-' + ok + " is-" + tier + '" style="--gem:' + gem + '" tabindex="0">' +
       '<svg viewBox="-80 -84 160 168" role="img" aria-label="' + esc(top + (sub ? ": " + sub : "")) + '">' + s + "</svg>" +
       "<figcaption><b>" + esc(top) + "</b><small>" + esc(sub) + "</small></figcaption></figure>"
     );

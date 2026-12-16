@@ -6251,3 +6251,11 @@ html.ct-v2 body #al-rail .v2-jump::before{width:15px!important; height:15px!impo
 html.ct-v2 body #al-rail .v2-jump.is-on::before{transform:scale(1.6)}
 @keyframes ctrail-tw{0%,100%{transform:scale(1.6) rotate(0)}50%{transform:scale(1.8) rotate(45deg)}}
 html.ct-v2 body #al-rail.al-rail{gap:14px!important}
+
+/* v10.9 - la Rosa riprende tutta la sua colonna */
+html.ct-v2 .v2-citta>.v2-ci-grid{width:100%!important; align-self:stretch!important}
+html.ct-v2 .v2-ci-grid>.v2-rose{width:100%!important; max-width:min(640px, calc(100vh - 230px))!important}
+/* la spilla: niente suggerimento del browser, e la didascalia resta dentro la copertina */
+.ct-brooch figcaption{right:0!important; left:auto!important; transform:translateY(4px)!important; text-align:right; max-width:260px}
+.ct-brooch:hover figcaption{transform:none!important}
+.ct-brooch:focus-visible figcaption{opacity:1; transform:none!important}.ct-brooch:focus{outline:none}
