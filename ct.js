@@ -2113,6 +2113,26 @@ var WG_CONFIG = {
         ai = astro ? AI(astro) : null,
         tier = astro && window.CT_TIER ? window.CT_TIER(astro) : "";
       var h = '<div class="al3-sheet av-sheet ex-ds ct-ds' + (tier === "maggiore" || tier === "errante" ? " is-" + tier : "") + '" style="--vc:' + v.c + '">';
+      /* la spilla di appartenenza: origine (forma), Astro (gemma), grandezza (metallo), rango (scintille) */
+      function brooch() {
+        if (!window.CT_BROOCH) return "";
+        var ok = (race && race.k) || (astro ? "senshi" : "altro"),
+          pop = (window.CT_POPOLI || []).filter(function (x) {
+            return x[0] === ok;
+          })[0],
+          lv = parseInt(c.anno, 10) || ["", "scintilla", "stella cadente", "stella fissa", "costellazione", "supernova"].indexOf(String(c.anno || "").trim().toLowerCase());
+        return window.CT_BROOCH({
+          origin: ok,
+          originName: (race && race.n) || "",
+          astro: astro ? (ai ? ai[0] : astro) : "",
+          astroKey: ai ? String(ai[0]).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "") : "",
+          glyph: ai ? ai[2] : "",
+          originGlyph: pop ? pop[4] : "",
+          tier: astro ? tier || "minore" : "minore",
+          rank: lv > 0 ? lv : 0,
+          rankName: grade,
+        });
+      }
       /* la copertina: la carta olografica a sinistra, i dati a destra */
       h +=
         '<header class="ex-ds-cover ct-cover"><figure class="ex-ds-pic ct-card' + (pic ? "" : " is-none") + '" data-ct-tilt="1">' + (window.CT_FX && v.k ? window.CT_FX(v.k) : "") +
@@ -2122,7 +2142,7 @@ var WG_CONFIG = {
         '<figcaption class="ct-card-n"><small>' + esc((race && race.n) || v.name || "Crystal Tokyo") + "</small><b>" + esc(c.alias || name.split(" ")[0]) + "</b><em>" + esc(astro ? (ai ? ai[0] : astro) : v.name || "") + "</em></figcaption>" +
         "</figure>";
       h +=
-        '<div class="ex-ds-id"><p class="ex-ds-k"><b>Registro delle Stelle</b><span>Carta n&deg; ' + num + "</span><span>Crystal Tokyo &middot; 3027</span>" + (side ? '<span class="ex-al is-' + side.k + '">' + esc(side.n) + "</span>" : "") + (tier === "maggiore" ? '<span class="ct-tier is-maggiore">Stella Maggiore</span>' : tier === "errante" ? '<span class="ct-tier is-errante">Stella Errante</span>' : "") + "</p>" +
+        '<div class="ex-ds-id">' + brooch() + '<p class="ex-ds-k"><b>Registro delle Stelle</b><span>Carta n&deg; ' + num + "</span><span>Crystal Tokyo &middot; 3027</span>" + (side ? '<span class="ex-al is-' + side.k + '">' + esc(side.n) + "</span>" : "") + (tier === "maggiore" ? '<span class="ct-tier is-maggiore">Stella Maggiore</span>' : tier === "errante" ? '<span class="ct-tier is-errante">Stella Errante</span>' : "") + "</p>" +
         "<h2>" + esc(name) + "</h2>" +
         '<p class="ex-ds-alias">' + esc([c.alias ? "“" + c.alias + "”" : "", v.name || c.villaggio, c.casata].filter(Boolean).join(" · ")) + "</p>" +
         (quote ? "<blockquote>" + esc(quote) + "</blockquote>" : "");
@@ -12811,4 +12831,125 @@ var WG_CONFIG = {
     return FX[k] ? '<span class="ct-fxw ct-fx-' + k + '" aria-hidden="true"><svg class="ct-fx" viewBox="-115 -115 230 230">' + FX[k]() + "</svg></span>" : "";
   };
   window.CT_FX_KEYS = Object.keys(FX);
+})();
+
+/* =====================================================================
+   CRYSTAL TOKYO - la spilla di appartenenza nella scheda.
+   La forma dice l'origine, la gemma l'Astro (o il simbolo dell'origine),
+   il metallo la grandezza della stella (argento, oro, opale), le scintille il rango.
+   ===================================================================== */
+(function () {
+  "use strict";
+  var N = 0;
+  var GEM = {
+    mercurio: "#7fc8ff", venere: "#ffc46b", terra: "#8fd9a8", luna: "#efe6ff", marte: "#ff7f8f", giove: "#8fe3a0",
+    saturno: "#b79cff", urano: "#8fa4ff", nettuno: "#6fe0d0", plutone: "#c47fa6", zenit: "#fff0a8", nadir: "#9a94e0",
+    azimut: "#9ff0ff", io: "#ffae7a", europa: "#a9d6ff", ganimede: "#f0c890", callisto: "#bdb3d6", titano: "#e8c88f",
+    encelado: "#dff6ff", tritone: "#9fd8ff", titania: "#d4c3ff", caronte: "#c8b8d8", eris: "#ffb0c8", sedna: "#ff9f9f",
+    haumea: "#f6d8ff", sirio: "#dfefff", vega: "#c8f0ff", antares: "#ff8f8f", polaris: "#fff6c8", algol: "#c8ffb0", cometa: "#b0fff0",
+  };
+  var ORI = { senshi: "#F2A7D0", cristallino: "#9FD0F5", lunariano: "#DCDDF0", mau: "#F1D59A", esule: "#B7A3F5", incrinato: "#8FE3D3" };
+  var METAL = {
+    minore: ["#ffffff", "#dcd9e6", "#9d98b4", "#f3f2fb"],
+    maggiore: ["#fff6d8", "#f6cf86", "#b98445", "#ffe6a8"],
+    errante: ["#ffe1ef", "#d4c3ff", "#a9d6ff", "#b6f3e6"],
+  };
+  function f(n) {
+    return (Math.round(n * 10) / 10).toString();
+  }
+  function star(n, R, r, rot) {
+    var p = [];
+    for (var i = 0; i < n * 2; i++) {
+      var a = ((i * 180) / n - 90 + (rot || 0)) * (Math.PI / 180),
+        rr = i % 2 ? r : R;
+      p.push(f(rr * Math.cos(a)) + " " + f(rr * Math.sin(a)));
+    }
+    return "M" + p.join("L") + "Z";
+  }
+  /* la sagoma di ogni origine (centrata in 0,0, raggio ~58) */
+  var SHAPE = {
+    senshi: function () {
+      return star(5, 60, 36);
+    },
+    cristallino: function () {
+      return "M0 -62L42 -30L42 30L0 62L-42 30L-42 -30Z";
+    },
+    lunariano: function () {
+      return "M0 -56A46 56 0 1 1 0 56A46 56 0 1 1 0 -56Z";
+    },
+    mau: function () {
+      return "M-44 -24L-42 -64L-14 -46A48 48 0 0 1 14 -46L42 -64L44 -24A48 48 0 1 1 -44 -24Z";
+    },
+    esule: function () {
+      return star(8, 60, 34, 22.5);
+    },
+    incrinato: function () {
+      return "M0 -58A42 46 0 0 1 22 30L10 38L9 62A9 9 0 0 1 -9 62L-10 38L-22 30A42 46 0 0 1 0 -58Z";
+    },
+    altro: function () {
+      return "M0 -54A54 54 0 1 1 0 54A54 54 0 1 1 0 -54Z";
+    },
+  };
+  /* i dettagli incisi sopra la sagoma */
+  var ETCH = {
+    cristallino: '<path d="M0 -62V-26M42 -30L22 -14M42 30L22 14M0 62V26M-42 30L-22 14M-42 -30L-22 -14" stroke-width="1.4"/>',
+    lunariano: '<path d="M-8 -50A40 50 0 0 0 -8 50A32 44 0 0 1 -8 -50Z" fill="rgba(255,255,255,.55)" stroke-width="1"/>',
+    mau: '<path d="M-34 -52L-30 -38M34 -52L30 -38" stroke-width="1.6"/>',
+    incrinato: '<path d="M14 -52L6 -38L16 -30L4 -20" stroke-width="1.4"/>',
+  };
+  function sparkle(x, y, s) {
+    return '<path d="M' + f(x) + " " + f(y - s) + "L" + f(x + s * 0.28) + " " + f(y - s * 0.28) + "L" + f(x + s) + " " + f(y) + "L" + f(x + s * 0.28) + " " + f(y + s * 0.28) + "L" + f(x) + " " + f(y + s) + "L" + f(x - s * 0.28) + " " + f(y + s * 0.28) + "L" + f(x - s) + " " + f(y) + "L" + f(x - s * 0.28) + " " + f(y - s * 0.28) + 'Z"/>';
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  /* o = { origin, originName, astro (nome), astroKey, glyph (path 40x40), originGlyph (svg 24x24), tier, rank (1-5), rankName } */
+  window.CT_BROOCH = function (o) {
+    var id = "ctb" + ++N,
+      ok = SHAPE[o.origin] ? o.origin : "altro",
+      tier = METAL[o.tier] ? o.tier : "minore",
+      M = METAL[tier],
+      gem = (o.astroKey && GEM[o.astroKey]) || ORI[o.origin] || "#d4c3ff",
+      shape = SHAPE[ok](),
+      s = "";
+    s += '<defs><linearGradient id="' + id + 'm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + M[0] + '"/><stop offset=".45" stop-color="' + M[1] + '"/><stop offset=".75" stop-color="' + M[2] + '"/><stop offset="1" stop-color="' + M[3] + '"/></linearGradient>';
+    s += '<radialGradient id="' + id + 'g" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="' + gem + '"/><stop offset="1" stop-color="' + gem + '" stop-opacity=".55"/></radialGradient>';
+    s += '<linearGradient id="' + id + 'l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>';
+    s += '<clipPath id="' + id + 'c"><path d="' + shape + '"/></clipPath></defs>';
+    /* Stella Maggiore: un anello come quello di un pianeta, dietro e davanti */
+    if (tier === "maggiore") s += '<g transform="rotate(-18)"><path d="M-70 0A70 19 0 0 1 70 0" fill="none" stroke="url(#' + id + 'm)" stroke-width="3" opacity=".9"/></g>';
+    /* Stella Errante: la scia di una cometa */
+    if (tier === "errante") s += '<g class="br-tail" fill="none" stroke="url(#' + id + 'm)" stroke-linecap="round"><path d="M30 -40L66 -70" stroke-width="5"/><path d="M40 -30L70 -50" stroke-width="3"/><path d="M22 -48L44 -76" stroke-width="2.4"/></g>';
+    /* la sagoma in metallo, il bordo interno e i dettagli */
+    s += '<path d="' + shape + '" fill="url(#' + id + 'm)" stroke="rgba(40,24,60,.35)" stroke-width="1.2" stroke-linejoin="round"/>';
+    s += '<path d="' + shape + '" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1" transform="scale(.9)" stroke-linejoin="round"/>';
+    if (ETCH[ok]) s += '<g fill="none" stroke="rgba(60,40,80,.45)" stroke-linecap="round">' + ETCH[ok] + "</g>";
+    /* il riflesso che passa sul metallo */
+    s += '<g clip-path="url(#' + id + 'c)"><rect class="br-glint" x="-30" y="-80" width="26" height="160" fill="url(#' + id + 'l)" transform="rotate(20)"/></g>';
+    /* la gemma: l'Astro, o il simbolo dell'origine */
+    s += '<circle r="27" fill="rgba(30,18,46,.55)"/><circle r="24" fill="url(#' + id + 'g)" stroke="rgba(255,255,255,.8)" stroke-width="1.4"/>';
+    if (o.glyph) s += '<path d="' + esc(o.glyph) + '" transform="translate(-17 -17) scale(.85)" fill="none" stroke="#2a1838" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>';
+    else if (o.originGlyph) s += '<g transform="translate(-13.2 -13.2) scale(1.1)" fill="none" stroke="#2a1838" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity=".85">' + o.originGlyph + "</g>";
+    s += '<g class="br-tw" fill="#fff">' + sparkle(-10, -11, 5) + "</g>";
+    if (tier === "maggiore") s += '<g transform="rotate(-18)"><path d="M70 0A70 19 0 0 1 -70 0" fill="none" stroke="url(#' + id + 'm)" stroke-width="3"/></g>';
+    /* il rango: una scintilla per gradino, sotto la spilla */
+    var r = Math.max(0, Math.min(5, +o.rank || 0)),
+      sp = "";
+    for (var i = 0; i < r; i++) {
+      var a = ((90 + (i - (r - 1) / 2) * 15) * Math.PI) / 180;
+      sp += sparkle(72 * Math.cos(a), 72 * Math.sin(a), 6);
+    }
+    if (sp) s += '<g class="br-rank" fill="url(#' + id + 'm)" stroke="rgba(40,24,60,.3)" stroke-width=".6">' + sp + "</g>";
+    var tl = { minore: "Stella Minore", maggiore: "Stella Maggiore", errante: "Stella Errante" }[tier],
+      top = o.astro || o.originName || "",
+      sub = [o.originName, o.astro ? tl : "", o.rankName].filter(Boolean).join(" · ");
+    return (
+      '<figure class="ct-brooch is-' + ok + " is-" + tier + '" style="--gem:' + gem + '" title="' + esc(sub) + '">' +
+      '<svg viewBox="-80 -84 160 168" role="img" aria-label="' + esc(top + (sub ? ": " + sub : "")) + '">' + s + "</svg>" +
+      "<figcaption><b>" + esc(top) + "</b><small>" + esc(sub) + "</small></figcaption></figure>"
+    );
+  };
+  window.CT_GEMS = GEM;
 })();
