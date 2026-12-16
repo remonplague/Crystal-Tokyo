@@ -11956,7 +11956,7 @@ var WG_CONFIG = {
         m = +c.getAttribute("data-m") || 8,
         st = 360 / m,
         p = "";
-      var gid = "v2iri" + (clocks.n = (clocks.n || 0) + 1);
+      var gid = "v2clk" + (clocks.n = (clocks.n || 0) + 1);
       for (var i = 0; i < m; i++) p += '<path class="' + (i < v ? "on" : "off") + '" d="' + wedge(16, 54, i * st + 3, (i + 1) * st - 3) + '"' + (i < v ? ' style="fill:url(#' + gid + ')"' : "") + "/>";
       var desc = c.innerHTML;
       c.classList.add("foil");
